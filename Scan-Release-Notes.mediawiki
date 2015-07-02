@@ -1,5 +1,3 @@
-#summary release notes for ODK Scan
-
 == ODK Scan 2.0 ALPHA ==
 <font color="red">Alpha releases should never be used for production deployments.</font>  Alpha releases are provided to gather bug reports (to make the application more robust) and for user feedback on the capabilities of the application. <font color="red">*Updates may result in loss of data or incompatible changes in form designs.*</font>
 
