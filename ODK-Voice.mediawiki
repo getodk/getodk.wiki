@@ -2,12 +2,12 @@
 == ODK Voice ==
 Delivers surveys using automated phone dialogs
 
-''Voice is in an early stage of development and has not been officially released.''
+''Voice is unsupported. It uses a very old version of javarosa and supporting libraries.''
 
 === Overview ===
 ODK Voice is a system for delivering surveys using automated phone dialogs (IVR). Participants can call or be called by ODK Voice, and answer a series of questions using the phone keypad (DTMF) or by recording audio responses. 
 
-ODK Voice is based on [http://code.javarosa.org/wiki/buildxforms XForms] and is powered by [http://code.javarosa.org/ JavaRosa]. Data collected by ODK Voice is automatically aggregated by [http://code.google.com/p/opendatakit/wiki/ODKAggregate ODK Aggregate], or can be hooked up to any backend with XForms support (e.g. OpenMRS). Ideally, this tool would be used to collect data from participants who don't have access to smartphones and specialized data collection software, or low-literacy participants. 
+ODK Voice is based on the Javarosa dialect of XForms and is powered by [https://bitbucket.org/m.sundt/javarosa JavaRosa]. Data collected by ODK Voice is automatically aggregated by ODK Aggregate, or can be hooked up to any backend with XForms support (e.g. OpenMRS). Ideally, this tool would be used to collect data from participants who don't have access to smartphones and specialized data collection software, or low-literacy participants. 
 
 == Features ==
 * Support for most JavaRosa XForms control types:
@@ -31,7 +31,7 @@ ODK Voice is based on [http://code.javarosa.org/wiki/buildxforms XForms] and is 
 
 ODK Voice can be run locally with a computer and GSM modem or through a hosted provider such as [http://www.voxeo.com Voxeo].
 
-The documentation on how to set up ODK Voice is available under the /doc folder of the ODKVoice server.  See http://voice.opendatakit.googlecode.com/hg/war/doc/help.html?r=2ebbf8264eaf3e78645ebaec82745cd30614733d
+The documentation on how to set up ODK Voice is available under the /doc folder of the ODKVoice server.  See [https://github.com/opendatakit/voice/blob/master/war/doc/help.html]
 
 === Demo ===
 
