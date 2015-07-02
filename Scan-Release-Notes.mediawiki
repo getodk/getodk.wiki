@@ -9,4 +9,4 @@ We expect to release a Beta with:
 
 * initial release.
 
-ODK Scan 2.0 is an Android application that uses the device’s camera and specialized code to automatically digitize written data from paper forms. You can find more documentation in our [introduction to ODK Scan](https://opendatakit.org/use/2_0_tools/introduction-to-odk-scan/). 
+ODK Scan 2.0 is an Android application that uses the device’s camera and specialized code to automatically digitize written data from paper forms. You can find more documentation in our [https://opendatakit.org/use/2_0_tools/introduction-to-odk-scan/ introduction to ODK Scan]. 
