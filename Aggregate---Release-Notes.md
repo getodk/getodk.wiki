@@ -193,7 +193,7 @@ This release also contains 2 changes to the JSON file export and 3 new Alpha-qua
   1. NEW! <font color='red'>Alpha release</font> Simple JSON publisher
   1. NEW! <font color='red'>Alpha release</font> Ohmage JSON publisher
 
-See [Publisher Details](http://code.google.com/p/opendatakit/wiki/AggregateToJSonXmlREDCapPublishers) for information about the new publishers.
+See [Publisher Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) for information about the new publishers.
 
 ## Upgrading
 
