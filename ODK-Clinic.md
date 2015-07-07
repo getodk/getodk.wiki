@@ -12,7 +12,7 @@ We have much more functionality to add. If you are interested in helping with th
 
 ## Installing ODK Clinic
   * Please read all the instructions and notes before beginning.
-  * You will need an Android phone (like the [T-Mobile G1](http://en.wikipedia.org/wiki/T-Mobile_G1),  [T-Mobile myTouch 3G](http://en.wikipedia.org/wiki/MyTouch), [Verizon Droid](http://en.wikipedia.org/wiki/Motorola_Droid), [Google Nexus One](http://en.wikipedia.org/wiki/Nexus_One)) to install ODK Clinic. If you don't have an Android phone and you have some technical expertise, you can follow our instructions for [installing the emulator](http://code.google.com/p/opendatakit/wiki/DevelopmentEnvironment).
+  * You will need an Android phone (like the [T-Mobile G1](http://en.wikipedia.org/wiki/T-Mobile_G1),  [T-Mobile myTouch 3G](http://en.wikipedia.org/wiki/MyTouch), [Verizon Droid](http://en.wikipedia.org/wiki/Motorola_Droid), [Google Nexus One](http://en.wikipedia.org/wiki/Nexus_One)) to install ODK Clinic. If you don't have an Android phone and you have some technical expertise, you can follow our instructions for [installing the emulator](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Setup).
   * If you have installed a previous version of ODK Clinic, please uninstall it first. Go into Settings, Applications, Manage Applications, and find the old version and uninstall it. You can then proceed.
 
 ### Downloading from Web
