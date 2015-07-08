@@ -2,6 +2,15 @@ Welcome to the software developer wiki for opendatakit!
 
 Our user documentation is [here](https://opendatakit.org/)
 
+# Miscellaneous Documents
+
+For setting up the development environment, see [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Setup).
+Tips for debugging are [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Debugging-Tips).
+
+Some ideas for 1.x and perhaps 2.0 contributions are [here](https://github.com/opendatakit/opendatakit/wiki/Project-Ideas). Notes on related projects in the UW-ICTD repository are [here](https://github.com/opendatakit/opendatakit/wiki/Project-Legacy-Notes). 
+
+Two documents on the 1.x XForms specification are [here](https://github.com/opendatakit/opendatakit/wiki/XFormLogicExplained) and [here](https://github.com/opendatakit/opendatakit/wiki/XFormControlExtensionProposal). These are retained for historical purposes and give some insight into the development of the external group and field appearances.
+
 # Core-Team-Supported Projects
 
 ## Released Projects
@@ -29,6 +38,7 @@ Our user documentation is [here](https://opendatakit.org/)
 | | [Deployment Configuration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Deployment-Configuration) |
 | | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
 | | [Publisher Implementation Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) |
+| | [Google Maps Engine Publisher Setup](https://github.com/opendatakit/opendatakit/wiki/Google-MapsEngine-Integration-Instructions) |
 | | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
 | | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
 | | [Security Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Security-Note) |
@@ -61,6 +71,12 @@ NOTE: these projects generally depend upon the playservices project.
 | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
+| [AppDesigner](https://github.com/opendatakit/app-designer) | design an ODK 2.0 app |
+| | [Hosting on Static Webserver](https://github.com/opendatakit/opendatakit/wiki/Hosting-AppDesigner-On-Static-WebServer) |
+| [Scan](https://github.com/opendatakit/scan) | scan a mark-sense form |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Scan---Release-Notes) |
+| | [Web App](https://github.com/opendatakit/opendatakit/wiki/Scan-Web-App-SetUp) |
+| | [XLSX Scan form definition](https://github.com/opendatakit/opendatakit/wiki/Scan-XLSForm-Documentation) |
 | [Sensors Framework](https://github.com/opendatakit/sensors) | framework for connecting sensors |
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework---Release-Notes) |
 | [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
