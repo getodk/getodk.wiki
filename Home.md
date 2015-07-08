@@ -50,6 +50,7 @@ Two documents on the 1.x XForms specification are [here](https://github.com/open
 | [breathcounter](https://github.com/opendatakit/breathcounter) | example app launched by Collect |
 | [foneastra](https://github.com/opendatakit/foneastra) | standalone board for device control |
 | | [Overview](https://github.com/opendatakit/opendatakit/wiki/FoneAstra) |
+| [httpclientandroidlib](https://github.com/opendatakit/httpclientandroidlib) | script to repackage Apache Http jars |
 
 ## Unreleased Projects
 
