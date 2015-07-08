@@ -15,7 +15,10 @@ Our user documentation is [here](https://opendatakit.org/)
 | [playservices](https://github.com/opendatakit/playservices) | needed by Collect for Google Maps support |
 | [validate](https://github.com/opendatakit/validate) | validate form definitions and display errors |
 | [briefcase](https://github.com/opendatakit/briefcase) | locally archive submissions and migrate across Aggregate servers |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Briefcase---Release-Notes) |
+| | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
 | [formUploader](https://github.com/opendatakit/briefcase) | alternate entrypoint to briefcase to upload form definitions to Aggregate |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/FormUploader---Release-Notes) |
 | [aggregate](https://github.com/opendatakit/aggregate) | webserver to host data-of-record from a data-collection effort |
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate---Release-Notes) |
 | | [AppEngine Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AppEngine-Troubleshooting) |
@@ -26,8 +29,10 @@ Our user documentation is [here](https://opendatakit.org/)
 | | [Deployment Configuration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Deployment-Configuration) |
 | | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
 | | [Publisher Implementation Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) |
+| | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
 | | [Security Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Security-Note) |
 | | [Source Code Overview](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Source-Code-Overview) |
+| | [Eclipse Setup](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Eclipse-Setup) |
 | | [Uninstall Instructions](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Uninstall-Instructions) |
 | [sample-forms](https://github.com/opendatakit/sample-forms) | example forms |
 | [breathcounter](https://github.com/opendatakit/breathcounter) | example app launched by Collect |
