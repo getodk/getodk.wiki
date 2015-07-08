@@ -1,1 +1,73 @@
-Welcome to the opendatakit wiki!
+Welcome to the software developer wiki for opendatakit!
+
+Our user documentation is [here](https://opendatakit.org/)
+
+# Core-Team-Supported Projects
+
+## Released Projects
+
+| Project Name | Details |
+|--------------|---------|
+| [Collect](https://github.com/opendatakit/collect) | Data collection tool (Android) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Collect---Release-Notes) |
+| | [Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Collect-Troubleshooting) |
+| | [Source Overview](https://github.com/opendatakit/opendatakit/wiki/Collect-Source-Code-Overview) |
+| [playservices](https://github.com/opendatakit/playservices) | needed by Collect for Google Maps support |
+| [validate](https://github.com/opendatakit/validate) | validate form definitions and display errors |
+| [briefcase](https://github.com/opendatakit/briefcase) | locally archive submissions and migrate across Aggregate servers |
+| [formUploader](https://github.com/opendatakit/briefcase) | alternate entrypoint to briefcase to upload form definitions to Aggregate |
+| [aggregate](https://github.com/opendatakit/aggregate) | webserver to host data-of-record from a data-collection effort |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate---Release-Notes) |
+| | [AppEngine Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AppEngine-Troubleshooting) |
+| | [Tomcat Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Tomcat-Troubleshooting) |
+| | [AWS Install](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AWS-Install) |
+| | [0.9.x -to- 1.x Migration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-0.9.x--to--1.x-Migration) |
+| | [Master-Slave Migration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AppEngine-Master-Slave-Migration) |
+| | [Deployment Configuration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Deployment-Configuration) |
+| | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
+| | [Publisher Implementation Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) |
+| | [Security Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Security-Note) |
+| | [Source Code Overview](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Source-Code-Overview) |
+| | [Uninstall Instructions](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Uninstall-Instructions) |
+| [sample-forms](https://github.com/opendatakit/sample-forms) | example forms |
+| [breathcounter](https://github.com/opendatakit/breathcounter) | example app launched by Collect |
+
+## Unreleased Projects
+
+NOTE: these projects generally depend upon the playservices project.
+
+| Project Name | Details |
+|--------------|---------|
+
+
+# Community-Supported Projects
+
+| Project Name | Details |
+|--------------|---------|
+| [Build](https://github.com/opendatakit/build) | ODK Build graphical drag-and-drop form designer (see [README.md](https://github.com/opendatakit/build/blob/master/README.md)) |
+| [Clinic](https://github.com/opendatakit/clinic) | Interfaces OpenMRS with ODK Collect |
+| | [Overview](https://github.com/opendatakit/opendatakit/wiki/Clinic) |
+| | [Clinic Patient Design](https://github.com/opendatakit/opendatakit/wiki/Clinic-Patient) |
+
+# Unsupported Projects
+
+If you want to become a maintainer for one of these projects, please contact us on the Google group for software engineering questions: [opendatakit-developers@](https://groups.google.com/forum/#!forum/opendatakit-developers)
+
+| Project Name | Details |
+|--------------|---------|
+| [ActionBarSherlock](https://github.com/opendatakit/actionbarsherlock) | no longer used; required for early builds of ODK 2.0 tools when backward compatibility to Android 2.x devices was deemed important |
+| [PlayLicensing](https://github.com/opendatakit/playlicensing) | no longer used; required for early builds of ODK Survey as we explored ways to distribute form definitions via the Google Play store |
+| [Submit](https://github.com/opendatakit/submit) | background data submittal using the ODK 2.0 Synchronization protocol |
+| [Dropbox](https://github.com/opendatakit/dropbox) | simple app that accepts and saves ODK Collect submissions to the file system |
+| [Manage](https://github.com/opendatakit/manage) | control devices through push notifications |
+| | [Overview](https://github.com/opendatakit/opendatakit/wiki/Manage) |
+| | [ReadMe](https://github.com/opendatakit/opendatakit/wiki/Manage-ReadMe) |
+| | [Design Document](https://github.com/opendatakit/opendatakit/wiki/Manage-Design-Document) |
+| [RangeFinder](https://github.com/opendatakit/rangefinder) | APK for optically estimating range to objects |
+| [Tasks](https://github.com/opendatakit/tasks) | manage task lists assigned to devices? |
+| [Visualize](https://github.com/opendatakit/visualize) | visualize data? |
+| [Voice](https://github.com/opendatakit/voice) | IVR tree built upon Javarosa XForms |
+| | [Overview](https://github.com/opendatakit/opendatakit/wiki/Voice) |
+
+
+
