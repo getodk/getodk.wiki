@@ -82,6 +82,7 @@ NOTE: these projects generally depend upon the playservices project.
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework---Release-Notes) |
 | [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
 | | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver---Release-Notes) |
+| [Sync Client](https://github.com/opendatakit/sync-client) | standalone app to access Aggregate using ODK 2.0 RESTful API |
 
 
 # Community-Supported Projects
