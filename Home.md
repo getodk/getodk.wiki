@@ -34,6 +34,7 @@ Our user documentation is [here](https://opendatakit.org/)
 | | [Source Code Overview](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Source-Code-Overview) |
 | | [Eclipse Setup](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Eclipse-Setup) |
 | | [Uninstall Instructions](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Uninstall-Instructions) |
+| [aggregate-components](https://github.com/opendatakit/aggregate-components) | libraries used by Aggregate and test jigs |
 | [sample-forms](https://github.com/opendatakit/sample-forms) | example forms |
 | [breathcounter](https://github.com/opendatakit/breathcounter) | example app launched by Collect |
 
