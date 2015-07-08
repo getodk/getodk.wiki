@@ -30,6 +30,7 @@ Our user documentation is [here](https://opendatakit.org/)
 | | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
 | | [Publisher Implementation Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) |
 | | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
+| | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
 | | [Security Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Security-Note) |
 | | [Source Code Overview](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Source-Code-Overview) |
 | | [Eclipse Setup](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Eclipse-Setup) |
@@ -37,6 +38,8 @@ Our user documentation is [here](https://opendatakit.org/)
 | [aggregate-components](https://github.com/opendatakit/aggregate-components) | libraries used by Aggregate and test jigs |
 | [sample-forms](https://github.com/opendatakit/sample-forms) | example forms |
 | [breathcounter](https://github.com/opendatakit/breathcounter) | example app launched by Collect |
+| [foneastra](https://github.com/opendatakit/foneastra) | standalone board for device control |
+| | [Overview](https://github.com/opendatakit/opendatakit/wiki/FoneAstra) |
 
 ## Unreleased Projects
 
@@ -44,6 +47,24 @@ NOTE: these projects generally depend upon the playservices project.
 
 | Project Name | Details |
 |--------------|---------|
+| [Android Library](https://github.com/opendatakit/androidlibrary) | base library with AIDL defns |
+| [Android Common](https://github.com/opendatakit/androidcommon) | common library for consumer wrappers |
+| [Core Services](https://github.com/opendatakit/core) | webserver, database services and content providers |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
+| [Survey](https://github.com/opendatakit/survey) | survey app (akin to Collect) |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
+| [Tables](https://github.com/opendatakit/tables) | app-level navigation and table-level display graph and report | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
+| [Sync](https://github.com/opendatakit/sync) | synchronize data up to Aggregate |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
+| | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
+| [Sensors Framework](https://github.com/opendatakit/sensors) | framework for connecting sensors |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework---Release-Notes) |
+| [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
+| | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver---Release-Notes) |
 
 
 # Community-Supported Projects
@@ -70,10 +91,10 @@ If you want to become a maintainer for one of these projects, please contact us 
 | | [ReadMe](https://github.com/opendatakit/opendatakit/wiki/Manage-ReadMe) |
 | | [Design Document](https://github.com/opendatakit/opendatakit/wiki/Manage-Design-Document) |
 | [RangeFinder](https://github.com/opendatakit/rangefinder) | APK for optically estimating range to objects |
-| [Tasks](https://github.com/opendatakit/tasks) | manage task lists assigned to devices? |
-| [Visualize](https://github.com/opendatakit/visualize) | visualize data? |
+| [Tasks](https://github.com/opendatakit/tasks) | ? |
+| [Visualize](https://github.com/opendatakit/visualize) | ? |
 | [Voice](https://github.com/opendatakit/voice) | IVR tree built upon Javarosa XForms |
 | | [Overview](https://github.com/opendatakit/opendatakit/wiki/Voice) |
-
+| [Listen](https://github.com/opendatakit/listen) | ? |
 
 
