@@ -54,7 +54,7 @@ Two documents on the 1.x XForms specification are [here](https://github.com/open
 
 ## Unreleased Projects
 
-NOTE: these projects generally depend upon the playservices project.
+NOTE: the Android projects below all generally depend upon the playservices project.
 
 | Project Name | Details |
 |--------------|---------|
