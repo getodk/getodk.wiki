@@ -2,6 +2,10 @@ Welcome to the software developer wiki for opendatakit!
 
 Our user documentation is [here](https://opendatakit.org/)
 
+# Google Code -to- GitHub Issue Number Correspondence
+
+The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s are given, if they refer to "(on Google Code)", then +1 to find them on GitHub.
+
 # Miscellaneous Documents
 
 For setting up the development environment, see [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Setup).
