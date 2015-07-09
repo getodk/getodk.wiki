@@ -4,7 +4,7 @@ Our user documentation is [here](https://opendatakit.org/)
 
 # Google Code -to- GitHub Issue Number Correspondence
 
-The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s are given, if they refer to "(on Google Code)", then +1 to find them on GitHub.  This also applies to issue numbers in check-in comments prior to July 8th.
+The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s are given, if they refer to "(on Google Code)", then +1 to find them on GitHub.  This also applies to issue numbers in check-in comments prior to July 8, 2015.
 
 # Miscellaneous Documents
 
