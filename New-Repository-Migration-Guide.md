@@ -1,6 +1,6 @@
 GITHUB PROJECT NAME CHANGES ARE COMPLETE. 
 
-If you cloned one of our projects prior to August 21, 2015 at 3:50 PDT, you will need to follow the instructions below to rebase your clone onto our new project of the same name. I.e., of you had cloned 'collect' prior to that time, the project you had cloned is now named 'collect-bad', and a new project with corrected change histories in now in its place; follow the instructions below to adjust your clone to point to this new, corrected, project. 
+If you cloned one of our projects prior to August 21, 2015 at 3:50 PDT, you will need to follow the instructions below to rebase your clone onto our new project of the same name. I.e., of you had cloned 'collect' prior to that time, the project you had cloned is now named 'collect-bad', and a new project with corrected change histories in now in its place; follow the instructions below to adjust your clone to point to this new, corrected, 'collect' project. 
 
 After our migration to GitHub, Jonathan Jackson discovered that the import process had broken history links, causing git-blame to incorrectly abbreviate its change reporting.
 
