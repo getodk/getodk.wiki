@@ -2,6 +2,8 @@ GITHUB PROJECT NAME CHANGES ARE COMPLETE.
 
 If you cloned one of our projects prior to August 21, 2015 at 3:50 PDT, you will need to follow the instructions below to rebase your clone onto our new project of the same name. I.e., of you had cloned 'collect' prior to that time, the project you had cloned is now named 'collect-bad', and a new project with corrected change histories in now in its place; follow the instructions below to adjust your clone to point to this new, corrected, 'collect' project. 
 
+-----
+
 After our migration to GitHub, Jonathan Jackson discovered that the import process had broken history links, causing git-blame to incorrectly abbreviate its change reporting.
 
 We have remigrated all of our projects using this [fast-export tool](https://github.com/frej/fast-export). The remigrated versions of the repositories have the original repository names. The old versions with bad history have "-bad" appended to the end of their names. For example, [androidcommon](https://github.com/opendatakit/androidcommon) is the newer, fixed version of [androidcommon-bad](https://github.com/opendatakit/androidcommon-bad). 
