@@ -29,6 +29,15 @@ To process another corrupted form, you should repeat all these steps.
 
 ## Release Notes
 
+### Briefcase 1.4.6 Production
+  * update to javarosa-2015-08-05.jar
+  * adds OpenStreetMap support
+  * java 1.7 runtime
+
+#### Upgrading
+
+No special actions when upgrading from ODK Briefcase 1.2.3 or later.
+
 ### Briefcase 1.4.5 Production
   * update to javarosa-2015-01-10.jar
   * fix: CLI changes broke forms with repeat groups.
