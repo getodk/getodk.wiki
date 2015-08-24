@@ -1,3 +1,16 @@
+# Collect 1.4.6
+
+Production Release
+
+## rev 1051
+  * OpenStreetMap integration using OpenMapKit on Android.
+  * fix for UTF-8 coding issue when saving and re-loading instance data.
+  * updated language translations
+  * downloads page now automatically selects the out-of-date forms.
+  * display error messages if URL, username or password contain leading or trailing whitespace
+  * remove graphics metadata that was causing APK packaging warnings
+  * convert to AndroidStudio project
+
 # Collect 1.4.5
 
 Production Release
