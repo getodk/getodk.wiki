@@ -6,6 +6,11 @@ Form Uploader is a standalone application used to upload form definitions and th
 
 ## Release Notes
 
+### Form Uploader 1.4.6 Production
+  * update to javarosa-2015-08-05.jar
+  * adds OpenStreetMap support
+  * java 1.7 runtime
+
 ### Form Uploader 1.4.5 Production
   * updated to javarosa-2015-01-10 jar.
 
