@@ -1,4 +1,19 @@
+# General Upgrade Steps
+
+It is recommended that you first use ODK Briefcase to make a copy of all data on your ODK Aggregate before you upgrade. The general steps are:
+
+  1. disable all submissions to ODK Aggregate via the Forms Management tab.
+  1. use ODK Briefcase to pull a copy of all data to your computer.
+  1. download and perform the first upgrade prior to any upgrade requiring a manual upgrade step affecting your computer software or the server.
+  1. log onto your server to confirm that it is still functioning
+  1. perform the upgrade step and upgrade to the very next update.
+  1. log onto your server to confirm that it is still functioning
+  1. repeat 3-6 until current.
+  1. enable submissions to ODK Aggregate via the Forms Management tab.
+
+-----------------------
 # Aggregate v1.4.7
+  1. NOTE: Submission Filters are broken in this release.
   1. when submissions rows are corrupted, consistently report the information necessary for end-users to delete or repair the corrupted submission. 4 error messages needed to be enhanced.
   1. correct ODK 2.0 delete-table functionality so that it does not generate errors when it is not running on AppEngine. The code had been performing an unguarded explicit cast to an AppEngine-only implementation class.
 
@@ -7,6 +22,7 @@
   1. No special upgrade steps required.
 
 # Aggregate v1.4.6
+  1. NOTE: Submission Filters are broken in this release.
   1. fix for Google Sheets publisher-creation problem caused by April 20th deprecation of the Google Docs API. We were making a single call to that obsolete API to create a blank Google Sheets document.
   1. update to javarosa-2015-04-17 jar.  That jar adds OpenStreetMap support to javarosa.
   1. removal of the "Sign in with Google" mechanisms that used OpenID.
