@@ -48,7 +48,7 @@ If you are running 1.3, and don't use the JSON publisher or Tables features, the
 
     Enable submissions.
 
-Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
+Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space or change capitalization or spelling, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
 
 -----------------------
 # Aggregate v1.4.7
