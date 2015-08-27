@@ -19,21 +19,30 @@ If you are running 1.3, and don't use the JSON publisher or Tables features, the
 
     Disable submissions
 
-    Pull all data using ODK Briefcase (this is your catastrophic back-up)
+    Pull all data using ODK Briefcase
+     (this is your catastrophic back-up)
 
-    Clear your browser cache (the only applicable upgrade step for 1.4)
+    Clear your browser cache 
+     (the only applicable upgrade step for 1.4)
 
-    Upgrade to 1.4.2 (you can skip installing 1.3.4 and 1.4 since the only upgrade step was to clear your browser's cache, which doesn't impact your computer or the server).
+    Upgrade to 1.4.2 (you can skip 
+    installing 1.3.4 and 1.4 since the
+    only upgrade step was to clear your
+    browser's cache, which doesn't impact
+    your computer or the server).
 
     Verify you can login
 
-    You would then do the upgrade steps for 1.4.3 (installing java 7).
+    You would then do the upgrade steps 
+    for 1.4.3 (installing java 7).
 
     And then update to 1.4.3
 
     Verify you can log in
 
-    And then update to 1.4.5 or 1.4.7 if the submission-filter feature is not important.
+    And then update to 1.4.5 or 1.4.7 
+    if the submission-filter feature 
+    is not important.
 
     Verify you can log in
 
