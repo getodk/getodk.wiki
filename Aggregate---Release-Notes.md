@@ -6,10 +6,40 @@ It is recommended that you first use ODK Briefcase to make a copy of all data on
   1. use ODK Briefcase to pull a copy of all data to your computer.
   1. download and perform the first upgrade prior to any upgrade requiring a manual upgrade step affecting your computer software or the server.
   1. log onto your server to confirm that it is still functioning
-  1. perform the upgrade step and upgrade to the very next update.
+  1. perform the manual upgrade steps and upgrade to the very next update.
   1. log onto your server to confirm that it is still functioning
   1. repeat 3-6 until current.
   1. enable submissions to ODK Aggregate via the Forms Management tab.
+
+Note that the submission Filter broke beginning with ODK Aggregate 1.4.6, so if you use it, you should stop the upgrade at ODK Aggregate 1.4.5.
+
+e.g., 
+
+If you are running 1.3, and don't use the JSON publisher or Tables features, then:
+
+    Disable submissions
+
+    Pull all data using ODK Briefcase (this is your catastrophic back-up)
+
+    Clear your browser cache (the only applicable upgrade step for 1.4)
+
+    Upgrade to 1.4.2 (you can skip installing 1.3.4 and 1.4 since the only upgrade step was to clear your browser's cache, which doesn't impact your computer or the server).
+
+    Verify you can login
+
+    You would then do the upgrade steps for 1.4.3 (installing java 7).
+
+    And then update to 1.4.3
+
+    Verify you can log in
+
+    And then update to 1.4.5 or 1.4.7 if the submission-filter feature is not important.
+
+    Verify you can log in
+
+    Enable submissions.
+
+Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
 
 -----------------------
 # Aggregate v1.4.7
