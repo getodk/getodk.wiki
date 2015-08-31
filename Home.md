@@ -22,22 +22,22 @@ Two documents on the 1.x XForms specification are [here](https://github.com/open
 | Project Name | Details |
 |--------------|---------|
 | [Collect](https://github.com/opendatakit/collect) | Data collection tool (Android) |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Collect---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Collect-Release-Notes) |
 | | [Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Collect-Troubleshooting) |
 | | [Source Overview](https://github.com/opendatakit/opendatakit/wiki/Collect-Source-Code-Overview) |
 | [playservices](https://github.com/opendatakit/playservices) | needed by Collect for Google Maps support |
 | [validate](https://github.com/opendatakit/validate) | validate form definitions and display errors |
 | [briefcase](https://github.com/opendatakit/briefcase) | locally archive submissions and migrate across Aggregate servers |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Briefcase---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Release-Notes) |
 | | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
 | [formUploader](https://github.com/opendatakit/briefcase) | alternate entrypoint to briefcase to upload form definitions to Aggregate |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/FormUploader---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/FormUploader-Release-Notes) |
 | [aggregate](https://github.com/opendatakit/aggregate) | webserver to host data-of-record from a data-collection effort |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Release-Notes) |
 | | [AppEngine Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AppEngine-Troubleshooting) |
 | | [Tomcat Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Tomcat-Troubleshooting) |
 | | [AWS Install](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AWS-Install) |
-| | [0.9.x -to- 1.x Migration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-0.9.x--to--1.x-Migration) |
+| | [0.9.x -to- 1.x Migration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-0.9.x-to-1.x-Migration) |
 | | [Master-Slave Migration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-AppEngine-Master-Slave-Migration) |
 | | [Deployment Configuration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Deployment-Configuration) |
 | | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
@@ -65,27 +65,27 @@ NOTE: the Android projects below all generally depend upon the playservices proj
 | [Android Library](https://github.com/opendatakit/androidlibrary) | base library with AIDL defns |
 | [Android Common](https://github.com/opendatakit/androidcommon) | common library for consumer wrappers |
 | [Core Services](https://github.com/opendatakit/core) | webserver, database services and content providers |
-| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | [Survey](https://github.com/opendatakit/survey) | survey app (akin to Collect) |
-| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
-| [Tables](https://github.com/opendatakit/tables) | app-level navigation and table-level display graph and report | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| [Tables](https://github.com/opendatakit/tables) | app-level navigation and table-level display graph and report | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | [Sync](https://github.com/opendatakit/sync) | synchronize data up to Aggregate |
-| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite---Release-Notes) |
+| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
 | [AppDesigner](https://github.com/opendatakit/app-designer) | design an ODK 2.0 app |
 | | [Hosting on Static Webserver](https://github.com/opendatakit/opendatakit/wiki/Hosting-AppDesigner-On-Static-WebServer) |
 | [Scan](https://github.com/opendatakit/scan) | scan a mark-sense form |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Scan---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Scan-Release-Notes) |
 | | [Web App](https://github.com/opendatakit/opendatakit/wiki/Scan-Web-App-SetUp) |
 | | [XLSX Scan form definition](https://github.com/opendatakit/opendatakit/wiki/Scan-XLSForm-Documentation) |
 | [Sensors Framework](https://github.com/opendatakit/sensors) | framework for connecting sensors |
-| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework---Release-Notes) |
+| | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework-Release-Notes) |
 | [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
-| | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver---Release-Notes) |
+| | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver-Release-Notes) |
 | [Sync Client](https://github.com/opendatakit/sync-client) | standalone app to access Aggregate using ODK 2.0 RESTful API |
 
 
@@ -118,5 +118,3 @@ If you want to become a maintainer for one of these projects, please contact us 
 | [Voice](https://github.com/opendatakit/voice) | IVR tree built upon Javarosa XForms |
 | | [Overview](https://github.com/opendatakit/opendatakit/wiki/Voice) |
 | [Listen](https://github.com/opendatakit/listen) | ? |
-
-
