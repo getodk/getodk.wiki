@@ -1,3 +1,11 @@
+# Collect 1.4.7
+
+Production Release
+
+## rev 1053
+  * fix for Force Close when pulling forms from a server.
+  * fix for Force Close for opening an existing form (caused by OutOfMemoryError).
+
 # Collect 1.4.6
 
 Production Release
