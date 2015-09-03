@@ -13,7 +13,7 @@ _Note: The Android emulator is slow and buggy. If you can deploy on a real Andro
   1. [Install Eclipse, Android SDK, ADT Plugin](http://developer.android.com/sdk/index.html)
   1. [Install Hello World](http://developer.android.com/resources/tutorials/hello-world.html)
   1. [Read Git Tutorials](https://www.atlassian.com/git/tutorials/), [Install SourceTree](https://www.atlassian.com/software/sourcetree/overview)
-  1. Search the [software engineering support list](http://groups.google.com/group/opendatakit) for answers to your questions.
+  1. Search the [software developer support list](http://groups.google.com/group/opendatakit-developers) for answers to your questions. For general usability questions about ODK search the [ODK community mailing list](http://groups.google.com/group/opendatakit) 
 
 ## Setup for AppEngine
   1. [Install Eclipse, Java SDK, Google Plugin](https://cloud.google.com/appengine/docs/java/tools/eclipse)
