@@ -19,7 +19,7 @@ _Note: The Android emulator is slow and buggy. If you can deploy on a real Andro
   1. [Install Eclipse, Java SDK, Google Plugin](https://cloud.google.com/appengine/docs/java/tools/eclipse)
   1. [Work through the Tutorial](https://cloud.google.com/appengine/docs/java/gettingstarted/introduction)
   1. [Read Git Tutorials](https://www.atlassian.com/git/tutorials/), [Install SourceTree](https://www.atlassian.com/software/sourcetree/overview)
-  1. Search the [software engineering support list](http://groups.google.com/group/opendatakit) for answers to your questions.
+  1. Search the [ODK software developer support list](http://groups.google.com/group/opendatakit-developers) for answers to your developer questions. For general usability questions about ODK search the [ODK community mailing list](http://groups.google.com/group/opendatakit). 
 
 ## Setup for ODK 2.0 Tools
   1. Pull required projects from the remote repository into a single parent directory, containing a child directory for each project
