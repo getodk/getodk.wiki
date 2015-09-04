@@ -2,18 +2,18 @@ Welcome to the software developer wiki for opendatakit!
 
 Our user documentation is [here](https://opendatakit.org/)
 
-# Google Code -to- GitHub Issue Number Correspondence
-
-The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s are given, if they refer to "(on Google Code)", then +1 to find them on GitHub.  This also applies to issue numbers in check-in comments prior to July 8, 2015.
-
-# Miscellaneous Documents
-
 For setting up the development environment, see [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Setup).
+
 Tips for debugging are [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Debugging-Tips).
 
 Some ideas for 1.x and perhaps 2.0 contributions are [here](https://github.com/opendatakit/opendatakit/wiki/Project-Ideas). Notes on related projects in the UW-ICTD repository are [here](https://github.com/opendatakit/opendatakit/wiki/Project-Legacy-Notes). 
 
 Two documents on the 1.x XForms specification are [here](https://github.com/opendatakit/opendatakit/wiki/XFormLogicExplained) and [here](https://github.com/opendatakit/opendatakit/wiki/XFormControlExtensionProposal). These are retained for historical purposes and give some insight into the development of the external group and field appearances.
+
+
+# Google Code -to- GitHub Issue Number Correspondence
+
+The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s are given, if they refer to "(on Google Code)", then +1 to find them on GitHub.  This also applies to issue numbers in check-in comments prior to July 8, 2015.
 
 # Core-Team-Supported Projects
 
