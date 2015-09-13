@@ -40,7 +40,7 @@ Following are basic details on setting up ODK Aggregate to run on a Linux micro-
   1. Install and run MySQL.
     * This can be done by simply running “sudo yum install mysql mysql-server” followed by “sudo service mysqld start”.
   1. Install and transfer ODK Aggregate files.
-    * First, install ODK Aggregate on your local computer (not on your AWS instance).
+    * First, [install](https://opendatakit.org/downloads/) ODK Aggregate on your local computer (not on your AWS instance).
       * During set-up, it’s important to specify that this will be a MySQL installation, and it is also very important that you specify the correct domain name or IP address that will be used to access your Aggregate server. Ideally, this will be a specific domain name that you have already mapped to an elastic IP (and can re-map later if you change the IP).
       * You will also specify a Google account address with which you can later login to your Aggregate instance.
     * The installation will create a create\_db\_and\_user.sql file. Upload this to your ec2-user home directory. (See above for how to transfer files.)
