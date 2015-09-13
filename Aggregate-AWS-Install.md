@@ -44,7 +44,7 @@ Following are basic details on setting up ODK Aggregate to run on a Linux micro-
       * During set-up, it’s important to specify that this will be a MySQL installation, and it is also very important that you specify the correct domain name or IP address that will be used to access your Aggregate server. Ideally, this will be a specific domain name that you have already mapped to an elastic IP (and can re-map later if you change the IP).
       * You will also specify a Google account address with which you can later login to your Aggregate instance.
     * The installation will create a create\_db\_and\_user.sql file. Upload this to your ec2-user home directory. (See above for how to transfer files.)
-    * The installation will also create an ODKAggregate.war file. Rename this to ROOT.war and upload it to the /usr/share/tomcat6/webapps folder.
+    * The installation will also create an ODKAggregate.war file. Rename this to ROOT.war and upload it to the /usr/share/tomcat6/webapps folder. If you receive a "Permission Denied" error, you might need to execute "chmod 666" or something similar for the webapps folder
   1. Configure MySQL.
     * On your AWS instance, run “/usr/bin/mysql\_secure\_installation” to set a root password and generally secure your MySQL installation.
     * Then, run “mysql –u root -p” to log in to MySQL (specifying the password you just set), and type “source ~/create\_db\_and\_user.sql”. This will create the ODK user and database.
