@@ -52,7 +52,7 @@ Note that you need to know the exact "instance name" that was used in prior inst
 
 # Determining your ODK Aggregate Version
 
-If are able to log onto the server as a Site Administrator, the ODK Aggregate version is displayed at the top of the Site Admin / Preferences sub-tab.
+If are able to log onto the server as a Site Administrator, the ODK Aggregate version is displayed at the top of the Site Admin / Preferences sub-tab. If no version information is displayed on that page, then you are running an extremely old version of ODK Aggregate; in that case, scroll down to the very bottom of this wiki to see additional instructions for identifying your ODK Aggregate version.
 
 If you are unable to log onto your server, you will need to search for the version in the application logs.  To do that, 
   1. open a browser to https://appengine.google.com
