@@ -50,6 +50,23 @@ If you are running 1.3, and don't use the JSON publisher or Tables features, the
 
 Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space or change capitalization or spelling, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
 
+# Determining your ODK Aggregate Version
+
+If are able to log onto the server as a Site Administrator, the ODK Aggregate version is displayed at the top of the Site Admin / Preferences sub-tab.
+
+If you are unable to log onto your server, you will need to search for the version in the application logs.  To do that, 
+  1. open a browser to https://appengine.google.com
+  1. choose the application id for your ODK Aggregate server
+  1. click on the "Logs" link in the left sidebar
+  1. pop open "Options"
+  1. type **afterPropertiesSet** in the Filter text field
+  1. hit "Search"
+  1. now, find the occurrences of afterPropertiesSet on your webpage. 
+
+The first one will generally report the version. E.g.,
+
+    2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
+
 -----------------------
 # Aggregate v1.4.7
   1. NOTE: Submission Filters are broken in this release.
