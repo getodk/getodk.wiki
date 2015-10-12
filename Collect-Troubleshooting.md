@@ -29,7 +29,9 @@ If 'adb' is not found, you may need to specify the full path to the adb program.
 ```
 If the Android SDK were installed to "C:\Program Files\Android\android-sdk\"
 
-This should produce a very long display of the log entries, and leaves the program running so that it can display additional log entries as they occur. You want to remember roughly how long it took before it was merely just logging events as they occurred.
+This should produce a very long display of the log entries, and leaves the program running so that it can display additional log entries as they occur. 
+
+Make note of roughly how long it took after you hit enter before this application is merely just logging events as they occurred.
 
 Control-c out of that program.
 
