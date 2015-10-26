@@ -44,7 +44,7 @@ Log onto your ODK Aggregate instance using the super-user e-mail or as a user wi
 
 Click on the **Site Admin** tab, and select the **Permissions** sub-tab.
 
-In the text area under the **Add Users** heading, enter the full e-mail of the user being added (e.g., mitchellsundt@gmail.com).
+In the text area under the **Add Users** heading, enter a username.
 
 Click **Add**
 
@@ -52,7 +52,9 @@ In the table under **Edit Users**, check the checkbox under the **Site Administr
 
 Click **Save Changes**
 
-Please also send an e-mail identifying the appengine application id and issue and notifying us that we've been added as site administrators.  It is the only way we'll know that this has been done.
+And finally, Click **Change Password** and supply a password.
+
+You will then need to send a private e-mail identifying the appengine application id and issue and notifying us that we've been added as site administrators.  It is the only way we'll know that this has been done.
 
 # Repairing your AppEngine Database Yourself
 
