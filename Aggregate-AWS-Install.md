@@ -47,7 +47,7 @@ Following are basic details on setting up ODK Aggregate to run on a Linux micro-
     * After ROOT.war has been copied to the server, you need to make sure tomcat has permission to use it. Run "sudo chown tomcat ROOT.war" and "sudo chgrp tomcat ROOT.war" in the webapps directory to ensure this is the case.
   1. Configure MySQL.
     * On your AWS instance, run “/usr/bin/mysql\_secure\_installation” to set a root password and generally secure your MySQL installation.
-    * Then, run “mysql –u root -p” to log in to MySQL (specifying the password you just set), and type “source ~/create\_db\_and\_user.sql”. This will create the ODK user and database.
+    * Then, run “mysql –u root -p” to log in to MySQL (specifying the password you just set), and type “source ~/create\_db\_and\_user.sql”. This will create the ODK user and database. Type “quit” on the mysql prompt to quit from MySQL.
     * Finally, run “sudo /sbin/chkconfig --levels 235 mysqld on” to auto-start MySQL whenever your instance boots up.
   1. Configure Tomcat.
     * Download the MySQL Connector/J from the MySQL download site (http://dev.mysql.com/downloads/connector/j/), unzip it, and transfer the “mysql‐connector‐java‐x.x.x‐bin.jar” file up to your instance’s /usr/share/tomcat6/lib directory.
