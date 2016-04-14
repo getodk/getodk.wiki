@@ -50,6 +50,22 @@ If you are running 1.3, and don't use the JSON publisher or Tables features, the
 
 Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space or change capitalization or spelling, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
 
+# Installing or Upgrading older ODK Aggregate (pre-1.4.8) Releases
+
+On  April 12, 2016, Google disabled the login mechanism used by the older update scripts that were packaged with these installers.
+
+To use these installers:
+
+  1. first, download and run an ODK Aggregate 1.4.8 (or newer) installer; on the final screen, uncheck the `Launch installation script (3-10 minutes).` checkbox and click `Finish`. 
+  1. go into the directory where the installer placed the files, go into the `ODK Aggregate` directory, and rename the `ODKAggregate` directory inside it to `NewRemoval`.
+  1. next, download and run the pre-1.4.8 ODK Aggregate installer; on the final screen, uncheck the `Launch installation script (3-10 minutes).` checkbox and click `Finish`. 
+  1. go into the directory where the pre-1.4.8 installer placed its files, go into the `ODK Aggregate` directory, and copy the `ODKAggregate` directory from there to the installer directory created by the newer installer (effectively replacing the configuration produced by the newer installer with the configuration produced by the older one).
+  1. finally, in the directory created by the newer installer, if on:
+    * Windows: double-click the `ODKAggregateAppEngineUpdater.jar` and use that to update your App Engine instance. 
+    * Mac OSX: double-click the `uploadAggregateToAppEngine.app` file in that directory.
+    * Linux: open a bash shell, navigate to this directory, and run the `uploadAggregateToAppEngine.sh` file.
+
+
 # Determining your ODK Aggregate Version
 
 If are able to log onto the server as a Site Administrator, the ODK Aggregate version is displayed at the top of the Site Admin / Preferences sub-tab. If no version information is displayed on that page, then you are running an extremely old version of ODK Aggregate; in that case, scroll down to the very bottom of this wiki to see additional instructions for identifying your ODK Aggregate version.
@@ -68,6 +84,28 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.8
+  1. Submission Filters are once again working.
+  1. Update javarosa library with fixes for:
+     * fix date, time, dateTime handling of time zones (in collaboration with SurveyCTO)
+     * fix itemset choice lists -- various issues.
+     * fix jr:choice-name() context resolution so that it can work with relative paths and repeat groups (SurveyCTO contribution).
+     * add CONTROL_FILE_CAPTURE for future arbitrary-file-attachment handling
+     * use consistent UTF-8 treatment when writing and reading files
+     * better detection and handling of binary-file-format changes across versions
+     * build with Java 7
+  1. Add support for geotrace and geoshape to Export-to-KML (for ODK 1.x).
+  1. Update Apache HTTP Client libraries to 4.5.2; this should support SNI protocol interactions of external publishers (ODK 1.x - untested).
+  1. Change Google App Engine update mechanism to use new wizard update tool.
+  1. Change Google App Engine code to use EAR / module format.
+  1. Widespread jar update.
+  1. Correct bug in csv-export library shared with ODK 2.0 tools for exporting datasets in those tools (does not impact Export as CSV in the 1.x toolchain).
+  1. Add new bulk attachment-POST APIs for ODK 2.0 sync protocol.
+  1. Rework ui tests to use Chrome for the Selenium web testing.
+  1. Rework all of the eclipse projects and add documentation for setting up a tomcat eclipse debug environment.
+  1. Rework the Google App Engine maven projects to use the EAR / module format.
+  1. Update maven plugins and tools to newer versions.
+
 # Aggregate v1.4.7
   1. NOTE: Submission Filters are broken in this release.
   1. when submissions rows are corrupted, consistently report the information necessary for end-users to delete or repair the corrupted submission. 4 error messages needed to be enhanced.
