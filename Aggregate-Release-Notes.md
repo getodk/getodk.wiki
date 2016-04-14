@@ -106,6 +106,11 @@ The first one will generally report the version. E.g.,
   1. Rework the Google App Engine maven projects to use the EAR / module format.
   1. Update maven plugins and tools to newer versions.
 
+## Upgrading
+
+  1. No special upgrade steps required.
+  1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200 and higher tools.
+
 # Aggregate v1.4.7
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
