@@ -107,6 +107,8 @@ The first one will generally report the version. E.g.,
   1. Update maven plugins and tools to newer versions.
 
 # Aggregate v1.4.7
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. NOTE: Submission Filters are broken in this release.
   1. when submissions rows are corrupted, consistently report the information necessary for end-users to delete or repair the corrupted submission. 4 error messages needed to be enhanced.
   1. correct ODK 2.0 delete-table functionality so that it does not generate errors when it is not running on AppEngine. The code had been performing an unguarded explicit cast to an AppEngine-only implementation class.
@@ -116,6 +118,8 @@ The first one will generally report the version. E.g.,
   1. No special upgrade steps required.
 
 # Aggregate v1.4.6
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. NOTE: Submission Filters are broken in this release.
   1. fix for Google Sheets publisher-creation problem caused by April 20th deprecation of the Google Docs API. We were making a single call to that obsolete API to create a blank Google Sheets document.
   1. update to javarosa-2015-04-17 jar.  That jar adds OpenStreetMap support to javarosa.
@@ -127,6 +131,8 @@ The first one will generally report the version. E.g.,
   1. No special upgrade steps required.
 
 # Aggregate v1.4.5
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. update to javarosa-2015-01-10 jar.
   1. update to jQuery 1.11.1
   1. update the ODK 2.0 Data model and Sync protocol (incompatible with device releases: rev 122 and earlier).
@@ -144,6 +150,8 @@ The first one will generally report the version. E.g.,
   * If you were testing out ODK Tables, you should delete all ODK Tables files and data tables before upgrading, as the database schema has changed. Note that the server no longer works with ODK Sync 2.0 rev 122 (or earlier releases).
 
 # Aggregate v1.4.4
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. installer now asks for an ODK Aggregate username for the super-user (not a Google e-mail account). Default password is `aggregate`.
   1. banner displayed if super-user's password has not been changed from `aggregate`.
   1. fix: column name generator bug (upload of form definition failed)
@@ -175,6 +183,8 @@ Assuming you have done (1) and (2) above, the upgrade steps after those are as f
 Other than the need to flush this cache, and the need to delete any ODK Tables data before upgrading, this should be a seamless upgrade from ODK Aggregate 1.4.x
 
 # Aggregate v1.4.3
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. updated javarosa jar
   1. add stub Tomcat/MySQL Eclipse project with readme
   1. update selenium test environment and various 3rd party jars
@@ -193,6 +203,8 @@ If you were testing out ODK Tables, you should delete all ODK Tables data tables
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4.2
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
 
   1. Fixes to ODK Tables sync protocol for the combined release.
 <font color='red'>Due to interactions with Google AppEngine, the ODK Tables Synchronization protocol does not currently work on Google AppEngine servers. You must install a local server or a VM image in order to use that mechanism</font>
@@ -204,6 +216,8 @@ If you were testing out ODK Tables, you should delete all tables before upgradin
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4.1
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
 
 Summary of changes:
 
@@ -223,6 +237,8 @@ If you were testing out ODK Tables, you should delete all tables before upgradin
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
 
 Summary: Major changes to Aggregate's publishers to update to the latest jars and protocols, add new publishers, and improve quota usage.
 
@@ -246,12 +262,18 @@ If you were using **ODK Tables** with ODK Aggregate, you need to delete all the 
 
 
 # Aggregate v1.3.4
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. fix for the v1.3.3 fix for Google AppEngine -- The original fix caused the creation of new publishers to Google Spreadsheets to fail, export to files to fail, form deletions to fail, and purge-sent-submisions actions to fail. This fix should rectify those issues.
 
 # Aggregate v1.3.3
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. fix for Google AppEngine -- entity keys (unique identifiers assigned by Google AppEngine and used internally by ODK Aggregate) may now contains slashes. Submissions that have been assigned an entity key containing a slash were breaking the 'SubmissionKey' parsing used when publishing, retrieving images, accessing repeat groups, or retrieving submissions using ODK Briefcase.
 
 # Aggregate v1.3.2
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. expose the ODK Tables data and management tabs.
   1. when installing for first time, ODK Aggregate will not require you to log in. Access restrictions are not altered when upgrading. This only affects new deployments. issue 710 (on Google Code) - upon an initial install, configure Anonymous User with Data Collector and Form Manager (and Data Viewer) permissions.
   1. watchdog sweep interval shortened to 30 seconds in fast-publishing mode (from 60 seconds).  Ensure watchdog is scheduled to be fired when there are records remaining to be published.
@@ -265,6 +287,8 @@ If you were using **ODK Tables** with ODK Aggregate, you need to delete all the 
   1. update to selemium 2.33.0 to resolve Firefox ESR 17.0.7 failures.
 
 # Aggregate v1.3.1
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
 
   1. change watchdog to run more frequently if there is an active publisher. Provide a 'disable' button on the Site Admin / Preferences page to restore older behavior (to conserve GAE quota).
   1. issue 794 (on Google Code) - form upload failed for some forms on MySQL with stack exhaustion.
@@ -274,6 +298,8 @@ If you were using **ODK Tables** with ODK Aggregate, you need to delete all the 
   1. issue 768 (on Google Code) - rows-per-page value keeps getting reset on refresh
 
 # Aggregate v1.3
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
 
 A major motivation for this release was the impending OAuth 1.0 deactivation for Google Fusion Tables and, soon to follow, all Google services in general; Google's transition has been delayed because of a usage scenario that is not met with OAuth 2.0. The 1.3 release of ODK Aggregate makes a wholesale transition from OAuth 1.0 to OAuth 2.0, **breaking all publishers.** A lesser motivation is the end of support for Google Maps v1.0 API, scheduled for March 2013; but that shouldn't significantly impact users.
 
@@ -330,6 +356,8 @@ The database tables for the new publishers and older publishers do not overlap, 
   * `_google_spreadsheet_repeat` (has been replaced by `_google_spreadsheet_repeat_2`)
 
 # Aggregate v1.2
+&#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
+
   1. Updated javarosa library with cascading select support (as with KoBo Collect).
   1. Add a Delete button to the Exports list to enable deleting the generated files.
   1. Exported files using filters now export the metadata if displayed  by the filter.
