@@ -64,7 +64,7 @@ NOTE: the Android projects below all generally depend upon the playservices proj
 |--------------|---------|
 | [Android Library](https://github.com/opendatakit/androidlibrary) | base library with AIDL defns |
 | [Android Common](https://github.com/opendatakit/androidcommon) | common library for consumer wrappers |
-| [Core Services](https://github.com/opendatakit/core) | webserver, database services and content providers |
+| [Services](https://github.com/opendatakit/services) | webserver, database services and content providers |
 | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | [Survey](https://github.com/opendatakit/survey) | survey app (akin to Collect) |
@@ -87,6 +87,7 @@ NOTE: the Android projects below all generally depend upon the playservices proj
 | [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
 | | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver-Release-Notes) |
 | [Sync Client](https://github.com/opendatakit/sync-client) | standalone app to access Aggregate using ODK 2.0 RESTful API |
+| [Suitcase](https://github.com/opendatakit/suitcase) | retrieve data in csv form from Aggregate
 
 
 # Community-Supported Projects
