@@ -65,6 +65,9 @@ To use these installers:
     * Mac OSX: double-click the `uploadAggregateToAppEngine.app` file in that directory.
     * Linux: open a bash shell, navigate to this directory, and run the `uploadAggregateToAppEngine.sh` file.
 
+**NOTE:** If you are reverting from a 1.4.8 or later release to a 1.4.7 or earlier release, you must manually delete the `background` module of your App Engine using the [Google Cloud Platform](https://cloud.google.com/) administration web pages.
+
+**ADDITIONAL NOTE:** ODK Aggregate 1.4.7 and earlier use a deprecated `backends` technology. Google may terminate support for that at any time with little warning. You should consider upgrading to 1.4.8.
 
 # Determining your ODK Aggregate Version
 
