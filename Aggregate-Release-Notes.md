@@ -50,11 +50,11 @@ If you are running 1.3, and don't use the JSON publisher or Tables features, the
 
 Note that you need to know the exact "instance name" that was used in prior installs in order for your username and password to continue to work. If you add a space or change capitalization or spelling, the passwords will be invalid (you just need to re-run the installer with the correct string to correct the problem).
 
-# Installing or Upgrading older ODK Aggregate (pre-1.4.8) Releases
+# Installing older ODK Aggregate (pre-1.4.8) Releases
 
 On  April 12, 2016, Google disabled the login mechanism used by the older update scripts that were packaged with these installers.
 
-To use these installers:
+To use these older installers:
 
   1. first, download and run an ODK Aggregate 1.4.8 (or newer) installer; on the final screen, uncheck the `Launch installation script (3-10 minutes).` checkbox and click `Finish`. 
   1. go into the directory where the installer placed the files, go into the `ODK Aggregate` directory, and rename the `ODKAggregate` directory inside it to `NewRemoval`.
