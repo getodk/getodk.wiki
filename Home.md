@@ -42,7 +42,6 @@ The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s
 | | [Deployment Configuration](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Deployment-Configuration) |
 | | [Database Structure](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Database-Structure) |
 | | [Publisher Implementation Details](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Publishers-Implementation-Details) |
-| | [Google Maps Engine Publisher Setup](https://github.com/opendatakit/opendatakit/wiki/Google-MapsEngine-Integration-Instructions) |
 | | [Briefcase-Aggregate APIs](https://github.com/opendatakit/opendatakit/wiki/Briefcase-Aggregate-API) |
 | | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
 | | [Security Notes](https://github.com/opendatakit/opendatakit/wiki/Aggregate-Security-Note) |
