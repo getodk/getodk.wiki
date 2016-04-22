@@ -30,6 +30,14 @@ To process another corrupted form, you should repeat all these steps.
 ## Release Notes
 
 ### Briefcase 1.4.6 Production
+  * update to javarosa-2016-04-21.jar
+  * update to Apache HttpClient 4.5.2 (should support interactions with SNI hosts)
+
+#### Upgrading
+
+No special actions when upgrading from ODK Briefcase 1.2.3 or later.
+
+### Briefcase 1.4.6 Production
   * update to javarosa-2015-08-05.jar
   * adds OpenStreetMap support
   * java 1.7 runtime
