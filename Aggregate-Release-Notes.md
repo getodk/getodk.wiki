@@ -87,6 +87,16 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.9
+  1. update to javarosa 2016-04-21
+  1. fix AppEngine adaptation layer for Apache HttpClient so that Oauth2 authentications work
+  1. change version string in ODKAggregateAppEngineUpdater.jar to be a date stamp (2016-04-21)
+
+## Upgrading
+
+  1. No special upgrade steps required.
+  1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200 and higher tools.
+
 # Aggregate v1.4.8
   1. Submission Filters are once again working.
   1. Update javarosa library with fixes for:
