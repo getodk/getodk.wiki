@@ -9,6 +9,7 @@ Production Release
   * support for a subset of Markdown mark-up in text prompts (see [xlsform](http://xlsform.org/)).
   * updated to use Apache 4.5.2 libraries -- should support SNI server identification
   * updated google-play-services library so it isn't quite so ancient.
+  * this release is built for Android 2.3 and newer (Google is dropping developer tools support for 2.2 and earlier).
   * updated javarosa library (2016-04-21):
     * fix date, time, dateTime handling of time zones (in collaboration with SurveyCTO)
     * fix itemset choice lists -- various issues.
