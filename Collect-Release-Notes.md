@@ -7,6 +7,9 @@ Production Release
   * improved arabic support
   * security fix: random number generator fix [here](http://android-developers.blogspot.com/2013/08/some-securerandom-thoughts.html)
   * support for a subset of Markdown mark-up in text prompts (see [xlsform](http://xlsform.org/)).
+  * new select-one with search appearance prompt (contributed by rkmittal)
+  * replace old "maps" appearance dialog with dialog similar to "placement-map" but without the ability to move the location pin.
+  * add support for audio reading of prompts and select choices (contributed by Nafundi)
   * updated to use Apache 4.5.2 libraries -- should support SNI server identification
   * updated google-play-services library so it isn't quite so ancient.
   * this release is built for Android 2.3 and newer (Google is dropping developer tools support for 2.2 and earlier).
@@ -20,8 +23,6 @@ Production Release
     * better detection and handling of binary-file-format changes across versions
     * build with Java 7
   * add direct publishing into Google Sheets and downloading of forms from Google Drive (contributed by Google Earth Outreach / Nafundi )
-  * replace old "maps" appearance dialog with dialog similar to "placement-map" but without the ability to move the location pin.
-  * add support for audio reading of prompts and select choices (contributed by Nafundi)
 
 # Collect 1.4.7
 
