@@ -11,7 +11,7 @@ It is recommended that you first use ODK Briefcase to make a copy of all data on
   1. repeat 3-6 until current.
   1. enable submissions to ODK Aggregate via the Forms Management tab.
 
-Note that the submission Filter broke beginning with ODK Aggregate 1.4.6, so if you use it, you should stop the upgrade at ODK Aggregate 1.4.5.
+Note that the submission Filter broke beginning with ODK Aggregate 1.4.6, so if you use it, you should upgrade through to at least 1.4.8. Submission filters were fixed in ODK Aggregate 1.4.8.
 
 e.g., 
 
