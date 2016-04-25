@@ -1,3 +1,27 @@
+# Collect 1.4.9
+
+Production Release
+
+## rev 1059
+  * updated translations
+  * improved arabic support
+  * security fix: random number generator fix [here](http://android-developers.blogspot.com/2013/08/some-securerandom-thoughts.html)
+  * support for a subset of Markdown mark-up in text prompts (see [xlsform](http://xlsform.org/)).
+  * updated to use Apache 4.5.2 libraries -- should support SNI server identification
+  * updated google-play-services library so it isn't quite so ancient.
+  * updated javarosa library (2016-04-21):
+    * fix date, time, dateTime handling of time zones (in collaboration with SurveyCTO)
+    * fix itemset choice lists -- various issues.
+    * fix jr:choice-name() context resolution so that it can work with relative paths and repeat groups (SurveyCTO contribution).
+    * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
+    * add CONTROL_FILE_CAPTURE for future arbitrary-file-attachment handling
+    * use consistent UTF-8 treatment when writing and reading files
+    * better detection and handling of binary-file-format changes across versions
+    * build with Java 7
+  * add direct publishing into Google Sheets and downloading of forms from Google Drive (contributed by Google Earth Outreach / Nafundi )
+  * replace old "maps" appearance dialog with dialog similar to "placement-map" but without the ability to move the location pin.
+  * add support for audio reading of prompts and select choices (contributed by Nafundi)
+
 # Collect 1.4.7
 
 Production Release
