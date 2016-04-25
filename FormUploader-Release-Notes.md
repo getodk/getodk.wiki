@@ -8,6 +8,14 @@ Form Uploader is a standalone application used to upload form definitions and th
 
 ### Form Uploader 1.4.9 Production
   * update to javarosa-2016-04-21.jar
+    * fix date, time, dateTime handling of time zones (in collaboration with SurveyCTO)
+    * fix itemset choice lists -- various issues.
+    * fix jr:choice-name() context resolution so that it can work with relative paths and repeat groups (SurveyCTO contribution).
+    * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
+    * add CONTROL_FILE_CAPTURE for future arbitrary-file-attachment handling
+    * use consistent UTF-8 treatment when writing and reading files
+    * better detection and handling of binary-file-format changes across versions
+    * build with Java 7
   * update to Apache HttpClient 4.5.2 (should support SNI hosts)
 
 ### Form Uploader 1.4.6 Production
