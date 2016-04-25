@@ -89,6 +89,7 @@ The first one will generally report the version. E.g.,
 -----------------------
 # Aggregate v1.4.9
   1. update to javarosa 2016-04-21
+    * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
   1. fix AppEngine adaptation layer for Apache HttpClient so that Oauth2 authentications work
   1. change version string in ODKAggregateAppEngineUpdater.jar to be a date stamp (2016-04-21)
 
