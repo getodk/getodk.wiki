@@ -6,7 +6,7 @@ Production Release
   * updated translations
   * improved arabic support
   * security fix: random number generator fix [here](http://android-developers.blogspot.com/2013/08/some-securerandom-thoughts.html)
-  * support for a subset of Markdown mark-up in text prompts (see [xlsform](http://xlsform.org/)).
+  * support for a subset of Markdown mark-up in text prompts (see [xlsform](http://xlsform.org/), contributed by Nafundi).
   * new select-one with search appearance prompt (contributed by rkmittal)
   * replace old "maps" appearance dialog with dialog similar to "placement-map" but without the ability to move the location pin.
   * add support for audio reading of prompts and select choices (contributed by Nafundi)
