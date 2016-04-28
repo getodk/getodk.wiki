@@ -1,3 +1,10 @@
+# Collect 1.4.10
+
+Production Release
+
+## rev 1051
+  * fix for crashes when server requests BasicAuth authentication.
+
 # Collect 1.4.9
 
 Production Release
