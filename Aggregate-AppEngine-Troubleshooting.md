@@ -11,14 +11,12 @@ There are 2 sets of Logs produced by AppEngine:
   * The backend logs (i.e., the 'background' version) report actions performed through the built-in periodic watchdog process (that restarts any publishing tasks or file exports that have failed) and all export-to-file actions (export to CSV, KML or as JSON file formats).
 
 To access your application logs:
-  * Go to your dashboard via: https://appengine.google.com/
-  * Choose your application id.
-  * Click on "Logs",
-  * To view the frontend log, choose "Version" and select '1' or choose 'All Versions' to look at all frontend logs (this choice excludes the backend logs).
-  * To view the backend log, choose "Version" and select 'background'
-  * Choose 'Show:' Logs with minimum severity: 'Error'
-  * Expand 'Options'
-  * Select 'Search'
+  * Go to the logging page of Google Cloud Platform: https://console.cloud.google.com/logs
+  * Choose your application id from the drop-down in the top right of the screen.
+  * To view the log for the website, choose "App Engine, Default Module" then navigate under "App Engine" and choose "default", and choose "All Versions".
+  * To view the log for the background worker, (which is used for exporting CSVs and publishing already-recorded submissions to external servers (e.g., Fusion Tables), choose "App Engine, Default Module" then navigate under "App Engine" and choose "background" and choose "All Versions".
+  * Choose 'Any Log Level' and change to 'Error'
+  * You can filter the resulting list further by using a search filter, entered in the text box above these drop-down selections.
 
 You will likely see some logging entries for the time period in which you experienced the errors.
 
@@ -26,17 +24,17 @@ You may be able to correlate these errors with performance problems reported on 
 
 # Inviting Someone to be a Developer
 
-Go to https://appengine.google.com and select the application id you're having trouble with.  This presents the **Dashboard** for this application.
+Go to https://console.cloud.google.com/permissions/projectpermissions and select the application id you're having trouble with from the top right drop-down.  This presents the **Permissions** dashboard for this application.
 
-On the left sidebar, select **Permissions** under the **Administration** heading.
+Choose "Add Members"
 
-Enter the full email address (e.g., mitchellsundt@gmail.com) under the **Invite a user to collaborate on this application** heading.
+Enter the full email address (e.g., mitchellsundt@gmail.com) of the user you want to give (widespread) access to your site.
 
-Choose **Developer** as the **Role**.
+Choose **Owner** as the **Role** (at the moment, the granularity of the other permissions is insufficient to view and modify an App Engine instance).
 
-Click **Invite User**
+Click **Add**
 
-Please also send an e-mail identifying the appengine application id and issue.  While we can correlate problems with invitations by looking at the administrators of the application, it helps if we have an e-mail from you identifying your application id and issue.
+Please also send an e-mail identifying the App Engine application id and issue.  While we can correlate problems with invitations by looking at the administrators of the application, it helps if we have an e-mail from you identifying your application id and issue.
 
 # Adding Someone as Site Admin
 
@@ -54,9 +52,9 @@ Click **Save Changes**
 
 And finally, Click **Change Password** and supply a password.
 
-You will then need to send a private e-mail identifying the appengine application id and issue and notifying us that we've been added as site administrators.  It is the only way we'll know that this has been done.
+You will then need to send a private e-mail identifying the App Engine application id and issue and notifying us that we've been added as site administrators.  It is the only way we'll know that this has been done.
 
-# Repairing your AppEngine Database Yourself
+# Repairing your App Engine Database Yourself
 
 This is occasionally necessary because Google can kill the server process during a form update before the newer form definition is fully processed, or before the older form definition is fully removed from the system.
 
@@ -82,9 +80,7 @@ If a form definition is corrupted (and you are seeing infinite refreshes), we re
 
 The steps are as follows:
 
-Go to the appengine dashboard for your app via https://appengine.google.com/
-
-Click on 'Datastore Viewer' on the left side panel
+Go to the Datastore dashboard for your app via https://console.cloud.google.com/datastore/entities/query and select the application id from the top right drop-down list.
 
 The Kinds (data tables) that you will need to look at and clean up are:
 
@@ -128,7 +124,7 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 The steps are as follows:
 
-(1) Open your AppEngine dashboard here: https://appengine.google.com/ And click on the 'Logs' link in the left sidebar. Then choose to view logs with errors. On AppEngine, there are two `Versions` of the server. You need to look at the logs for both the version **1** and version **background**. If running on Tomcat or another webserver, look in your server logs.
+(1) Open your Logging dashboard here: https://console.cloud.google.com/logs and select your application id from the top right drop-down list. Then choose to view logs with errors. On AppEngine, there are two `modules` on the server. You need to look at the logs for both the module **default** and module **background**. If running on Tomcat or another webserver, look in your server logs.
 
 (2) If you are running ODK Aggregate 1.4.5 or higher, there will be a detailed error message in them indicating the exact location of the problem. Something like:
 ```
@@ -136,12 +132,11 @@ Error: Problem persisting data or accessing data [ChoiceSubmissionType:getValueF
 ```
 Make note of all such detailed errors in your log file. In particular, you need to make note of all YOUR\_DATA\_TABLE\_NAME and XXXXXX values. In most cases, `_PARENT_AURI` will be referenced. In some cases, there might be two clauses, `_TOP_LEVEL_AURI` and `_PARENT_AURI`, and in others, there might be a reference to `_DOM_AURI`. Make note of all of these variations.
 
-(3) Click on the Datastore Viewer link in the left sidebar. Then click on the link for the 'new Datastore Query page'. This will take you to a URL like:
-```
-https://console.developers.google.com/project/YOUR_APPLICATION_ID/datastore/query?src=acinvite&versionId=1&moduleId=default
-```
+(3) Open your Datastore dashboard here: https://console.cloud.google.com/datastore/entities/query and select your application id from the top right drop-down list. 
 
-(4) Select Query using GQL. For non-AppEngine installations, open your database admin tool (e.., MySQL Workbench or PgAdmin).
+(4) Click on the link for the 'Query by GCL'
+
+For non-App-Engine installations, open your database admin tool (e.., MySQL Workbench or PgAdminIII).
 
 (5) Now, for each data table name and XXXXX value in step (2), execute a query of the form:
 ```
