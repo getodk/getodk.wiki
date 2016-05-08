@@ -4,8 +4,8 @@ Production Release
 
 ## rev 1061
   * fix for crashes when server requests BasicAuth authentication.
-  * fix for clickable HTML links
-  * fix for downloading XML files from Google Drive
+  * fix for clickable HTML links (Contributed by Nafundi)
+  * fix for downloading XML files from Google Drive (Contributed by Nafundi)
 
 # Collect 1.4.9
 
