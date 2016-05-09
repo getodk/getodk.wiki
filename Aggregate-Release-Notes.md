@@ -92,6 +92,8 @@ The first one will generally report the version. E.g.,
     * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
   1. fix AppEngine adaptation layer for Apache HttpClient so that Oauth2 authentications work
   1. change version string in ODKAggregateAppEngineUpdater.jar to be a date stamp (2016-04-21)
+  1. fix ODK 2.0 interfaces to support ODK Aggregate username / password for authentication.
+  1. fix ODK 2.0 Sync so that a delete-table request can be repeated until successful or Not Found (404) when it times out.
 
 ## Upgrading
 
