@@ -4,6 +4,41 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## rev 202 (May 2016)
+Alpha
+  * Known Issue: ODK Survey when returning from sub-form (e.g., linked table), has a problem restoring to the parent form. The work-around is to check the keep-only-one-activity checkbox under the system settings' developer options.
+  * all tools: fix 1MB database fetch limitation that prevented large datasets from being manipulated.
+  * all tools: consolidate server and device settings into common settings dialogs
+  * all tools: implement "reset configuration" action on settings screen to trigger tools to re-initialize (not yet fully implemented across all tools)
+  * Sync: support ODK Aggregate username / password for authentication in addition to Google accounts.
+  * Sync: rework UI: if you close then return to the Sync UI, it will re-discover the already-running sync and provide detailed reporting of its progress.
+  * Sync: rework implementation to use adapted Apache 4.5.2 HttpClient and eliminate dependency on deprecated built-in Apache libraries and previously-used Wink library.
+  * Survey: remove legacy ODK 1.x form download and form upload functionality.
+
+## rev 200 (March 2016)
+Reset to Alpha
+  * Known Issue: ODK Survey when returning from sub-form (e.g., linked table), has a problem restoring to the parent form. The work-around is to check the keep-only-one-activity checkbox under the system settings' developer options.
+  * all tools: new ODK Services APK handles all database access, hosts content providers, and serves web pages to our webkits.
+  * all tools: instance file attachments are now instance-relative ("rowPath") paths; they were app-relative.
+  * all tools: restructure directories into config, data, output, system. 
+     * config is sync'd / shared config.
+     * data holds database and instance file attachments. sync'd into data and instance-attachment tables.
+     * output holds logging archives and csv and copies of attachments when exporting to CSV.
+     * system is maintained by the individual APKs and holds non-user-modifiable files.
+  * all tools: use 'default' for the application name (/sdcard/opendatakit/default) vs. the older tool-specific names.
+  * all tools: update Google Play Services to a version circa Android 4.1
+  * Services: use custom SQLite database implementation.
+  * Survey/Tables: restructure to use the odkCommon and odkData injected objects in Javascript layers. Restructure to share a common Android View and to process database requests with a common abstraction.
+  * Tables: database interactions are now asynchronous (were synchronous; blocking UI).
+  * Tables: remove graph view functionality. This is now considered a special case of list views.
+  * Tables: remove add-point-on-map functionality (pending bug fix).
+  * Tables: remove the functionality to launch ODK Collect from ODK Tables.
+  * Tables: limit color rule functionality (the ability to define color rules will reappear in app designer)
+  * Tables: fix csv export/import bug that was preventing handling of commas within text fields.
+  * Sync: bulk-upload of attachments (requires ODK Aggregate 1.4.9 or higher)
+  * deprecate APK: the old ODK Sync functionality is now embedded within ODK Services. ODK Sync APK no longer exists.
+  * all tools: migrate to Github and restructure for Android Studio
+
 ## rev 128 (May 2015)
 Sync Alpha-2 ONLY
   * fix for incorrectly handling gzip data
