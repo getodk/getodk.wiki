@@ -120,7 +120,7 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 (7) Go through, starting at `opendatakit._form_info_fileset`, and delete all the records that need to be deleted.
 
-## Reparing a Filled-in Form Submission
+## Repairing a Filled-in Form Submission
 
 The steps are as follows:
 
