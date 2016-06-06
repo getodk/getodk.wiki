@@ -130,6 +130,8 @@ The steps are as follows:
 ```
 Error: Problem persisting data or accessing data [ChoiceSubmissionType:getValueFromEntity] SQL: SELECT * FROM opendatakit.YOUR_DATA_TABLE_NAME WHERE _PARENT_AURI = XXXXXX ORDER BY _PARENT_AURI
 ```
+In the new Google Cloud Platform console, each entry in the logging display is a single request to the server. Choose one of the requests that are in error (prefixed by a red box containing two exclamation points ('!!')). Expand it to display the first 10 log entries during the processing of this request, then choose "Show All" to see all remaining log entries. The error will be the last or the next-to-last entry in that list.
+
 Make note of all such detailed errors in your log file. In particular, you need to make note of all YOUR\_DATA\_TABLE\_NAME and XXXXXX values. In most cases, `_PARENT_AURI` will be referenced. In some cases, there might be two clauses, `_TOP_LEVEL_AURI` and `_PARENT_AURI`, and in others, there might be a reference to `_DOM_AURI`. Make note of all of these variations.
 
 (3) Open your Datastore dashboard here: https://console.cloud.google.com/datastore/entities/query and select your application id from the top right drop-down list. 
