@@ -4,9 +4,26 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## rev 204 (June 2016)
+Alpha
+  * Rewrite the UI and the internals of ODK Services synchronization logic to improve error reporting and to provide progress and outcome dialogs during a sync.
+  * Fix bug that caused file manifests to always be requested during sync, rather than optimizing those fetch requests.
+  * Fix bug that prevented deletes of data records from taking effect on the server.
+  * Fix bug causing the table-level sync status to be updated after it had already been placed into a failure state.
+  * Fix bug that caused row-level file attachments to sometimes not be sync'd if alternative sync settings (Upload Attachments Only, Download Attachments Only, Do Not Sync Attachments) were used - in particular, when switching among these and the default Fully Sync Attachments setting.
+  * Fix bug affecting database service connection establishment / loss detection, and the notification of all such changes to the currently-active Activity and View.
+  * Fix bug affecting ODK Survey sub-forms. These now properly refresh the parent form when returning from the sub-form.
+  * Fix font size scaling issue that caused HTML text to be tiny on higher-resolution tablets. This affected both ODK Tables and ODK Survey (scaling of text on non-HTML Menus and Dialogs has not yet been implemented).
+  * ODK Survey now acts similarly to ODK Tables when Settings / Reset Configuration is chosen.
+  * Fix ODK Survey Contents-menu bug.
+  * General update of icons and clean-up of drawable resources included in APKs.
+  * Add test documentation and working UI Tests to ODK Tables.
+  * Integrate ODK Scan form designer into the App Designer (preliminary to first Alpha release of ODK Scan).
+
 ## rev 202 (May 2016)
 Alpha
   * Known Issue: ODK Survey when returning from sub-form (e.g., linked table), has a problem restoring to the parent form. The work-around is to check the keep-only-one-activity checkbox under the system settings' developer options.
+  * Known Issue: when uploading data records with large numbers of attachments on each data row (e.g., ODK Scan datasets), there is a < 1% chance of data corruption of the attachment manifest on the server. This is an issue with ODK Aggregate 1.4.10. When 1.4.11 is released, please upgrade to that version.
   * all tools: fix 1MB database fetch limitation that prevented large datasets from being manipulated.
   * all tools: consolidate server and device settings into common settings dialogs
   * all tools: implement "reset configuration" action on settings screen to trigger tools to re-initialize (not yet fully implemented across all tools)
