@@ -47,7 +47,7 @@ Reset to Alpha
   * Services: use custom SQLite database implementation.
   * Survey/Tables: restructure to use the odkCommon and odkData injected objects in Javascript layers. Restructure to share a common Android View and to process database requests with a common abstraction.
   * Tables: database interactions are now asynchronous (were synchronous; blocking UI).
-  * Tables: remove graph view functionality. This is now considered a special case of list views.
+  * Tables: remove graph view functionality. This is now considered a special case of list views. I.e., create a list view HTML page and create your graphs directly with a Javascript graph library (e.g., d3). The now-removed graph view functionality provided a heavy-handed, cumbersome, mechanism for creating limited-capability graphs of datasets, with the graph parameters stored in the properties.csv file. Directly using d3 yields a much more flexible, more powerful, simpler, presentation of information. 
   * Tables: remove add-point-on-map functionality (pending bug fix).
   * Tables: remove the functionality to launch ODK Collect from ODK Tables.
   * Tables: limit color rule functionality (the ability to define color rules will reappear in app designer)
