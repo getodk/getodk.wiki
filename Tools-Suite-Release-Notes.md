@@ -7,8 +7,9 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 ## rev 204 (June 2016)
 Alpha
   * KNOWN BUG: media files for table-specific configuration files under the config/assets/csv folder are not sync'd up/down from the server. This requires a code change in ODK Aggregate.
-  * KNOWN BUG: Syncing rows with more than one media file attachment can cause database corruption (most likely) on App Engine systems. The failure rate is < 1% for these records. This requires a code change in ODK Aggregate.
+  * KNOWN BUG: Syncing rows that contain more than one media file attachment can cause database corruption (most likely) on App Engine systems. The failure rate is < 1% for these records. This requires a code change in ODK Aggregate. In our test data set of ~450 rows with 30-60 attachments on each row, we have seen ~6 rows with data corruption.
   * KNOWN BUG: Occasionally, if ODK Survey has not yet been started, and needs to run the initialization logic, it can forget what form it was attempting to open and instead display the "default form" with a message about specifying a form_path in the URL. The work-around is to back out of ODK Survey and re-launch it.
+  * KNOWN BUG: If the anonymousUser has Synchronize Tables permissions, you cannot Reset App Server using an appropriately-privileged username or Google account. You must revoke Synchronize Tables permissions from the anonymousUser prior to the reset (and then restore them afterward).
   * SCHEMA CHANGE: The data tables in the various example apps within the tablesdemo have had schema changes. These data tables now have ODK Survey forms defined on them so you can now, for example, create your own Tea house or add a Tea type.
   * Rewrite the UI and the internals of ODK Services synchronization logic to improve error reporting and to provide progress and outcome dialogs during a sync.
   * Fix bug that caused file manifests to always be requested during sync, rather than optimizing those fetch requests.
