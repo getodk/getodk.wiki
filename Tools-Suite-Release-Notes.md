@@ -9,6 +9,7 @@ Alpha
   * KNOWN BUG: media files for table-specific configuration files under the config/assets/csv folder are not sync'd up/down from the server. This requires a code change in ODK Aggregate.
   * KNOWN BUG: Syncing rows with more than one media file attachment can cause database corruption (most likely) on App Engine systems. The failure rate is < 1% for these records. This requires a code change in ODK Aggregate.
   * KNOWN BUG: Occasionally, if ODK Survey has not yet been started, and needs to run the initialization logic, it can forget what form it was attempting to open and instead display the "default form" with a message about specifying a form_path in the URL. The work-around is to back out of ODK Survey and re-launch it.
+  * SCHEMA CHANGE: The data tables in the various example apps within the tablesdemo have had schema changes. These data tables now have ODK Survey forms defined on them so you can now, for example, create your own Tea house or add a Tea type.
   * Rewrite the UI and the internals of ODK Services synchronization logic to improve error reporting and to provide progress and outcome dialogs during a sync.
   * Fix bug that caused file manifests to always be requested during sync, rather than optimizing those fetch requests.
   * Fix bug that prevented deletes of data records from taking effect on the server.
