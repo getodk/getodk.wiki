@@ -87,6 +87,22 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.10
+  1. on AppEngine, add advisory memcache interactions inside database mutex implementation (TaskLockImpl) to detect and thereby reduce race conditions that could lead to database corruption. These changes do not alter the fundamental mutex mechanism. They may reduce the likelihood of a mutex failure.
+  1. fix ODK 2.0 sync: table-specific pre-loaded instance attachments under `config/assets/csv/tableid/instances/...` were not being identified as table-specific.
+  1. fix ODK 2.0 sync: add mutex around app-level file, table-level file and row-level attachment REST interactions. Eliminates the possibility of joint-updating that could corrupt the app-, table- or row-level manifests.
+  1. fix ODK 2.0 sync: change row-level file attachment bulk-update to not refetch the manifest after adding each file attachment. This had caused 1% failure rate on row-level attachment syncing when there were large numbers of file attachments (30-60) for each row.
+  1. fix ODK 2.0 sync: when authorization fails (permission denied), return UNAUTHORIZED response rather than DENIED. This reports an authorization failure on the client vs. a protocol error.
+
+## Upgrading
+
+  1. For ODK 1.x uses, no special upgrade steps are required.
+  1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
+  1. For ODK 2.0 uses, if you have pre-loaded datasets (via tables.init) that have row-level attachments (e.g., geotagger example dataset), you should:
+    1. remove these incorrectly-categorized files from the server (anything under `assets/csv/table_id/instances/...` on the `Manage App Level Files` sub-tab) 
+    1. deploy your device configuration to a clean device
+    1. `Reset App Server` to correctly upload these files so that they appear under the `Manage Table Level Files` sub-tab.
+
 # Aggregate v1.4.9
   1. update to javarosa 2016-04-21
     * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
@@ -98,7 +114,7 @@ The first one will generally report the version. E.g.,
 ## Upgrading
 
   1. No special upgrade steps required.
-  1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200 and higher tools.
+  1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
 
 # Aggregate v1.4.8
   1. Submission Filters are once again working.
