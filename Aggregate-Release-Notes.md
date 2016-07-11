@@ -89,8 +89,9 @@ The first one will generally report the version. E.g.,
 -----------------------
 # Aggregate v1.4.11
   1. add a mutex around ODK 1.x form submission creation and updating. This should eliminate submission data corruption.
+  1. if only ODK 2.0 privileges are assigned, hide the Submissions tab.
   1. fix: advisory memcache interaction to delete the entry when rolling back the datastore update.
-  1. add "Tables Super-user" as a configurable user capability. Users with this capability are able to modify the table-level and row-level privileges on ODK 2.0 data tables. These privileges are advisory and do not provide strong access or revision control.
+  1. add "Tables Super-user" as a configurable user capability. Users with this capability are able to modify the table-level and row-level privileges on ODK 2.0 rev 206 data tables. These privileges are advisory and do not provide strong access or revision control.
   1. add "/roles/granted" URL that returns the roles granted to an authenticated username or google account. This is used by ODK 2.0 rev 206 tools to determine and save the capabilities of the configured user on a device. Those capabilities are then used to apply advisory access controls on the tables and rows.
 
 ## Upgrading
