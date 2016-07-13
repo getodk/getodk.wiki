@@ -122,6 +122,8 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 ## Repairing a Filled-in Form Submission
 
+NOTE: Upgrading to ODK Aggregate 1.4.11 should greatly reduce the frequency of this occurring. See the aggregate release notes for how to upgrade.
+
 The steps are as follows:
 
 (1) Open your Logging dashboard here: https://console.cloud.google.com/logs and select your application id from the top right drop-down list. Then choose to view logs with errors (change from `Any log level` to `Error`). On AppEngine, there are two `modules` on the server. You need to look at the logs for both the module **default** and module **background**. To do that, open the leftmost filter box, choose `App Engine` and select `All services`. If running on Tomcat or another webserver, look in your server logs.
