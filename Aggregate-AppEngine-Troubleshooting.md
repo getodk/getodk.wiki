@@ -124,15 +124,34 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 The steps are as follows:
 
-(1) Open your Logging dashboard here: https://console.cloud.google.com/logs and select your application id from the top right drop-down list. Then choose to view logs with errors. On AppEngine, there are two `modules` on the server. You need to look at the logs for both the module **default** and module **background**. If running on Tomcat or another webserver, look in your server logs.
+(1) Open your Logging dashboard here: https://console.cloud.google.com/logs and select your application id from the top right drop-down list. Then choose to view logs with errors (change from `Any log level` to `Error`). On AppEngine, there are two `modules` on the server. You need to look at the logs for both the module **default** and module **background**. To do that, open the leftmost filter box, choose `App Engine` and select `All services`. If running on Tomcat or another webserver, look in your server logs.
 
-(2) If you are running ODK Aggregate 1.4.5 or higher, there will be a detailed error message in them indicating the exact location of the problem. Something like:
+(2a) If you are running ODK Aggregate 1.4.5 or higher, the filtered list of requests with errors should not be empty; if it is, see step (2b). 
+
+Each entry in the logging display is a single request to the server. Choose one of the requests that are in error (prefixed by a red box containing two exclamation points ('!!')). Expand it to display the first 10 log entries during the processing of this request, then choose "Show All" to see all remaining log entries. The error will be the last or the next-to-last entry in that list.  You should see a detailed error message that indicates the exact location of the problem. Something like:
 ```
 Error: Problem persisting data or accessing data [ChoiceSubmissionType:getValueFromEntity] SQL: SELECT * FROM opendatakit.YOUR_DATA_TABLE_NAME WHERE _PARENT_AURI = XXXXXX ORDER BY _PARENT_AURI
 ```
-In the new Google Cloud Platform console, each entry in the logging display is a single request to the server. Choose one of the requests that are in error (prefixed by a red box containing two exclamation points ('!!')). Expand it to display the first 10 log entries during the processing of this request, then choose "Show All" to see all remaining log entries. The error will be the last or the next-to-last entry in that list.
 
 Make note of all such detailed errors in your log file. In particular, you need to make note of all YOUR\_DATA\_TABLE\_NAME and XXXXXX values. In most cases, `_PARENT_AURI` will be referenced. In some cases, there might be two clauses, `_TOP_LEVEL_AURI` and `_PARENT_AURI`, and in others, there might be a reference to `_DOM_AURI`. Make note of all of these variations.
+
+(2b) If you don't find any log entries with errors, then the data corruption may affect only the attachments to the form (or, for encrypted forms, the encrypted submission, which is handled like an attachment to a "submission placeholder"). In that case, clear the log level filter (resetting it to `Any log level`). Then scroll down to the bottom of the log, and begin scrolling up. 
+
+You are looking for `GET` requests that return a 500 response code (internal server error). Here is an example of such a request:
+
+  `13:38:54.070 GET 500 211 B 99 ms Chrome 51 /view/binaryData?blobKey=female_crf_encrypt_V3%5B%40version%3Dnull+and+%40uiVersion%3Dnull%5D%2Fdata%5B%40key%3Duuid%3Ad8b27831-8b3a-491d-9c5f-773f8acfe049%5D%2FencryptedXmlFile&previewImage=true`
+
+If you take the blobKey argument (everything from `blobKey=` to the `&`) and run it through a URL decoder (e.g., [http://meyerweb.com/eric/tools/dencoder/] ) you get this:
+
+  `female_crf_encrypt_V3[@version=null and @uiVersion=null]/data[@key=uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049]/encryptedXmlFile`
+
+This identifies the problem:
+
+  form ID:   `female_crf_encrypt_V3`
+
+  instance ID: `uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049`
+ 
+  XPath of the field (attachment) causing the problem: `/data/encryptedXmlFile`
 
 (3) Open your Datastore dashboard here: https://console.cloud.google.com/datastore/entities/query and select your application id from the top right drop-down list. 
 
@@ -140,7 +159,7 @@ Make note of all such detailed errors in your log file. In particular, you need 
 
 For non-App-Engine installations, open your database admin tool (e.., MySQL Workbench or PgAdminIII).
 
-(5) Now, for each data table name and XXXXX value in step (2), execute a query of the form:
+(5) Now, for each data table name and XXXXX value in step (2a), execute a query of the form:
 ```
 SELECT * FROM `opendatakit.YOUR_TABLE_NAME` WHERE _PARENT_AURI = "XXXXXX"
 ```
@@ -150,6 +169,41 @@ Take special note of the backquote around the opendatakit.-qualified table name,
 
 (7) Select the rows with the earliest (oldest) `_LAST_UPDATE_DATE` and choose 'Delete'
 
-(8) Use ODK Briefcase to Pull data from your server. If it fails, repeat all these steps. Continue repeating until ODK Briefcase completes without errors.
+(8) Use ODK Briefcase to Pull data from your server. If it fails, repeat all these steps. Continue repeating until ODK Briefcase completes without errors or only errors of the form (2b) are found.
 
 If your form has many repeat groups or multiple-choice questions, there may be a considerable number of duplicates.
+
+(9) For errors of the form (2b), there is some additional sleuthing required.
+
+First, on the Query by GQL page, execute a copy of this query with the form id from (2b):
+
+```
+  select * from `opendatakit._form_info_submission_association` where SUBMISSION_FORM_ID = "female_crf_encrypt_V3"
+```
+
+replacing `female_crf_encrypt_V3` with the form id you found in step (2b).
+
+Make note of the value of the URI_SUBMISSION_DATA_MODEL field (in this example it is `uuid:72a64ffe-f751-4a8a-a65c-54a23219fc5f`).
+
+Then execute this query, putting that value, and the field name found in step (2b) (without any leading XPath terms) into your copy of the query:
+
+```
+select * from `opendatakit._form_data_model` where URI_SUBMISSION_DATA_MODEL = "uuid:72a64ffe-f751-4a8a-a65c-54a23219fc5f" and ELEMENT_NAME = "encryptedXmlFile"
+```
+
+This will generally yield 3 rows. Scroll to the right to find the `PERSIST_AS_TABLE_NAME` column and make note of the 3 table names. 
+
+The data corruption is in those 3 tables. If `BAD_TABLE_BN`, `BAD_TABLE_REF` and `BAD_TABLE_BLB` are the 3 tables, and the instance id from (2b) is `uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049`, then the queries to examine are of the form:
+
+```
+select * from `opendatakit.BAD_TABLE_BN` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
+select * from `opendatakit.BAD_TABLE_REF` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
+select * from `opendatakit.BAD_TABLE_BLB` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
+```
+
+The data corruption is either:
+  1. There are two or more entries (or missing entries) for a given _ORDINAL_NUMBER in the ..._BN table. This field should start 1, 2, ...
+  1. There are two or more entries (or missing entries) for a given (PART, _DOM_AURI) tuple. These should also start 1, 2, ...
+
+
+As before, select the rows with the earliest (oldest) `_LAST_UPDATE_DATE` and choose 'Delete'
