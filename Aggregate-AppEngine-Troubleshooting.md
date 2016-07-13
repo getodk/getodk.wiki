@@ -141,17 +141,17 @@ Make note of all such detailed errors in your log file. In particular, you need 
 
 You are looking for `GET` requests that return a 500 response code (internal server error). Here is an example of such a request:
 
-  `13:38:54.070 GET 500 211 B 99 ms Chrome 51 /view/binaryData?blobKey=female_crf_encrypt_V3%5B%40version%3Dnull+and+%40uiVersion%3Dnull%5D%2Fdata%5B%40key%3Duuid%3Ad8b27831-8b3a-491d-9c5f-773f8acfe049%5D%2FencryptedXmlFile&previewImage=true`
+  `13:38:54.070 GET 500 211 B 99 ms Chrome 51 /view/binaryData?blobKey=female_crf_encrypt_V3%5B%40version%3Dnull+and+%40uiVersion%3Dnull%5D%2Fdata%5B%40key%3Duuid%3Ad8b27831-8b3a-491d-9c5f-783f8acfe049%5D%2FencryptedXmlFile&previewImage=true`
 
 If you take the blobKey argument (everything from `blobKey=` to the `&`) and run it through a URL decoder (e.g., [http://meyerweb.com/eric/tools/dencoder/] ) you get this:
 
-  `female_crf_encrypt_V3[@version=null and @uiVersion=null]/data[@key=uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049]/encryptedXmlFile`
+  `female_crf_encrypt_V3[@version=null and @uiVersion=null]/data[@key=uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049]/encryptedXmlFile`
 
 This identifies the problem:
 
   form ID:   `female_crf_encrypt_V3`
 
-  instance ID: `uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049`
+  instance ID: `uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049`
  
   XPath of the field (attachment) causing the problem: `/data/encryptedXmlFile`
 
@@ -195,17 +195,16 @@ select * from `opendatakit._form_data_model` where URI_SUBMISSION_DATA_MODEL = "
 
 This will generally yield 3 rows. Scroll to the right to find the `PERSIST_AS_TABLE_NAME` column and make note of the 3 table names. 
 
-The data corruption is in those 3 tables. If `BAD_TABLE_BN`, `BAD_TABLE_REF` and `BAD_TABLE_BLB` are the 3 tables, and the instance id from (2b) is `uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049`, then the queries to examine are of the form:
+The data corruption is in those 3 tables. If `BAD_TABLE_BN`, `BAD_TABLE_REF` and `BAD_TABLE_BLB` are the 3 tables, and the instance id from (2b) is `uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049`, then the queries to examine are of the form (with substituted names and values appropriate to your situation):
 
 ```
-select * from `opendatakit.BAD_TABLE_BN` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
-select * from `opendatakit.BAD_TABLE_REF` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
-select * from `opendatakit.BAD_TABLE_BLB` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-773f8acfe049"
+select * from `opendatakit.BAD_TABLE_BN` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049"
+select * from `opendatakit.BAD_TABLE_REF` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049"
+select * from `opendatakit.BAD_TABLE_BLB` where _TOP_LEVEL_AURI = "uuid:d8b27831-8b3a-491d-9c5f-783f8acfe049"
 ```
 
 The data corruption is either:
   1. There are two or more entries (or missing entries) for a given _ORDINAL_NUMBER in the ..._BN table. This field should start 1, 2, ...
   1. There are two or more entries (or missing entries) for a given (PART, _DOM_AURI) tuple. These should also start 1, 2, ...
-
 
 As before, select the rows with the earliest (oldest) `_LAST_UPDATE_DATE` and choose 'Delete'
