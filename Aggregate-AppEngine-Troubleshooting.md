@@ -122,7 +122,7 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 ## Repairing a Filled-in Form Submission
 
-NOTE: Upgrading to ODK Aggregate 1.4.11 should greatly reduce the frequency of this occurring. See the aggregate release notes for how to upgrade.
+NOTE: Upgrading to ODK Aggregate 1.4.11 should greatly reduce the frequency of this occurring. See the aggregate release notes for how to upgrade. Upgrading will not correct and already-corrupted filled-in form submission. You will still need to perform the steps below. But, after upgrading, you are considerably less likely to have this problem recur.
 
 The steps are as follows:
 
