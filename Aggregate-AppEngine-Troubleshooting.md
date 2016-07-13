@@ -118,11 +118,11 @@ Make note of the ID/name ( particularly the uuid:234d-... part) of the two entri
 
 (7) Now, figure out the set of records that need to be deleted from these tables such that the newest TRUE `opendatakit._form_info_submission_association` entry is preserved.
 
-(7) Go through, starting at `opendatakit._form_info_fileset`, and delete all the records that need to be deleted.
+(8) Go through, starting at `opendatakit._form_info_fileset`, and delete all the records that need to be deleted.
 
 ## Repairing a Filled-in Form Submission
 
-NOTE: Upgrading to ODK Aggregate 1.4.11 should greatly reduce the frequency of this occurring. See the aggregate release notes for how to upgrade. Upgrading will not correct and already-corrupted filled-in form submission. You will still need to perform the steps below. But, after upgrading, you are considerably less likely to have this problem recur.
+NOTE: Upgrading to ODK Aggregate 1.4.11 should greatly reduce the frequency of this occurring. See the aggregate release notes for how to upgrade. Upgrading will not correct an already-corrupted filled-in form submission. You will still need to perform the steps below. But, after upgrading, you are considerably less likely to have this problem recur.
 
 The steps are as follows:
 
