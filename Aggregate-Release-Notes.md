@@ -91,14 +91,14 @@ The first one will generally report the version. E.g.,
   1. add a mutex around ODK 1.x form submission creation and updating. This should eliminate submission data corruption.
   1. if only ODK 2.0 privileges are assigned, hide the Submissions tab.
   1. fix: advisory memcache interaction to delete the entry when rolling back the datastore update.
-  1. add "Tables Super-user" as a configurable user capability. Users with this capability are able to modify the table-level and row-level privileges on ODK 2.0 rev 206 data tables. These privileges are advisory and do not provide strong access or revision control.
-  1. add "/roles/granted" URL that returns the roles granted to an authenticated username or google account. This is used by ODK 2.0 rev 206 tools to determine and save the capabilities of the configured user on a device. Those capabilities are then used to apply advisory access controls on the tables and rows.
+  1. add "Tables Super-user" as a configurable user capability. Users with this capability will be able to modify the table-level and row-level privileges on ODK 2.0 rev 206 data tables. These privileges are advisory and do not provide strong access or revision control.
+  1. add "/roles/granted" URL that returns the roles granted to an authenticated username or google account. This will be used by ODK 2.0 rev 206 tools to determine and save the capabilities of the configured user on a device. Those capabilities are then used to apply advisory access controls on the tables and rows.
 
 ## Upgrading
 
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
-  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202, 204 and 206 tools.
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
   1. See v1.4.10 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.10
