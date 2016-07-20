@@ -40,10 +40,11 @@ Following are basic details on setting up ODK Aggregate to run on a Linux micro-
   1. Install MySQL.
     * This can be done by simply running “sudo yum install mysql mysql-server”.
   1. Configure MySQL.
-    * Use vi or an editor to edit /etc/my.cnf (e.g., "sudo vi /etc/my.cnf"). In the `[mysqld]` section, add:
+    * Use vi or an editor to edit /etc/my.cnf (e.g., "sudo vi /etc/my.cnf"). In the `[mysqld]` section, add (the max_allowed_packet allows up to a 16MB file attachment):
   ```
   character_set_server=utf8
   collation_server=utf8_general_ci
+  max_allowed_packet=16777216
   ```
   1. Run MySQL.
     *  “sudo service mysqld start”.
