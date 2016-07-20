@@ -37,8 +37,16 @@ Following are basic details on setting up ODK Aggregate to run on a Linux micro-
       * When you connect, the default directory will be the ec2-user’s home directory, but you can also navigate to other directories.
   1. Install Tomcat 6.
     * This can be done by simply running “sudo yum install tomcat6”. This installs configuration files into /etc/tomcat6 and other files into /usr/share/tomcat6. Log files go into /var/log/tomcat6.
-  1. Install and run MySQL.
-    * This can be done by simply running “sudo yum install mysql mysql-server” followed by “sudo service mysqld start”.
+  1. Install MySQL.
+    * This can be done by simply running “sudo yum install mysql mysql-server”.
+  1. Configure MySQL.
+    * Use vi or an editor to edit /etc/my.cnf (e.g., "sudo vi /etc/my.cnf"). In the `[mysqld]` section, add:
+  ```
+  character_set_server=utf8
+  collation_server=utf8_general_ci
+  ```
+  1. Run MySQL.
+    *  “sudo service mysqld start”.
   1. Install and transfer ODK Aggregate files.
     * First, [install](https://opendatakit.org/downloads/) ODK Aggregate on your local computer (not on your AWS instance).
       * During set-up, it’s important to specify that this will be a MySQL installation, and it is also very important that you specify the correct domain name or IP address that will be used to access your Aggregate server. Ideally, this will be a specific domain name that you have already mapped to an elastic IP (and can re-map later if you change the IP).
