@@ -87,6 +87,23 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.12
+  1. add .csv-based bulk updating of configured users and their capabilities.
+  1. add "/users/list" URL that returns the list of all configured users and the roles they have been granted. Access to this URL requires authentication and is restricted to ODK Aggregate usernames and Google accounts (anonymousUser access is forbidden). If the authenticated user does not have Tables Super-user, Administer Tables, or Site Administrator permissions, a singleton list is returned that contains only information about their own identity and its capabilities.
+
+## Upgrading
+
+  1. For MySQL installations, please make sure you have this server configuration (if this is a new database install, you can reduce `max_allowed_packet` to `16842752`):
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
+  1. For ODK 1.x uses, no special upgrade steps are required.
+  1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
+  1. See v1.4.10 upgrade steps if upgrading from an earlier ODK Aggregate version.
+
 # Aggregate v1.4.11
   1. add a mutex around ODK 1.x form submission creation and updating. This should eliminate submission data corruption.
   1. if only ODK 2.0 privileges are assigned, hide the Submissions tab.
@@ -96,6 +113,12 @@ The first one will generally report the version. E.g.,
 
 ## Upgrading
 
+  1. For MySQL installations, please make sure you have this server configuration:
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
   1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
@@ -110,6 +133,13 @@ The first one will generally report the version. E.g.,
 
 ## Upgrading
 
+
+  1. For MySQL installations, please make sure you have this server configuration:
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
   1. For ODK 2.0 uses, if you have pre-loaded datasets (via tables.init) that have row-level attachments (e.g., geotagger example dataset), you should:
@@ -127,7 +157,13 @@ The first one will generally report the version. E.g.,
 
 ## Upgrading
 
-  1. No special upgrade steps required.
+  1. For MySQL installations, please make sure you have this server configuration:
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
+  1. For all other installations, there are no special upgrade steps required.
   1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
 
 # Aggregate v1.4.8
@@ -154,7 +190,13 @@ The first one will generally report the version. E.g.,
 
 ## Upgrading
 
-  1. No special upgrade steps required.
+  1. For MySQL installations, please make sure you have this server configuration:
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
+  1. For all other installations, there are no special upgrade steps required.
   1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200 and higher tools.
 
 # Aggregate v1.4.7
@@ -166,7 +208,13 @@ The first one will generally report the version. E.g.,
 
 ## Upgrading
 
-  1. No special upgrade steps required.
+  1. For MySQL installations, please make sure you have this server configuration:
+```
+character_set_server=utf8
+collation_server=utf8_general_ci
+max_allowed_packet=1073741824
+```
+  1. For all other installations, there are no special upgrade steps required.
 
 # Aggregate v1.4.6
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
