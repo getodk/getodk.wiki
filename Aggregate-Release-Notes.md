@@ -102,7 +102,7 @@ max_allowed_packet=1073741824
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
   1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
-  1. See v1.4.10 upgrade steps if upgrading from an earlier ODK Aggregate version.
+  1. See v1.4.11 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.11
   1. add a mutex around ODK 1.x form submission creation and updating. This should eliminate submission data corruption.
