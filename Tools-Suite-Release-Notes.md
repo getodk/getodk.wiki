@@ -4,6 +4,11 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## rev 206 (September 2016)
+Alpha
+  * Requires ODK Aggregate 1.4.12.
+  * row-creation and row-level access filters.  This is _not secure_ in that all data rows are sent to the device. The filters do control visibility and modifiability using our tools, but do not prevent malicious users from tampering with data.
+
 ## rev 204 (June 2016)
 Alpha
   * KNOWN BUG: media files for table-specific configuration files under the config/assets/csv folder are not sync'd up/down from the server. This requires a code change in ODK Aggregate.
