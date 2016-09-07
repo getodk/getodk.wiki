@@ -15,6 +15,7 @@ That is assumed to be supplied by a configuration setting.
 When describing the REST URL, path elements surrounded by curly braces (`{}`) indicate the use of the value for that term in that location within the path. There are a handful of these substitution terms used within the REST URLs. The most common of these are:
 
   * `appId`-- identifies the 'application', which is a collection of configuration files and data tables that provide a self-contained user experience. e.g., a survey campaign, a specific set of workflows, etc.
+  * `clientVersion` -- the "major version" of ODK 2.0 software on the device. This is the 100's digit of the Android manifest version code.  Also referred to as the "rev number" of the release. I.e., for rev 206, the `clientVersion` would be 2. Non-backward-compatible changes to the JS API would bump this up. It allows groups to maintain and move across incompatible API changes by supporting different versions of the formDef.json, HTML and JS configuration files.
   * `tableId` -- identifies a particular data table.
   * `schemaETag` -- identifies a particular manifestation of a table. If you drop the table and recreate it, the re-creation will have a different `schemaETag` that the original table, even if it is otherwise identical.  In contrast, adding, updating or deleting individual rows in a table does not change the `schemaETag` for that table.
   * `rowId` -- the primary key for a particular row within a table.
@@ -68,86 +69,68 @@ Before discussing the API, it is useful to identify the data on the system. The 
   1. Data rows and the file attachments (e.g., images, audio, video or other files) associated with specific revision(s) of each data row.
   1. Other files and data that are not synchronized with the server; e.g., the tools' internal configuration files and underlying databases; user preferences settings.
 
-## App-Level vs Table-Specific Files
+# Directory Hierarchy and Naming Convention
 
-A naming convention identifies which files should not be sync'd to the server, which files are specific to a particular data table, which files are attachments for an individual row in a data table, and which are not (distinguishing between **Data Grouping #4**, **Data Grouping #2**, **Data Grouping #3** and **Data Grouping #1**).
+A directory hierarchy and naming convention partitions files into each of the above 4 groupings.
 
-<font color='red'>The naming convention is in flux as the directory structure on the client will be changing.</font>
-
-### Future Directory Structure
-The new directory structure will have 3 work areas, `config`, `data`, and `system`:
+The directory structure has 5 work areas, `config`, `data`, `output`, `system` and `permanent`:
 
 `config`:
-  * `/sdcard/opendatakit/{appId}/config/assets` -- home screen HTML, app-wide CSS and initial settings
-  * `/sdcard/opendatakit/{appId}/config/assets/csv` -- data files that can be pre-loaded into the local database upon re-initialization. More specifically:
-    * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.csv`
-    * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}/*`
-    * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}.csv`
-    * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}/*`
+  * `/sdcard/opendatakit/{appId}/config/assets` -- home screen HTML, app-wide CSS and initial settings. 
+    * `/sdcard/opendatakit/{appId}/config/assets/csv` -- data files that can be pre-loaded into the local database upon re-initialization. _These are table-specific files._ More specifically:
+      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.csv`
+      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}/*` -- attachments
+      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}.csv`
+      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}/*` -- attachments
   * `/sdcard/opendatakit/{appId}/config/tables/{tableId}/*` -- HTML, CSS and forms for a given data table
 
 `data`:
-  * `/sdcard/opendatakit/{appId}/data/db` -- common database (shared across all ODK 2.0 tools)
-  * `/sdcard/opendatakit/{appId}/data/attachments/{tableId}/{rowId**}/` -- attachments specific to a given row and data table
-  * `/sdcard/opendatakit/{appId}/data/output/csv` -- exports from the data tables are placed here.
+  * `/sdcard/opendatakit/{appId}/data/webDb` -- common database (shared across all ODK 2.0 tools)
+  * `/sdcard/opendatakit/{appId}/data/tables/{tableId}/instances/{rowId**}/` -- attachments specific to a given row and data table. rowId used in attachment directory path has non-alpha-numeric symbols replaced with underscores.
 
-`**` rowId has non-alpha-numeric symbols replaced with underscores when constructing this path.
+`output`:
+  * `/sdcard/opendatakit/{appId}/output/logging` -- detailed logging for error reporting.
+  * `/sdcard/opendatakit/{appId}/output/csv` -- exports of the data tables (and copies of their attachments) are placed here.  rowId used in attachment directory path has non-alpha-numeric symbols replaced with underscores.
+
 
 `system`:
-  * `/sdcard/opendatakit/{appId}/system/framework` -- files needed for tool operations (updated as each tool evolves)
-  * `/sdcard/opendatakit/{appId}/system/logging` -- log files
+  * `/sdcard/opendatakit/{appId}/system` -- files needed for tool operations (updated as each tool evolves)
 
-Everything under '.../config' is either **Data Grouping #1** or **Data Grouping #2**.
+`permanent`:
+  * `/sdcard/opendatakit/{appId}/permanent` -- files that are cached and versioned independently of the tool files maintained under `system`. An example might be map tiles.  
+
+The mapping of these directories to the 4 data groupings is as follows:
+
+All table-level configuration files (**Data Grouping #2**) are either located under:
+```
+.../config/tables/{tableId}/
+```
+Or, they are files or directories under the `csv` folder:
+```
+.../config/assets/csv/{tableId}.csv
+.../config/assets/csv/{tableId}/*
+.../config/assets/csv/{tableId}.{qualifier}.csv
+.../config/assets/csv/{tableId}.{qualifier}/*
+```
+
+Everything else under '.../config' is **Data Grouping #1**.
 
 Everything under '.../data' is **Data Grouping #3**.
 
-Everything under '.../system' is **Data Grouping #4**
-
-### Current Directory Structure
-The current directory structure is more muddled:
-  * /sdcard/opendatakit/{appId}/assets  -- home screen HTML, app-wide CSS and initial settings
-  * `/sdcard/opendatakit/{appId}/assets/csv` -- data files that can be pre-loaded into the local database upon re-initialization. More specifically:
-    * `/sdcard/opendatakit/{appId}/assets/csv/{tableId}.csv`
-    * `/sdcard/opendatakit/{appId}/assets/csv/{tableId}/*`
-    * `/sdcard/opendatakit/{appId}/assets/csv/{tableId}.{qualifier}.csv`
-    * `/sdcard/opendatakit/{appId}/assets/csv/{tableId}.{qualifier}/*`
-  * `/sdcard/opendatakit/{appId}/config/tables/{tableId}` -- HTML, CSS and forms for a given data table (slowly changing)
-  * `/sdcard/opendatakit/{appId}/forms.old` -- obsolete
-  * `/sdcard/opendatakit/{appId}/framework` -- files needed for tool operations (updated as each tool evolves)
-  * `/sdcard/opendatakit/{appId}/framework.old` -- obsolete
-  * `/sdcard/opendatakit/{appId}/logging` -- log files
-  * `/sdcard/opendatakit/{appId}/metadata` -- common database
-  * `/sdcard/opendatakit/{appId}/output/csv` -- exports from the data tables are placed here.
-  * `/sdcard/opendatakit/{appId}/tables/{tableId}/` excluding `instances` -- HTML, CSS and forms specific to this table.
-  * `/sdcard/opendatakit/{appId}/tables/{tableId}/instances/{rowId}` -- attachments specific to a given row and data table.
-
-`**` rowId has all non-alpha-numeric symbols replaced with underscores when constructing this path.
-
-### Table-level vs App-level files
-In both the new and current directory structures, all table-level files are either located under:
-```
-.../tables/{tableId}/
-```
-(excluding the `instances` folder in the current structure). Or, they are files or directories under the `assets` folder:
-```
-.../assets/csv/{tableId}.csv
-.../assets/csv/{tableId}/*
-.../assets/csv/{tableId}.{qualifier}.csv
-.../assets/csv/{tableId}.{qualifier}/*
-```
-
-All other app-level files (excluding the table-level files above) are in:
-```
-.../assets/*
-```
+All remaining files are **Data Grouping #4**
 
 # Overall Sync Workflow
 
 The overall sync workflow is:
 
-  1. ensure that the device's set of files and the tools configuration not specific to any table (**Data Grouping #1**) exactly matches that on the server -- removing any files on the device that are not on the server.
-  1. for each table, ensure that the device's table definition and table-specific configuration  (**Data Grouping #2 part A**) exactly matches that on the server and that all the files and configuration specific to that table exactly matches those on the server -- removing any extraneous files on the device.
-  1. for each table on the device that is not on the server, delete that table and its table-specific files ( (**Data Grouping #2 part B**). After this step, the table configuration on the device exactly matches that of the server.
+  1. verify that the server supports the device's `appId`  If the server does support the device's application name, then stop and report a server-configuration compatibility failure.
+  1. authenticate the user
+  1. request the list of capabilities (roles) the user has been assigned.
+  1. request the list of users on the server. 
+  1. if the device is sync'ing (vs resetting the app server), verify that the server supports the device's `clientVersion`  If the server does not have any files for that client version, then stop and report a server-configuration compatibility failure.
+  1. ensure that the device's set of files and the tools configuration not specific to any table (**Data Grouping #1**) exactly matches that on the server for the device's `clientVersion` -- removing any files on the device that are not on the server.
+  1. for each table, ensure that the device's table definition and table-specific configuration  (**Data Grouping #2 part A**) exactly matches that on the server and that all the files and configuration specific to that table exactly matches those on the server for the device's `clientVersion` -- removing any extraneous files on the device.
+  1. leave any tables that are on the device but not on the server untouched (do not delete them). By removing the configuration files for this table, it becomes invisible to users. for each table on the device that is not on the server, delete that table and its table-specific files ( (**Data Grouping #2 part B**). After this step, the table configuration on the device exactly matches that of the server.
   1. for each table, perform a bi-directional sync of the data and file attachments for the rows of that table  (**Data Grouping #3**).
 
 ## Data Grouping #1 REST Synchronization API
