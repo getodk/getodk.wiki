@@ -7,7 +7,23 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 ## rev 206 (August 2016)
 Alpha
   * Requires ODK Aggregate 1.4.12.
+  * fix select-multiple and complex data types did not always enforce required setting
+  * fix support geopoint capture in web pages (vs. via ODK 2.0 widgets).
+  * fix subtle bugs affecting workflows involving pushes of new configuration to the device and resetting of the app server from the device.
+  * ODK Survey: only update fields that have changed; not simply those that have been touched.
   * row-creation and row-level access filters.  This is _not secure_ in that all data rows are sent to the device. The filters do control visibility and modifiability using our tools, but do not prevent malicious users from tampering with data.
+  * rework database service AIDL to unify query mechanisms (pushing distinctions to client-side stub layer) and add limit and offset support on queries.
+  * propagate exceptions across database service AIDL.
+  * bind args is now an Object array, fixing a subtle casting-to-string error in where clauses.
+  * clean up app-designer example forms and fix numerous subtle errors in them.
+  * fix bugs and add numerous tests for elementType syntax.
+  * fix mismatch between Java-generated data table models and those produced by XLSXConverter.
+  * plumb new access filter functionality through the JS layer. Provide a rowlevelaccessdemo in app-designer demonstrating that functionality.
+  * fix issues that had prevented automated ODK Tables UI tests from running (build system).
+  * update Gradle and Android Studio build environment
+
+### Upgrade Steps
+  * the Javascript query APIs have two additional arguments for limit and offset. Pass null to these to retain current behavior.
 
 ## rev 204 (June 2016)
 Alpha
