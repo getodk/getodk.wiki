@@ -88,8 +88,16 @@ The first one will generally report the version. E.g.,
 
 -----------------------
 # Aggregate v1.4.12
-  1. add .csv-based bulk updating of configured users and their capabilities.
+  1. update to installer with new language and links to documentation.
+  1. revise upload tool for Google AppEngine deployments to more-consistently display the token-entry dialog.
+  1. add .csv-based downloading and bulk updating of configured users and their capabilities.
+  1. change MySQL ODK 1.x and ODK 2.0 data table constructions to use MEDIUMBLOB columns for media attachments. Fix several issues around accessing attachments. See Updating instructions (below) and MySQL configuration instructions (on opendatakit.org) for configuration that is REQUIRED for MySQL.
+  1. tweak Google AppEngine configuration to reduce frontend usage hours and thereby reduce costs.
+  1. performance improvements to Google AppEngine task locks (primarily for ODK 2.0 support).
   1. add "/users/list" URL that returns the list of all configured users and the roles they have been granted. Access to this URL requires authentication and is restricted to ODK Aggregate usernames and Google accounts (anonymousUser access is forbidden). If the authenticated user does not have Tables Super-user, Administer Tables, or Site Administrator permissions, a singleton list is returned that contains only information about their own identity and its capabilities.
+  1. changes to support row-level filtering in ODK 2.0.
+  1. implement a paginated view of ODK 2.0 data rows; 100 records per page.
+  1. upgrade to Google AppEngine 1.9.42 SDK
 
 ## Upgrading
 
@@ -101,7 +109,7 @@ max_allowed_packet=1073741824
 ```
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
-  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 and 206 tools.
   1. See v1.4.11 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.11
