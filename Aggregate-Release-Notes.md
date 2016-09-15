@@ -99,6 +99,9 @@ The first one will generally report the version. E.g.,
   1. implement a paginated view of ODK 2.0 data rows; 100 records per page.
   1. upgrade to Google AppEngine 1.9.42 SDK
 
+## Known Issues
+  1. the ODK 2.0 "datatypes" example form and table (in the app-designer repository) fail to upload to ODK Aggregate. This will be addressed in a future release.
+
 ## Upgrading
 
   1. For MySQL installations, please make sure you have this server configuration (if this is a new database install, you can reduce `max_allowed_packet` to `16842752`):
