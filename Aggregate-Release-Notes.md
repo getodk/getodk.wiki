@@ -107,7 +107,7 @@ The first one will generally report the version. E.g.,
   1. For MySQL installations, please make sure you have this server configuration (if this is a new database install, you can reduce `max_allowed_packet` to `16842752`):
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For ODK 1.x uses, no special upgrade steps are required.
@@ -127,7 +127,7 @@ max_allowed_packet=1073741824
   1. For MySQL installations, please make sure you have this server configuration:
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For ODK 1.x uses, no special upgrade steps are required.
@@ -148,7 +148,7 @@ max_allowed_packet=1073741824
   1. For MySQL installations, please make sure you have this server configuration:
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For ODK 1.x uses, no special upgrade steps are required.
@@ -171,7 +171,7 @@ max_allowed_packet=1073741824
   1. For MySQL installations, please make sure you have this server configuration:
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For all other installations, there are no special upgrade steps required.
@@ -204,7 +204,7 @@ max_allowed_packet=1073741824
   1. For MySQL installations, please make sure you have this server configuration:
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For all other installations, there are no special upgrade steps required.
@@ -222,7 +222,7 @@ max_allowed_packet=1073741824
   1. For MySQL installations, please make sure you have this server configuration:
 ```
 character_set_server=utf8
-collation_server=utf8_general_ci
+collation_server=utf8_unicode_ci
 max_allowed_packet=1073741824
 ```
   1. For all other installations, there are no special upgrade steps required.
