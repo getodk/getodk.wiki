@@ -139,7 +139,7 @@ Make note of all such detailed errors in your log file. In particular, you need 
 
 (2b) If you don't find any log entries with errors, then the data corruption may affect only the attachments to the form (or, for encrypted forms, the encrypted submission, which is handled like an attachment to a "submission placeholder"). In that case, clear the log level filter (resetting it to `Any log level`). Then scroll down to the bottom of the log, and begin scrolling up. 
 
-You are looking for `GET` requests that return a 500 response code (internal server error). Here is an example of such a request:
+You are looking for `GET` requests that return a 500 response code (internal server error). In the search box, enter status:500 and method:GET to find these requests. Here is an example of such a request:
 
   `13:38:54.070 GET 500 211 B 99 ms Chrome 51 /view/binaryData?blobKey=female_crf_encrypt_V3%5B%40version%3Dnull+and+%40uiVersion%3Dnull%5D%2Fdata%5B%40key%3Duuid%3Ad8b27831-8b3a-491d-9c5f-783f8acfe049%5D%2FencryptedXmlFile&previewImage=true`
 
