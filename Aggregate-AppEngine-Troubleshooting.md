@@ -26,11 +26,11 @@ You may be able to correlate these errors with performance problems reported on 
 
 Go to https://console.cloud.google.com/permissions/projectpermissions and select the application id you're having trouble with from the top right drop-down.  This presents the **Permissions** dashboard for this application.
 
-Choose "Add Members"
+Choose "Add+"
 
 Enter the full email address (e.g., mitchellsundt@gmail.com) of the user you want to give (widespread) access to your site.
 
-Choose **Owner** as the **Role** (at the moment, the granularity of the other permissions is insufficient to view and modify an App Engine instance).
+Choose **Project** and then **Owner** as the **Role** (at the moment, the granularity of the other permissions is insufficient to view and modify an App Engine instance).
 
 Click **Add**
 
