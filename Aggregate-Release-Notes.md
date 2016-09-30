@@ -4,9 +4,9 @@ It is recommended that you first use ODK Briefcase to make a copy of all data on
 
   1. disable all submissions to ODK Aggregate via the Forms Management tab.
   1. use ODK Briefcase to pull a copy of all data to your computer.
-  1. search upward in the release notes below, starting from your current ODK Aggregate version to locate the most recent ODK Aggregate version that does not require any manual upgrade steps.  e.g., if you were using v1.3, searching upward would reveal that v1.4 required manual upgrade actions. The release prior to that that did not require any manual upgrade actions is v1.3.4. Download that version of ODK Aggreate and upgrade to it.
+  1. search upward in the release notes below, starting from your current ODK Aggregate version to locate the most recent ODK Aggregate version that does not require any manual upgrade steps.  e.g., if you were using v1.3, searching upward would reveal that v1.4 required manual upgrade actions. The release prior to that which did not require any manual upgrade actions is v1.3.4. Download that version of ODK Aggreate and upgrade to it (in this case, v1.3.4).
   1. log onto your server to confirm that it is still functioning
-  1. perform the manual upgrade steps and upgrade to the very next update.
+  1. download the next ODK Aggregate version, perform the manual upgrade steps and upgrade to that version (and perform any post-install upgrade steps, if any).
   1. log onto your server to confirm that it is still functioning
   1. repeat 3-6 until current.
   1. enable submissions to ODK Aggregate via the Forms Management tab.
