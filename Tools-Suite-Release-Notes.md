@@ -4,6 +4,19 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## rev 208a (October 2016)
+Alpha
+  * Requires ODK Aggregate 1.4.12.
+  * rework database service internals to minimize garbage and improve performance.
+  * rework sync service internals to load and process smaller portions of data tables during the sync interactions (to improve performance and reduce memory usage).
+  * move server-row-change logic into database service from sync service. Add database API tests for this functionality.
+  * add caching for table metadata to improve performance.
+  * create a new "permanent" top-level directory that is not touched by ODK tools but can hold content that is vended by the webserver.
+  * signature widget has been ported from the ODK Collect codebase.
+  * fix Mac address gives bogus device identifier on Android 6.
+  * fix webserver behavior that caused webkit to intermittently show a white screen.
+  * many packages and APIs renamed and refactored across projects.
+
 ## rev 206 (August 2016)
 Alpha
   * Requires ODK Aggregate 1.4.12.
