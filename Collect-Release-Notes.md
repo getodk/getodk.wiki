@@ -1,3 +1,20 @@
+# Collect 1.4.11
+
+Production Release
+
+## rev 1062
+  * Added geoshape/geotrace widgets and offline mapping (Google Earth Outreach, GeoMarvel, Nafundi)
+  * Added Ogg and WebM audio/video file types (University of Washington)
+  * Added continuous integration and testing (Brent Atkinson, Jeff Beorse, Lindsay Stevens, Sam Sudar)
+  * Added custom functions external application params (Brent Atkinson)
+  * Improved right-to-left internationalization (University of Washington)
+  * Improved Markdown support (Nafundi)
+  * Fixed [#197](/opendatakit/collect/issues/197): Device ID is not unique on Android M (Brent Atkinson)
+  * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash (Brent Atkinson)
+  * Fixed [#198](/opendatakit/collect/issues/198): Crash from playing audio files (Nyoman Ribeka)
+  * Fixed null pointers in label (University of Washington)
+  * Fixed bearing widget (University of Washington)
+
 # Collect 1.4.10
 
 Production Release
