@@ -14,7 +14,7 @@ Production Release
   * Improved Google Drive and Google Sheets support
     * Carl Hartung (Nafundi), Yaw Anokwa (Nafundi)
   * Improved Markdown support
-    * Martijn van de Rijdt (Enketo
+    * Martijn van de Rijdt (Enketo)
   * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash
     * Brent Atkinson
   * Fixed [#196](/opendatakit/collect/issues/196): Add unit test to Markdown
