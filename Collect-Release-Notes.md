@@ -3,31 +3,31 @@
 Production Release
 
 ## rev 1062
-  * Added offline mapping and geoshape/geotrace widgets
+  * Adds offline mapping and geoshape/geotrace widgets
     * Allison Lieber (Google), Carl Hartung (Nafundi), Jon Nordling (GeoMarvel), Tanya Bragin (Google), Yaw Anokwa (Nafundi)
-  * Added Ogg and WebM audio/video file types
+  * Adds Ogg and WebM audio/video file types
     * Mitch Sundt (UW)
-  * Added continuous integration and testing
+  * Adds continuous integration and testing
     * Brent Atkinson, Jeff Beorse (UW), Lindsay Stevens (UNSW), Sam Sudar (UW)
-  * Improved right-to-left internationalization
+  * Improves right-to-left internationalization
     * Mitch Sundt (UW)
-  * Improved Google Drive and Google Sheets support
+  * Improves Google Drive and Google Sheets support
     * Carl Hartung (Nafundi), Yaw Anokwa (Nafundi)
-  * Improved Markdown support
+  * Improves Markdown support
     * Martijn van de Rijdt (Enketo)
-  * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash
+  * Fixes [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash
     * Brent Atkinson
-  * Fixed [#196](/opendatakit/collect/issues/196): Add unit test to Markdown
+  * Fixes [#196](/opendatakit/collect/issues/196): Add unit test to Markdown
     * Lindsay Stevens (UNSW)
-  * Fixed [#197](/opendatakit/collect/issues/197): Device ID is not unique on Android M
+  * Fixes [#197](/opendatakit/collect/issues/197): Device ID is not unique on Android M
     * Brent Atkinson
-  * Fixed [#198](/opendatakit/collect/issues/198): Crash from playing audio files
+  * Fixes [#198](/opendatakit/collect/issues/198): Crash from playing audio files
     * Nyoman Ribeka
-  * Fixed [#202](/opendatakit/collect/issues/202): Custom functions for external application params
+  * Fixes [#202](/opendatakit/collect/issues/202): Custom functions for external application params
     * Brent Atkinson
-  * Fixed [#1223](/opendatakit/collect/issues/1223): Translation on bearing widget
+  * Fixes [#1223](/opendatakit/collect/issues/1223): Translation on bearing widget
     * Marc Kreidler
-  * Fixed null pointers in label
+  * Fixes null pointers in label
     * Mitch Sundt (UW)
 
 # Collect 1.4.10
