@@ -3,7 +3,7 @@
 Production Release
 
 ## rev 1062
-  * Added geoshape/geotrace widgets and offline mapping (Google Earth Outreach, GeoMarvel, Nafundi)
+  * Added offline mapping and geoshape/geotrace widgets (Google Earth Outreach, GeoMarvel, Nafundi)
   * Added Ogg and WebM audio/video file types (University of Washington)
   * Added continuous integration and testing (Brent Atkinson, Lindsay Stevens, Sam Sudar, University of Washington)
   * Added custom functions for external application params (Brent Atkinson)
