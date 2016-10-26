@@ -11,8 +11,10 @@ Production Release
     * Brent Atkinson, Jeff Beorse (UW), Lindsay Stevens (UNSW), Sam Sudar (UW)
   * Improved right-to-left internationalization
     * Mitch Sundt (UW)
+  * Improved Google Drive and Google Sheets support
+    * Carl Hartung (Nafundi), Yaw Anokwa (Nafundi)
   * Improved Markdown support
-    * Martijn van de Rijdt (Enketo), Yaw Anokwa (Nafundi)
+    * Martijn van de Rijdt (Enketo
   * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash
     * Brent Atkinson
   * Fixed [#196](/opendatakit/collect/issues/196): Add unit test to Markdown
