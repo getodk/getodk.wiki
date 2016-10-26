@@ -3,18 +3,30 @@
 Production Release
 
 ## rev 1062
-  * Added offline mapping and geoshape/geotrace widgets (Allison Lieber, Carl Hartung, Jon Nordling, Tanya Bragin, Yaw Anokwa)
-  * Added Ogg and WebM audio/video file types (Mitch Sundt)
-  * Added continuous integration and testing (Brent Atkinson, Jeff Beorse, Lindsay Stevens, Sam Sudar)
-  * Improved right-to-left internationalization (Mitch Sundt)
-  * Improved Markdown support (Yaw Anokwa)
-  * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash (Brent Atkinson)
-  * Fixed [#196](/opendatakit/collect/issues/196): Add unit test to Markdown (Lindsay Stevens)
-  * Fixed [#197](/opendatakit/collect/issues/197): Device ID is not unique on Android M (Brent Atkinson)
-  * Fixed [#198](/opendatakit/collect/issues/198): Crash from playing audio files (Nyoman Ribeka)
-  * Fixed [#202](/opendatakit/collect/issues/202): Custom functions for external application params (Brent Atkinson)
-  * Fixed [#1223](/opendatakit/collect/issues/1223): Translation on bearing widget (Marc Kreidler)
-  * Fixed null pointers in label (Mitch Sundt)
+  * Added offline mapping and geoshape/geotrace widgets
+    * Allison Lieber (Google), Carl Hartung (Nafundi), Jon Nordling (GeoMarvel), Tanya Bragin (Google), Yaw Anokwa (Nafundi)
+  * Added Ogg and WebM audio/video file types
+    * Mitch Sundt (UW)
+  * Added continuous integration and testing
+    * Brent Atkinson, Jeff Beorse (UW), Lindsay Stevens (UNSW), Sam Sudar (UW)
+  * Improved right-to-left internationalization
+    * Mitch Sundt (UW)
+  * Improved Markdown support
+    * Martijn van de Rijdt (Enketo), Yaw Anokwa (Nafundi)
+  * Fixed [#175](/opendatakit/collect/issues/175): URLs with spaces cause crash
+    * Brent Atkinson
+  * Fixed [#196](/opendatakit/collect/issues/196): Add unit test to Markdown
+    * Lindsay Stevens (UNSW)
+  * Fixed [#197](/opendatakit/collect/issues/197): Device ID is not unique on Android M
+    * Brent Atkinson
+  * Fixed [#198](/opendatakit/collect/issues/198): Crash from playing audio files
+    * Nyoman Ribeka
+  * Fixed [#202](/opendatakit/collect/issues/202): Custom functions for external application params
+    * Brent Atkinson
+  * Fixed [#1223](/opendatakit/collect/issues/1223): Translation on bearing widget
+    * Marc Kreidler
+  * Fixed null pointers in label
+    * Mitch Sundt (UW)
 
 # Collect 1.4.10
 
