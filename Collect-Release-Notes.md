@@ -1,8 +1,16 @@
+# Collect 1.4.12 
+r1063, 2016-11-23
+  * Adds Estonian translations
+    * Allan Zirk (PlutoF)
+  * Fixes [#199](/opendatakit/collect/issues/199): Add SNI support 
+    * Brent Atkinson
+  * Fixes [#200](/opendatakit/collect/issues/200): Geoshape polygon not properly closed
+    * Jon Nordling (GeoMarvel), Neil Penman (Smap Consulting)
+  * Fixes [#216](/opendatakit/collect/issues/216): Discontinued Mapquest access
+    * Max Soloviev (Nafundi)  
+
 # Collect 1.4.11
-
-Production Release
-
-## rev 1062
+r1062, 2016-10-27
   * Adds offline mapping and geoshape/geotrace widgets
     * Allison Lieber (Google), Carl Hartung (Nafundi), Jon Nordling (GeoMarvel), Tanya Bragin (Google), Yaw Anokwa (Nafundi)
   * Adds Ogg and WebM audio/video file types
