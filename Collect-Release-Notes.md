@@ -6,7 +6,7 @@ r1063, 2016-11-23
     * Brent Atkinson
   * Fixes [#200](/opendatakit/collect/issues/200): Geoshape polygon not properly closed
     * Jon Nordling (GeoMarvel), Neil Penman (Smap Consulting)
-  * Fixes [#216](/opendatakit/collect/issues/216): Discontinued Mapquest access
+  * Fixes [#216](/opendatakit/collect/issues/216): Adds USGS, Stamen, CartoDB tiles. Removes Mapquest tiles.
     * Max Soloviev (Nafundi)  
 
 # Collect 1.4.11
