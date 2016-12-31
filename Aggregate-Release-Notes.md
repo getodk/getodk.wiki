@@ -97,6 +97,7 @@ The first one will generally report the version. E.g.,
   1. Updated numerous jars (libraries). 
 
 ## Upgrading
+  1. If publishing to Google Sheets, you must go to the API Manager tab and enable the Google Sheets API.
   1. Tomcat installs now require Tomcat 8 or higher. The war file produced by the installer will work as-is on those systems -- no need for any manual modifications to get things to work (though MySQL still requires downloading and copying the MySQL Connector/J, and SQL Server also has a manual configuration step).
   1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 and 206 tools.
   1. See v1.4.12 upgrade steps if upgrading from an earlier ODK Aggregate version.
