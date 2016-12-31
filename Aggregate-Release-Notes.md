@@ -87,6 +87,20 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.13
+  1. Add support for Microsoft SQL Server database and Azure SQL Server
+  1. Updated to expect Tomcat 8 and JDBC 4 libraries. This extensively impacted the datastore layer.
+  1. Rewrote the Google Sheets publisher to use a newer API.
+  1. Changed the PAUSED publisher state to expose a restart button. Fixed bug that prevented ABANDONED button from working.
+  1. Fixes for ODK 2.0 datatype form.
+  1. NaN +Infinity and -Infinity are now handled within Google AppEngine and PostgreSQL systems. These cannot be supported on systems using MySQL and SQL Server (a fundamental limitation of those databases).
+  1. Updated numerous jars (libraries). 
+
+## Upgrading
+  1. Tomcat installs now require Tomcat 8 or higher. The war file produced by the installer will work as-is on those systems -- no need for any manual modifications to get things to work (though MySQL still requires downloading and copying the MySQL Connector/J, and SQL Server also has a manual configuration step).
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 and 206 tools.
+  1. See v1.4.12 upgrade steps if upgrading from an earlier ODK Aggregate version.
+
 # Aggregate v1.4.12
   1. update to installer with new language and links to documentation.
   1. revise upload tool for Google AppEngine deployments to more-consistently display the token-entry dialog.
