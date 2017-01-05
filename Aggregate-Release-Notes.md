@@ -93,8 +93,8 @@ The first one will generally report the version. E.g.,
   1. Rewrote the Google Sheets publisher to use a newer API.
   1. Changed the PAUSED publisher state to expose a restart button. Fixed bug that prevented ABANDONED button from working.
   1. Fixes for ODK 2.0 datatype form.
-  1. NaN +Infinity and -Infinity are now handled within Google AppEngine and PostgreSQL systems. These cannot be supported on systems using MySQL and SQL Server (a fundamental limitation of those databases).
-  1. Updated numerous jars (libraries). 
+  1. NaN +Infinity and -Infinity are now handled within Google AppEngine. These cannot be supported on systems using MySQL and SQL Server (a fundamental limitation of those databases). On PostgreSQL systems, if you alter your tables to use REAL instead of DECIMAL(38,0) columns, it will be able to store and process these special values.
+  1. Updated a multitude of jars (libraries). 
 
 ## Upgrading
   1. If publishing to Google Sheets, you must go to the API Manager tab and enable the Google Sheets API.
