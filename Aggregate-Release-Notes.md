@@ -91,7 +91,7 @@ The first one will generally report the version. E.g.,
   1. Add support for Microsoft SQL Server database and Azure SQL Server
   1. Updated to expect Tomcat 8 and JDBC 4 libraries. This extensively impacted the datastore layer.
   1. Rewrote the Google Sheets publisher to use a newer API.
-  1. Changed the PAUSED publisher state to expose a restart button. Fixed bug that prevented ABANDONED button from working.
+  1. Changed the PAUSED publisher state to expose a restart button. Fixed bug that prevented ABANDONED button from working. When a publisher enters the Paused state, this button triggers ODK Aggregate to resume from that state. This happens automatically every 8 minutes or so, but having a resume button simplifies integration testing. i.e., when a publisher is in the Paused state, you do NOT need to click this button -- but if you are testing a publisher to your own server, it can be useful to have.
   1. Fixes for ODK 2.0 datatype form.
   1. NaN +Infinity and -Infinity are now handled within Google AppEngine. These cannot be supported on systems using MySQL and SQL Server (a fundamental limitation of those databases). On PostgreSQL systems, if you alter your tables to use REAL instead of DECIMAL(38,0) columns, it will be able to store and process these special values.
   1. Updated a multitude of jars (libraries). 
