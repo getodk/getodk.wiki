@@ -88,6 +88,7 @@ The first one will generally report the version. E.g.,
 
 -----------------------
 # Aggregate v1.4.13
+ (January 2017)
   1. Add support for Microsoft SQL Server database and Azure SQL Server
   1. Updated to expect Tomcat 8 and JDBC 4 libraries. This extensively impacted the datastore layer.
   1. Rewrote the Google Sheets publisher to use a newer API.
@@ -105,6 +106,7 @@ The first one will generally report the version. E.g.,
   1. See v1.4.12 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.12
+ (September 2016)
   1. update to installer with new language and links to documentation.
   1. revise upload tool for Google AppEngine deployments to more-consistently display the token-entry dialog.
   1. add .csv-based downloading and bulk updating of configured users and their capabilities.
@@ -133,6 +135,7 @@ max_allowed_packet=1073741824
   1. See v1.4.11 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.11
+ (July 2016)
   1. add a mutex around ODK 1.x form submission creation and updating. This should eliminate submission data corruption.
   1. if only ODK 2.0 privileges are assigned, hide the Submissions tab.
   1. fix: advisory memcache interaction to delete the entry when rolling back the datastore update.
@@ -153,6 +156,7 @@ max_allowed_packet=1073741824
   1. See v1.4.10 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.10
+ (July 2016)
   1. on AppEngine, add advisory memcache interactions inside database mutex implementation (TaskLockImpl) to detect and thereby reduce race conditions that could lead to database corruption. These changes do not alter the fundamental mutex mechanism. They may reduce the likelihood of a mutex failure.
   1. fix ODK 2.0 sync: table-specific pre-loaded instance attachments under `config/assets/csv/tableid/instances/...` were not being identified as table-specific.
   1. fix ODK 2.0 sync: add mutex around app-level file, table-level file and row-level attachment REST interactions. Eliminates the possibility of joint-updating that could corrupt the app-, table- or row-level manifests.
@@ -176,6 +180,7 @@ max_allowed_packet=1073741824
     1. `Reset App Server` to correctly upload these files so that they appear under the `Manage Table Level Files` sub-tab.
 
 # Aggregate v1.4.9
+ (May 2016)
   1. update to javarosa 2016-04-21
     * add XPath 3.1 math functions (e.g., exp, log, sin, cos, etc.)
   1. fix AppEngine adaptation layer for Apache HttpClient so that Oauth2 authentications work
@@ -195,6 +200,7 @@ max_allowed_packet=1073741824
   1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200, 202 and 204 tools.
 
 # Aggregate v1.4.8
+ (April 2016)
   1. Submission Filters are once again working.
   1. Update javarosa library with fixes for:
      * fix date, time, dateTime handling of time zones (in collaboration with SurveyCTO)
@@ -228,6 +234,7 @@ max_allowed_packet=1073741824
   1. The ODK 2.0 sync protocol is compatible with the ODK 2.0 Rev 200 and higher tools.
 
 # Aggregate v1.4.7
+ (May 2015)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. NOTE: Submission Filters are broken in this release.
@@ -245,6 +252,7 @@ max_allowed_packet=1073741824
   1. For all other installations, there are no special upgrade steps required.
 
 # Aggregate v1.4.6
+ (April 2015)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. NOTE: Submission Filters are broken in this release.
@@ -258,6 +266,7 @@ max_allowed_packet=1073741824
   1. No special upgrade steps required.
 
 # Aggregate v1.4.5
+ (January 2015)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. update to javarosa-2015-01-10 jar.
@@ -277,6 +286,7 @@ max_allowed_packet=1073741824
   * If you were testing out ODK Tables, you should delete all ODK Tables files and data tables before upgrading, as the database schema has changed. Note that the server no longer works with ODK Sync 2.0 rev 122 (or earlier releases).
 
 # Aggregate v1.4.4
+ (August 2014)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. installer now asks for an ODK Aggregate username for the super-user (not a Google e-mail account). Default password is `aggregate`.
@@ -310,6 +320,7 @@ Assuming you have done (1) and (2) above, the upgrade steps after those are as f
 Other than the need to flush this cache, and the need to delete any ODK Tables data before upgrading, this should be a seamless upgrade from ODK Aggregate 1.4.x
 
 # Aggregate v1.4.3
+ (May 2014)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. updated javarosa jar
@@ -330,6 +341,7 @@ If you were testing out ODK Tables, you should delete all ODK Tables data tables
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4.2
+ (March 2014)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
 
@@ -343,6 +355,7 @@ If you were testing out ODK Tables, you should delete all tables before upgradin
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4.1
+ (February 2014)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
 
@@ -364,6 +377,7 @@ If you were testing out ODK Tables, you should delete all tables before upgradin
 Otherwise, this should be a seamless upgrade from ODK Aggregate 1.4.
 
 # Aggregate v1.4
+ (October 2013)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
 
@@ -389,6 +403,7 @@ If you were using **ODK Tables** with ODK Aggregate, you need to delete all the 
 
 
 # Aggregate v1.3.4
+ (August 2013)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. fix for the v1.3.3 fix for Google AppEngine -- The original fix caused the creation of new publishers to Google Spreadsheets to fail, export to files to fail, form deletions to fail, and purge-sent-submisions actions to fail. This fix should rectify those issues.
@@ -425,6 +440,7 @@ If you were using **ODK Tables** with ODK Aggregate, you need to delete all the 
   1. issue 768 (on Google Code) - rows-per-page value keeps getting reset on refresh
 
 # Aggregate v1.3
+ (February 2013)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
 
@@ -483,6 +499,7 @@ The database tables for the new publishers and older publishers do not overlap, 
   * `_google_spreadsheet_repeat` (has been replaced by `_google_spreadsheet_repeat_2`)
 
 # Aggregate v1.2
+ (July 2012)
 &#x1F53B; Google disabled functionality used by this installer to upload ODK Aggregate to Google App Engine. See [here](#installing-or-upgrading-older-odk-aggregate-pre-148-releases) for the work-around.
 
   1. Updated javarosa library with cascading select support (as with KoBo Collect).
@@ -530,6 +547,7 @@ ALTER TABLE "_filter_group" ADD COLUMN "INCLUDE_METADATA" boolean NULL;
 Depending upon your database management tool, you may need to qualify the table name with the schema.
 
 # <font color='red'>PREVIEW:</font> Aggregate v1.1
+  (June 2012)
   1. <font color='red'>PREVIEW RELEASE</font> Production deployments should remain on the v1.0.9 release unless the features of this release are critical to your deployments.
   1. Form definition files and media attachments can now be altered and those changes uploaded to the ODK Aggregate server. The server still maintains only one version of the form, and all alterations must not affect the number of questions in the form or change the data type of any field (e.g., from int to decimal or string, etc.).
   1. Whenever a form or any of its media files are modified, the version attribute in the top-level element (where the form id is defined) must be changed.  Version attributes are recommended to be of the form "yyyymmddnn", e.g., 2012060400 -- the last two digits are the form iteration within the given day.  They must be integer values and the new value must compare lexically greater than the prior value (this means, for example, since "9" compares lexically greater than "10", you cannot update a version from 9 to 10 -- but you could upgrade from "09" to "10").
@@ -597,6 +615,7 @@ The primary changes in this release are in the areas of authentication, permissi
 No special upgrade steps are required when upgrading from v1.0.4; see v1.0.4 Production Upgrading instructions when upgrading from versions prior to v1.0.4.
 
 # Aggregate v1.0.4 Production Release
+ (January 2012)
 
   1. issue 483 (on Google Code) - unable to log into MySQL or PostgreSQL deployments with openId.
   1. issue 484 (on Google Code) - streaming does not function.
