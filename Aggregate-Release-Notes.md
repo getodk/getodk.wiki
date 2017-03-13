@@ -96,6 +96,7 @@ The first one will generally report the version. E.g.,
   1. Fixes for ODK 2.0 datatype form.
   1. NaN +Infinity and -Infinity are now handled within Google AppEngine. These cannot be supported on systems using MySQL and SQL Server (a fundamental limitation of those databases). On PostgreSQL systems, if you alter your tables to use REAL instead of DECIMAL(38,0) columns, it will be able to store and process these special values.
   1. Updated a multitude of jars (libraries). 
+  1. If this is a first-time install using PostgreSQL, please see the upgrade steps below for the additional commands you need to execute to complete the PostgreSQL configuration. These commands are missing from the `create_db_and_user.sql` but are required for PostgreSQL operations.
 
 ## Upgrading
   1. If publishing to Google Sheets, you must go to the API Manager tab and enable the Google Sheets API.
