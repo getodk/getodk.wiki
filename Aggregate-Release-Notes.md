@@ -102,7 +102,7 @@ The first one will generally report the version. E.g.,
   1. If publishing to Google Sheets, you must go to the API Manager tab and enable the Google Sheets API.
   1. Tomcat installs now require Tomcat 8 or higher. The war file produced by the installer will work as-is on those systems -- no need for any manual modifications to get things to work (though MySQL still requires downloading and copying the MySQL Connector/J, and SQL Server also has a manual configuration step).
   1. If using an older MySQL database, please upgrade to MySQL 5.7 or higher; note that some MySQL releases expire all database passwords after 360 days. Please verify the behavior of your version of MySQL and either change the password expiration policy or create a calendar reminder to change the password before it expires. For ODK Aggregate, you will need to re-run the installer to specify any new password. For more information, see the MySQL documentation. e.g., [ MySQL password expiration policy.](http://dev.mysql.com/doc/refman/5.7/en/password-expiration-policy.html)
-  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 and 206 tools.
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202, 204, 206 and 208 tools.
   1. See v1.4.12 upgrade steps if upgrading from an earlier ODK Aggregate version.
   1. If using an older PostgreSQL database, please upgrade to at least 9.4. For all PostgreSQL servers, you must execute an additional command to grant permissions to the schema on the server.  This is a change from the earlier 9.1 install and the additional command is missing from the `create_db_and_user.sql` script. The commands to be executed in the pgAdmin query window are as follows, with `your_database`, `your_schema` and `database_username` replaced with the values you specified when you ran the installer:
 <pre>
@@ -137,7 +137,7 @@ max_allowed_packet=1073741824
 ```
   1. For ODK 1.x uses, no special upgrade steps are required.
   1. If you are using ODK 2.0 features, you must visit the Site Admin / Permissions page and click `Save Changes` to complete the upgrade to this release (you do not need to modify anything on that page, just click the button).
-  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202 and 204 and 206 tools.
+  1. The ODK 2.0 sync protocol in this release is compatible with the ODK 2.0 Rev 200, 202, 204, 206 and 208 tools.
   1. See v1.4.11 upgrade steps if upgrading from an earlier ODK Aggregate version.
 
 # Aggregate v1.4.11
