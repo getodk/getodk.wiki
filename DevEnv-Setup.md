@@ -32,11 +32,11 @@ _Note: The Android emulator is slow and buggy. If you can deploy on a real Andro
 
             |-- androidlibrary
 
-            |-- core
+            |-- services
 
             |-- tables
 
-            |-- sync
+            |-- survey
 
   1. Ensure child folders containing each project are named the same as the GitHub repositories (e.g., "_projectname_") for each respective project. 
   1. Using Git, update each project to the _development_ tip (rather than _master_ -- note that playservices has no development tip at this time)
