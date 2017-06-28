@@ -92,6 +92,8 @@ The first one will generally report the version. E.g.,
   1. Update javarosa to the new opendatakit-javarosa-2.2.0.jar
   1. Fix for JSON publisher correctly handling UTF-8
   1. Revised sync protocol and database schema for ODK 2.0. This is incompatible with anything prior to rev 210 (not yet available).
+  1. Updated to the latest AppEngine SDK.
+  1. Updated build environment to a mixed Java 7 and Java 8 environment.
 
 ## Upgrading
   1. Do not upgrade if you are using ODK 2.0 rev 208 or earlier.
