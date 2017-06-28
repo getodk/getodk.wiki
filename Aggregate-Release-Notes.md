@@ -87,6 +87,16 @@ The first one will generally report the version. E.g.,
     2015-09-22 08:19:12.855 org.opendatakit.common.security.Realm afterPropertiesSet: Version: v1.4.5 Production
 
 -----------------------
+# Aggregate v1.4.14
+ (June 2017)
+  1. Update javarosa to the new opendatakit-javarosa-2.2.0.jar
+  1. Fix for JSON publisher correctly handling UTF-8
+  1. Revised sync protocol and database schema for ODK 2.0. This is incompatible with anything prior to rev 210 (not yet available).
+
+## Upgrading
+  1. Do not upgrade if you are using ODK 2.0 rev 208 or earlier.
+  1. See v1.4.13 upgrade notes. 
+
 # Aggregate v1.4.13
  (January 2017)
   1. Add support for Microsoft SQL Server database and Azure SQL Server
