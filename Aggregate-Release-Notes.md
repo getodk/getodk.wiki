@@ -91,7 +91,9 @@ The first one will generally report the version. E.g.,
  (June 2017)
   1. Update javarosa to the new opendatakit-javarosa-2.2.0.jar
   1. Fix for JSON publisher correctly handling UTF-8
+  1. Added SHA-1 library to browser so that Basic Auth can now be configured and will now work (this capability is not exposed in the wizard-based installer/configurer; existing passwords need to be changed before they can be used in a Basic Auth configuration)
   1. Revised sync protocol and database schema for ODK 2.0. This is incompatible with anything prior to rev 210 (not yet available).
+  1. Microsoft SQLServer configurations can now run on Linux and MacOSX boxes.
   1. Updated to the latest AppEngine SDK.
   1. Updated build environment to a mixed Java 7 and Java 8 environment.
 
