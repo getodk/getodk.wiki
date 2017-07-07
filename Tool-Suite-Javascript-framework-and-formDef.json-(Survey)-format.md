@@ -350,11 +350,18 @@ Note that when interacting with other asynchronous frameworks, it is easy to con
 
     fwk.action( function() { ctxt.success(); }, function() { ctxt.failure(); } );
 
-Finally, these calling contexts are very similar to javascript promises. However, within the *ODK Survey* javascript, the typical construction is to insert processing steps before taking the success or failure action of the incoming calling context. In contrast, with promises, the typical construction is to append processing steps upon completion of the promise.
+Finally, these calling contexts are very similar to javascript promises. However, within the *ODK Survey* javascript, the typical construction is to insert processing steps before taking the success or failure action of the incoming calling context. In contrast, with promises, the typical construction is to append processing steps upon completion of the promise. 
+
+In the rare cases when it is necessary to append actions after a calling context chain completes (like the Promise model), two APIs are provided:
+
+    ctxt.setChainedContext(aCtxt);
+    ctxt.setTerminalContext(aCtxt);
+
+Chained contexts are executed in-order, depth-first, from first registered to last registered, after which all terminal contexts are executed in the order in which they were collected from within all of the executed chained contexts. In practice, the *ODK Survey* javascript framework only makes use of terminal contexts, and those usages only register a single terminal context.
 
 ## *ODK Survey* javascript modules
 
-All user forms processed within *ODK Survey* load the same HTML file. Form-specific content and behaviors are specified via the `window.location.hash` portion of the URL. This HTML file is defined here:
+All user forms processed within *ODK Survey* load the same HTML file. Form-specific content and behaviors are specified via the `window.location.hash` portion of the URL. The common HTML file is here:
 
     /opendatakit/{appName}/system/index.html
 
