@@ -4,24 +4,25 @@ This document is accurate as of rev 210, July 6, 2017.
 
 ## Injected Interfaces
 
-The Java framework on the Android device injects two Java interfaces (odkCommonIf and odkDataIf) into both *ODK Tables* and *ODK Survey* WebKits. Additionally, it injects one additional Java interface into each: `odkSurveyStateManagement` into *ODK Survey* WebKits, and `odkTablesIf` into *ODK Tables* WebKits.
+The Java framework on the Android device injects two Java interfaces (`odkCommonIf` and `odkDataIf`) into both *ODK Tables* and *ODK Survey* WebKits. Additionally, it injects one additional Java interface into each: `odkTablesIf` into *ODK Tables* WebKits and `odkSurveyStateManagement` into *ODK Survey* WebKits.
 
-Within the Javascript, it is expected that all interactions with these interfaces will be done through wrapper objects. Specifically, for *odkCommonIf* and *odkDataIf*, Javascript programmers would invoke methods on the classes defined in
+Within the Javascript, it is expected that all interactions with these interfaces will be done through wrapper objects. Specifically, for *odkCommonIf* and *odkDataIf*, Javascript programmers would invoke methods on the `odkCommon` and `odkData` objects defined in
 
     system/js/odkCommon.js
     system/js/odkData.js
 
+The *ODK Tables*-specific interface is interacted with via the `odkTables` object defined in:
+
+    system/tables/js/odkTables.js
+
+This wrapper object mostly invokes `odkCommon` to perform its actions, but does call the `odkTablesIf` injected interface's one method to load the list view portion of the split-screen detail-with-list-view layout.
+
 The *ODK Survey* interface is invoked within the Javascript that implements the survey presentation and navigation logic and should not be directly called by form designers.
 
-The *ODK Tables* interface is interacted with via the 
-
-    system/js/odkTables.js
-
-wrapper. This mostly invokes `odkCommon` to perform its actions.
 
 ### odkCommon.js
 
-This creates a window.odkCommon object that wraps calls to the injected odkCommonIf Java interface. When loaded inside the App Designer, it also creates a mock implementation of the injected interface.
+This creates a `window.odkCommon` object that wraps calls to the injected `odkCommonIf` Java interface. When loaded inside the App Designer, it also creates a mock implementation of the injected interface.
 
 This [class](https://github.com/opendatakit/app-designer/blob/development/app/system/js/odkCommon.js) provides support for:
 
@@ -39,29 +40,34 @@ This [class](https://github.com/opendatakit/app-designer/blob/development/app/sy
  1. obtaining the results from an intent that was previously invoked.
  1. exiting the current WebKit and specifying a return intent status value and extras bundle.
 
-The explicit session variable interfaces (`odkCommon.getSessionVariable(elementPath)` and `odkCommon.setSessionVariable(elementPath, value)`) provide a mechanism to preserve the state of a webpage within the Java Activity stack so that no matter how nested the call stack to external applications becomes, it can be unwound and the state of the webpage recovered. Similarly, the invoking of arbitrary intents and the retrieving of their result intent status and bundles provides direct access to Android's native inter-operation capabilities from within the WebKit.  This interface is used within *ODK Survey* for media captures. The internal methods that accomplish this are in `system/survey/js/odkSurvey.js`.
+The explicit session variable interfaces (`odkCommon.getSessionVariable(elementPath)` and `odkCommon.setSessionVariable(elementPath, value)`) provide a mechanism to preserve the state of a webpage within the Java Activity stack so that no matter how nested the call stack to external applications becomes, it can be unwound and the state of the webpage recovered. Similarly, the invoking of arbitrary intents and the retrieving of their result intent status and extras bundle (excluding byte arrays) provides direct access to Android's native application inter-operation capabilities from within the WebKit.  This interface is used within *ODK Survey* for media captures; the internal methods that accomplish this are in `system/survey/js/odkSurvey.js`. Within *ODK Tables*, this capability is used to navigate between HTML pages for general content, list views, and detail views (largely via the higher-level methods of the `odkTables` wrapper object). As a webpage designer, there is nothing preventing you from performing media captures from *ODK Tables* web pages, or from defining custom prompts within *ODK Survey* that launch into *ODK Tables* list views, etc. by leveraging one or the other of the `odkSurvey` or `odkTables` objects.
 
 ### odkData.js
 
-This creates a window.odkData object that wraps calls to the injected odkDataIf Java interface. When loaded inside the App Designer, a mock implementation of the injected interface is loaded that uses the W3C SQL non-standard to emulate the injected interface's capabilities.
+This creates a `window.odkData` object that wraps calls to the injected `odkDataIf` Java interface. When loaded inside the App Designer, a mock implementation of the injected interface is loaded that uses W3C SQL to emulate the injected interface's capabilities.
 
 This class provides support for asynchronous interactions with a SQL database (internally, this is implemented via a SQLite database).
 
 The interaction to get the active user's roles would be:
 
+    // declare a success function
     var successFn = function( resultObj ) {
       // do success handling
+      var roles = resultObj.getRoles();
+      // this will be a list of the roles and groups the user
+      // belongs to.
     };
-    //
+    // declare the failure function
     var failureFn = function( errorMsg) {
-      // errorMsg is just the 
+      // errorMsg is a text string. Typically the getMessage()
+      // of the Java Exception that occurred during processing. 
       // do failure handling
     };
     //
     // make the asynchronous request
     odkData.getRoles(successFn, failureFn);
 
-If the request failed, the `errorMsg` is the message returned from within the Java layer. This is typically the `getMessage()` of an exception. 
+If the request failed, the `errorMsg` is the message returned from within the Java layer. As noted, this is typically the `getMessage()` of an exception. 
 
 Otherwise, the `resultObj` returned contains information about the outcome. This object is a wrapper object with accessor methods defined [here](https://github.com/opendatakit/app-designer/blob/development/app/system/js/odkData.js#L349) 
 
@@ -69,9 +75,29 @@ NOTE:
  1. the color information is only present within *ODK Tables*. It is not computed and returned within *ODK Survey*.
  1. the display names will need to be localized before use. See the APIs provided by `odkCommon`.
 
+### odkTables.js
+
+As noted, this is here:
+
+    system/tables/js/odkTables.js
+
+It provides methods to open *ODK Tables* generic web pages and list and detail views. These are generally just wrappers for calls to `odkCommon` to invoke the intents for those views.
+
+### odkSurvey.js
+
+As noted, this is here:
+
+    system/survey/js/odkSurvey.js
+
+It provides methods to capture media files and. like `odkTables` these are generally just wrappers for calls to `odkCommon` to invoke the intents for those actions.
+
+### other system/survey/js files
+
+These files are generally not used by web page developers. They implement the survey form execution logic and their functions will be broadly covered later in this document.
+
 ## Configuration File Structure
 
-This is also detailed in the user-level documentation. The tool suite stores its configuration and data files on the SDCard in a directory structure rooted at `opendatakit`. The directories underneath this are *application names* and provide isolation of data and configuration from one user-defined application to the next. By default, the *application name* used when launching one of the tools is `default`. Underneath this are 4 top-level directories:
+A complimentary description is provided in the user-level documentation. The tool suite stores its configuration and data files on the SDCard in a directory structure rooted at `opendatakit`. The directories underneath this are *application names* and provide isolation of data and configuration from one user-defined application to the next. By default, if not specified, the *application name* is assumed to be `default`. Underneath this are 4 top-level directories:
 
     /opendatakit/{appName}
         /config
@@ -85,19 +111,19 @@ This is also detailed in the user-level documentation. The tool suite stores its
                 /libs -- common 3rd party javascript libraries
                 ... additional directories and files
                 ... 
-                tables.init -- identifies csv files to process during initialization
+                tables.init -- identifies what to process during initialization
                 /csv/{tableId}[.{qualifier}].csv
                 /csv/{tableId}/instances/{cleanrowId}/{row-level-attachment-files}
                 ...
-                /framework/frameworkDefinitions.js -- locales and shared translations 
-                /framework/forms/framework/framework.xlsx   -- XLSX file (shared translations)
-                /framework/forms/framework/formDef.json    -- JSON file created from XLSX
-                                                              only used in App Designer
+                /framework/frameworkDefinitions.js -- shared translations 
+                /framework/forms/framework/framework.xlsx -- XLSX framework form
+                /framework/forms/framework/formDef.json   -- created from XLSX
+
             /tables
                 /{tableId}/definition.csv  -- defines the data model of the table
                 /{tableId}/properties.csv  -- properties of the tableId
-                /{tableId}/forms/{formId}/{formId}.xlsx   -- XLSX file defining form
-                /{tableId}/forms/{formId}/formDef.json    -- JSON file created from XLSX
+                /{tableId}/forms/{formId}/{formId}.xlsx   -- XLSX form
+                /{tableId}/forms/{formId}/formDef.json    -- created from XLSX
                 ... optional additional form definition files
                 /{tableId}/forms/{formId}/customTheme.css
                 /{tableId}/forms/{formId}/customStyles.css
@@ -113,32 +139,115 @@ This is also detailed in the user-level documentation. The tool suite stores its
         /system     - internally managed javascript files and configuration
             /js/odkData.js
             /js/odkCommon.js
-            /js/mock/... -- mock interfaces used in App Designer
-            /tables/js/odkTables.js -- thin wrapper for odkTables functionality
-            index.html -- *ODK Survey* top-level HTML
+            /tables/js/odkTables.js -- wrapper for odkTables functionality
+            /survey/js/odkSurvey.js -- wrapper for odkSurvey functionality
+            ... the remaining files are not directly accessed
             /lib/...  -- 3rd party libraries used by *ODK Survey*
+            index.html -- *ODK Survey* top-level HTML
+            /js/mock/... -- mock interfaces used in App Designer
             /survey/js/... -- *ODK Survey* javascript
             /survey/templates/... -- *ODK Survey* handlebars templates
         /output     - holds logging files, exported data
-        /permanent  - available to 3rd party integrators for locally provisioned content (e.g., map tiles)
+        /permanent  - available for device-only content (e.g., map tiles)
 
-## *ODK Tables* files
+## Internationalization
 
-*ODK Tables* does not impose any structure to the HTML files a user may write. While the `odkDataIf` and `odkCommonIf` interfaces will always be injected into the WebKit, it is up to the user whether or not they make use of them. A typical HTML file might be as follows:
+Internationalization of web page content is achieved through the API exposed in the `odkCommon` object and the configuration contained in the XLSX files for the framework form and for the forms with formIds that match their tableIds. I.e., 
+
+    /opendatakit/{appName}/config
+       /assets/framework/forms/framework/framework.xlsx
+       /tables/{tableId}/forms/{tableId}/{tableId}.xlsx
+
+Within the framework XLSX file, the `framework_translations` sheet defines the translations for all of the *ODK Survey* form labels and prompts. On this page, the `string_token` column contains the identifier for a particular label or prompt translation. The `text.default` column provides the default translation for that label or prompt, and all subsequent `text.{langCode}` columns provide translations for each of those specific language codes (e.g., {langCode} might be `es` for Spanish). If the label or prompt supports image or media enhancements, there will also be `image.default` and `image.{langCode}` or `audio...` or `video...` columns providing differing content for those.
+
+Also within the framework XLSX file, there can be an optional `common_translations` sheet following the same format as the `framework_translations` sheet. This can be used to provide an application-wide set of translations.
+
+Similarly, within the `{tableId}.xlsx` file, there can be an optional `table_specific_translations` sheet that also follows the same format as the `framework_translations` sheet. This is used to provide a table-specific set of translations.
+
+### Defining the available locales
+
+The list of `{appName}`-wide locales and the default locale are specified on the framework form's `settings` sheet. Individual *ODK Survey* forms may define additional translations, but those will be form-specific and are not available to *ODK Tables* web pages.
+
+Locales are defined in two steps. 
+
+First, the `survey` row under the `setting_name` column on the `settings` sheet should have an explicit translation for each locale. Do this by creating columns labeled `display.title.text.{langCode}` for each locale `{langCode}`. It is recommended that you use the Android 2-letter language codes. These are the  2-letter ISO 639-1 language codes, with the exception that `iw` is used for Hebrew, `ji` is used for Yiddish, and `in` is used for Indonesian. Using these 2-letter codes will enable use of the Android system locale for selection of the display language if the `{apppName}` is so configured.
+
+Second, for each of these `{langCode}` values, create a row on the `settings` sheet with that `{langCode}` value under the `setting_name` column. Then create columns labeled `display.locale.text.{langCode}` across the top of the `settings` sheet. Provide translations for this language choice or, alternatively, define those translations on the `common_translations` sheet and reference the corresponding `string_token` under a single `display.locale` column.
+
+The default locale will be the top-most `{langCode}` locale that you specify on the `settings` sheet. 
+
+### Referencing translations in *ODK Survey* XLSX files
+
+To reference these translations within a question prompt in a survey, instead of specifying a value under a `display.prompt.text` column, you would create a `display.prompt` column and place the `string_token` from the translations sheet into that column, leaving any `display.prompt....` columns empty.  The same applies for hint and title text.
+
+And, finally, in all surveys, you can always provide on-the-spot translations for a prompt label by creating another column `display.prompt.text.{langCode}` and specifying the translation for that language code directly on the survey sheet.
+
+### Referencing translations in *ODK Tables* web pages
+
+In order to access translations, your web page must load the `commonDefinitions.js` file and the `tableSpecificDefinitions.js` files. Within *ODK Tables* web pages, you can then obtain the appropriate translation via:
+
+    var locale = odkCommon.getPreferredLocale();
+    // obtain the text translation for the 'my_string_token' token.
+    var translatedString = odkCommon.localizeText(locale, 'my_string_token');
+
+Additional methods are available within `odkCommon` to test whether a translation exists, and to obtain a localized image, audio or video URL.  Refer to that file for the available methods.
+
+### Accessing the list of locales and default locale
+
+And finally, to access the list of locales, you can directly access that via:
+
+    window.odkCommonDefinitions._locales.value
+
+This is an array of objects (no particular order). Each object has a `display.locale` entry that can be translated to the current display language, and a `name` which is the `{langCode}` for that locale.
+
+And the default locale is available at:
+
+    window.odkCommonDefinitions._default_locale.value
+
+
+### XLSXConverter Production of Translations
+
+After defining your translations on the framework and tableId XLSX files, the XLSXConverter must be run on these files to generate the translation files.
+
+When the XLSXConverter processes the `framework.xlsx` file and emits two files (in addition to the `formDef.json`):
+
+
+    /opendatakit/{appName}/config
+       /assets/commonDefinitions.js
+       /assets/framework/frameworkDefinitions.js
+
+Of these, the `frameworkDefinitions.js` just contains a representation for the content of the `framework_translations` sheet.
+
+The `commonDefinitions.js` contains the content of the `common_translations` sheet and the list of locales and the default locale from the `settings` sheet (as described in the previous section)
+
+When the XLSXConverter processes the `{tableId}.xlsx` file, it emits three files (in addition to the `formDef.json`):
+
+
+    /opendatakit/{appName}/config
+       /tables/{tableId}/definition.csv -- data definition
+       /tables/{tableId}/properties.csv -- table properties
+       /tables/{tableId}/tableSpecificDefinitions.js 
+
+The last of these, `tableSpecificDefinitions.js`, holds a representation for the content of the `table_specific_translations` sheet.
+
+## *ODK Tables* web pages
+
+*ODK Tables* does not impose any structure to the HTML files a user may write. While the `odkDataIf` and `odkCommonIf` interfaces will always be injected into the WebKit, it is up to the user whether or not they make use of them (which generally means loading the `odkData` and `odkCommon` wrapper objects). A typical HTML file might be as follows:
 
     <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
     <html>
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-            <link href="../../../assets/css/example.css" type="text/css" rel="stylesheet" />
+            <link href="../../../assets/css/your.css" type="text/css" rel="stylesheet" />
             <script type="text/javascript" src="../../../assets/commonDefinitions.js"></script>
-            <script type="text/javascript" src="../../../assets/libs/jquery-3.2.1.js"></script>
+            <script type="text/javascript" src="../tableSpecificDefinitions.js"></script>
             <script type="text/javascript" src="../../../../system/js/odkCommon.js"></script>
             <script type="text/javascript" src="../../../../system/js/odkData.js"></script>
             <script type="text/javascript" src="../../../../system/tables/js/odkTables.js"></script>
+            <script type="text/javascript" src="../../../assets/libs/jquery-3.2.1.js"></script>
+            <script type="text/javascript" src="../js/example.js"></script>
         </head>
         <body>
-            <script type="text/javascript" src="../js/example.js"></script>
             <br>
             <a href="#" onclick="odkTables.openTableToListView(null,
               'visit',
@@ -151,9 +260,42 @@ This is also detailed in the user-level documentation. The tool suite stores its
         </body>
     </html>
 
-The typical *ODK Tables* HTML file will 
-In general, 
-## Calling Contexts (ctxt)
+The `DOCTYPE` header defines the file compliance level (in this case, HTML 4.01 Transitional).
+
+The `<head>` section sets the viewport and loads your css file. It will then typically load the 5 standard javascript files needed to support translations and the injected interfaces (`commonDefinitions.js`, `tableSpecificDefinitions.js`, `odkCommon.js`, `odkData.js`, and `odkTables.js`). This example then loads the 3rd-party javascript libraries that the user needs and which the user has provided in the `/config/assets/libs` directory and, finally, loads the javascript file they crafted that is specific to this web (`example.js`).
+
+Once all the scripts and resources on the page have loaded, the script tag at the bottom of the `<body>` section will invoke the display() function which was presumably specified in the user's `example.js` file.
+
+If the web page can launch other web pages or external applications, and if it cares about the status of those requests or needs to process the result intent extras from those requests (e.g., to interpret a barcode), then the user's `display()` function, after it has initialized the page, should register a listener for action outcomes and call that listener once, directly, to process any outcome prior to that registration. 
+
+See the comments at the top of the `odkCommon.js` file for details.
+
+# *ODK Survey* form processing
+
+The XLSXConverter converts the XLSX file defining an *ODK Survey* form into a JSON representation of that form. This representation is then layered on top of the generic *ODK Survey* javascript framework to produce the javascript code that is executed when filling out the form.
+
+The primary building blocks of this generic *ODK Survey* javascript framework are:
+
+  *. bootstrap  - for prompt UI and behavior
+  *. Handlebars - for HTML content rendering
+  *. Backbone   - for event handling within prompts
+  *. requirejs  - for module dependencies and loading
+  *. jquery     - generic utility functions
+  *. underscore - generic utility functions
+  *. moment     - date and time handling support
+
+Some additional libraries are use for specific widgets and capabilities (e.g., d3 for graphing, combodate for calendar widgets).
+
+The *ODK Survey* javascript framework then adds form navigation, data validation, data storage and data retrieval functions. Central to this framework is the **calling context** which provides a continuation abstraction for chaining and resuming processing during asynchronous interactions.
+
+The following sections will outline:
+  * *ODK Survey* Calling Contexts (ctxt)
+  * *ODK Survey* javascript modules
+  * *ODK Survey* control flow overview
+  * *ODK Survey* controller actions
+  * *ODK Survey* formDef.json structure
+
+## *ODK Survey* Calling Contexts (ctxt)
 
 The success and failure callbacks used within the `odkData` API are also used throughout the *ODK Survey* javascript. These are so common, that they are passed into functions as a single "calling context" argument, generally named `ctxt`. Whereas many libraries have success and failure callbacks:
 
@@ -210,7 +352,7 @@ Note that when interacting with other asynchronous frameworks, it is easy to con
 
 Finally, these calling contexts are very similar to javascript promises. However, within the *ODK Survey* javascript, the typical construction is to insert processing steps before taking the success or failure action of the calling context. In contrast, with promises, the typical construction is to append processing steps.
 
-## Javascript Files and Functions
+## *ODK Survey* javascript modules
 
 The html file of interest is in app/framework/index.html  That file is the one loaded by ODK Survey into the webkit, and it kicks off all processing.  In general, the URL loaded into the WebKit contains no query parameters, but does contain a hash fragment that specifies the form definition to be processed.  A typical URL will be:
 
@@ -240,6 +382,9 @@ screenManager	Handles the rendering of a screen, including any please-wait or ot
 screens	The core set of screen renderers defined by the ODK javascript. This includes the templating screen for customized layouts and the standard screen renderer.
 screenTypes	Due to the way requirejs works, this defines an empty object into which the screens (above) are inserted.
 shim	The API implemented by the ODK Survey WebKit. This file provides stub implementations of this API when run within a Chrome browser.
+
+## *ODK Survey* control flow overview
+
 Initialization Sequence
 The index.html file explicitly loads these script files:
 shim.js 	(the API object that Java overrides within a WebKit)
@@ -447,3 +592,5 @@ destroy the DOM elements of the old prompt
 call the success continuation of the ctxt
 
 
+  * *ODK Survey* controller actions (details)
+  * *ODK Survey* formDef.json structure
