@@ -262,11 +262,11 @@ The last of these, `tableSpecificDefinitions.js`, holds a representation for the
 
 The `DOCTYPE` header defines the file compliance level (in this case, HTML 4.01 Transitional).
 
-The `<head>` section sets the viewport and loads your css file. It will then typically load the 5 standard javascript files needed to support translations and the injected interfaces (`commonDefinitions.js`, `tableSpecificDefinitions.js`, `odkCommon.js`, `odkData.js`, and `odkTables.js`). This example then loads the 3rd-party javascript libraries that the user needs and which the user has provided in the `/config/assets/libs` directory and, finally, loads the javascript file they crafted that is specific to this web (`example.js`).
+The `<head>` section sets the viewport and loads your css file. It will then typically load the 5 standard javascript files needed to support translations and the injected interfaces (`commonDefinitions.js`, `tableSpecificDefinitions.js`, `odkCommon.js`, `odkData.js`, and `odkTables.js`). This example then loads the 3rd-party javascript libraries that the user needs and which the user has provided in the `/config/assets/libs` directory and, finally, loads the javascript file they crafted that is specific to this web page (`example.js`).
 
 Once all the scripts and resources on the page have loaded, the script tag at the bottom of the `<body>` section will invoke the display() function which was presumably specified in the user's `example.js` file.
 
-If the web page can launch other web pages or external applications, and if it cares about the status of those requests or needs to process the result intent extras from those requests (e.g., to interpret a barcode), then the user's `display()` function, after it has initialized the page, should register a listener for action outcomes and call that listener once, directly, to process any outcome prior to that registration. 
+If the web page can launch other web pages or external applications, and if it cares about the status of those requests or needs to process the extras in the result intents returned from those requests (e.g., to interpret a barcode), then the user's `display()` function, after it has initialized the page, should register a listener for action outcomes and call that listener once, directly, to process any outcome received prior to that registration (it will commonly be the case that these will have been received prior to the registration of this listener). 
 
 See the comments at the top of the `odkCommon.js` file for details.
 
@@ -276,13 +276,13 @@ The XLSXConverter converts the XLSX file defining an *ODK Survey* form into a JS
 
 The primary building blocks of this generic *ODK Survey* javascript framework are:
 
-  *. bootstrap  - for prompt UI and behavior
-  *. Handlebars - for HTML content rendering
-  *. Backbone   - for event handling within prompts
-  *. requirejs  - for module dependencies and loading
-  *. jquery     - generic utility functions
-  *. underscore - generic utility functions
-  *. moment     - date and time handling support
+  * bootstrap  - for prompt UI and behavior
+  * Handlebars - for HTML content rendering
+  * Backbone   - for event handling within prompts
+  * requirejs  - for module dependencies and loading
+  * jquery     - generic utility functions
+  * underscore - generic utility functions
+  * moment     - date and time handling support
 
 Some additional libraries are use for specific widgets and capabilities (e.g., d3 for graphing, combodate for calendar widgets).
 
@@ -292,7 +292,7 @@ The following sections will outline:
   * *ODK Survey* Calling Contexts (ctxt)
   * *ODK Survey* javascript modules
   * *ODK Survey* control flow overview
-  * *ODK Survey* controller actions
+  * *ODK Survey* primitive controller actions
   * *ODK Survey* formDef.json structure
 
 ## *ODK Survey* Calling Contexts (ctxt)
@@ -342,50 +342,85 @@ The failure(msg) function takes an argument, which is an object that may contain
 
 The use of the ctxt object enables you to store values within the ctxt, and ensure that these are available later in your code, or, via extending it, to change the success function so that it takes an argument, etc., as needed by your code (the database layer quite frequently needs to pass values into the ctxt success method).
 
-The append() function on the context enables you to append a log record to the context. The baseContext’s success() and failure(msg) methods both cause the accumulated log messages to be written via the shim.log(). On Chrome, the log message is suppressed (you can change this behavior in shim.js). On Android, it is written to the /odk/js/logging directory and emitted in the system log.
+The append() function on the context enables you to append a log record to the context. The baseContext’s success() and failure(msg) methods both cause the accumulated log messages to be written via the odkCommon.log(). On Chrome, the log message is suppressed. On Android, it is written to the `/opendatakit/{appName}/output/logging` directory and emitted in the system log if an error or warning.
 
 The ‘seq:’ and ‘seqAtEnd:’ values emitted in these logs are useful for understanding what events are processed concurrently within the javascript. ‘seq’ is the sequence number of this context, and ‘seqAtEnd’ is the sequence number of the newest context in-process at the time this context completes.
 
 Note that when interacting with other asynchronous frameworks, it is easy to convert from ctxt-based style to the success/failure function style:
 
-   fwk.action( function() { ctxt.success(); }, function() { ctxt.failure(); } );
+    fwk.action( function() { ctxt.success(); }, function() { ctxt.failure(); } );
 
-Finally, these calling contexts are very similar to javascript promises. However, within the *ODK Survey* javascript, the typical construction is to insert processing steps before taking the success or failure action of the calling context. In contrast, with promises, the typical construction is to append processing steps.
+Finally, these calling contexts are very similar to javascript promises. However, within the *ODK Survey* javascript, the typical construction is to insert processing steps before taking the success or failure action of the incoming calling context. In contrast, with promises, the typical construction is to append processing steps upon completion of the promise.
 
 ## *ODK Survey* javascript modules
 
-The html file of interest is in app/framework/index.html  That file is the one loaded by ODK Survey into the webkit, and it kicks off all processing.  In general, the URL loaded into the WebKit contains no query parameters, but does contain a hash fragment that specifies the form definition to be processed.  A typical URL will be:
+All user forms processed within *ODK Survey* load the same HTML file. Form-specific content and behaviors are specified via the `window.location.hash` portion of the URL. This HTML file is defined here:
 
-http://localhost:8635/survey/framework/index.html#formPath=../tables/example/forms/exampleForm&instanceId=uuid%3A0aeffc37-20e6-47c7-bf09-f1732733dd...
+    /opendatakit/{appName}/system/index.html
 
-I.e., the index.html is loaded, and the hash fragment specifies the form to process via the formPath (in this case, the example form), the instanceId of the submission being revised, and then additional arguments are supplied, including a refId that tracks reloads of the WebKit and a screenPath of the page to display within this form.  The tableId holding the data for the instance is identified by the directory name after the ../tables/ in the formPath.
+and its contents (as of July 2017) are:
 
-The javascript files of interest are those in the app/framework/survey/js directory. 
+    <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+    <html>
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>OpenDataKit Common Javascript Framework</title>
+        <link rel="stylesheet" type="text/css" id="custom-styles" />
+        <link rel="stylesheet" type="text/css" id="theme" href="libs/bootstrap-3.3.7-    dist/css/bootstrap.min.css" />
+        <link rel="stylesheet" type="text/css" href="../config/assets/css/odk-survey.css" />
+        <link rel="stylesheet" type="text/css" id="theme" href="libs/spinner/waitMe.css" />
+    	<script type="text/javascript" src="../config/assets/framework/frameworkDefinitions.js"></script>
+    	<script type="text/javascript" src="../config/assets/commonDefinitions.js"></script>
+        <script type="text/javascript" src="js/odkCommon.js"></script>
+        <script type="text/javascript" src="js/odkData.js"></script>
+        <script type="text/javascript" src="tables/js/odkTables.js"></script>
+        <script type="text/javascript" src="survey/js/odkSurvey.js"></script>
+        <script type="text/javascript" src="survey/js/odkSurveyStateManagement.js"></script>
+        <noscript>This page requires javascript and a Chrome or WebKit browser</noscript>
+    </head>
+    <body>
+        <div id="block-ui"></div>
+        <div class="odk-page">
+            <div class="odk-screen">
+                <div class="odk-toolbar"></div>
+                <div class="odk-scroll">
+                    <div class="odk-container">Please wait...</div>
+                </div>
+                <div class="odk-footer"></div>
+            </div>
+        </div>
+        <script type="text/javascript" data-main="survey/js/main" src="libs/require.2.3.3.js"></script>
+    </body>
+    </html>
+
+This loads a `/config/assets/css/odk-survey.css` file that users can customize, loads the common javascript wrapper objects and translation files, and finally triggers `requirejs` to load the framework and (eventually) process the `window.location.hash` to load and interpret the form definition.
+
+The `requirejs` module management framework, under the direction of the `/system/survey/js/main.js` configuration and initialization file, loads the javascript files used by the *ODK Survey* form framework.
+
 Listed alphabetically, these are:
 
-builder 	responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
-controller	handles the logic for moving from one prompt to the next; this includes pre and post actions and performing the validation logic.
-database	Handles the interactions with the dbif access layer to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
-databaseSchema  contains the database table definitions and the standard CRUD constructions for interacting with the database.
-databaseUtils  contains utililty functions for transforming between the database storage strings and the javascript reconstructions in the model.
-dbif	A shim layer above the asynchronous W3C SQL database. In the ApplicationDesigner, this goes directly to the W3C SQL implementation; in ODK Survey, this interface is replaced by a Java implementation.
-formulaFunctions	common functions accessible from the user's Javascript eval environment (for use within their formulas).
-handlebarsHelpers	Handlebars helper functions for use within handlebars templates. These are invoked via {{helperFunction arg1}} or {{helperFunction arg1 arg2}} within the handelbars templates.
-jqmConfig	Configuration settings for jQueryMobile. The settings are applied once jQuery has been loaded.
-landing	acts as a single-request queue for the opendatakitCallback javascript function invoked from the Java side. If the WebKit is still being loaded (i.e., the form definition is still being parsed and initialized), we can still issue a Java call to the javascript (just one). It avoids having to detect the condition, queue the request, and wait on the Java side (e.g., during screen rotations). The queued request is retrieved when the controller becomes active.
-main	The javascript that is loaded by requirejs via index.html. This defines the requirejs configuration, waits for various components to load, sets up a hashchange handler, and does processing that eventually results in parsequery.parseParameters() to be invoked.
-opendatakit	This is a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the shim, some access the mdl for values.
-parsequery	Responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.  Handles hashchange events which can cause a change in any of these.
-prompts	The core set of prompts defined by the ODK javascript.  The first of these, base defines the basic operation of a prompt.
-promptTypes	Due to the way requirejs works, this defines an empty object into which the prompts (above) are inserted. 
-screenManager	Handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the controller to complete.  Note that rendering of the prompts within a screen prompt (equivalent to an ODK Collect field-list) are handled within the definition of a screen prompt -- see the prompts javascript for how that is done. There is only one prompt managed by the screenManager.
-screens	The core set of screen renderers defined by the ODK javascript. This includes the templating screen for customized layouts and the standard screen renderer.
-screenTypes	Due to the way requirejs works, this defines an empty object into which the screens (above) are inserted.
-shim	The API implemented by the ODK Survey WebKit. This file provides stub implementations of this API when run within a Chrome browser.
+  * builder - responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
+  * controller - handles the logic for moving from one prompt to the next; this includes pre- and post- actions and performing the validation logic.
+  * database - Handles the interactions with the `odkData` interface to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
+  * databaseUtils - contains utility functions for transforming between the database storage strings and the javascript reconstructions in the model.
+  * formulaFunctions - common functions accessible from the user's Javascript eval environment (for use within their formulas).
+  * handlebarsHelpers - Handlebars helper functions for use within handlebars templates. These are invoked via `{{helperFunction arg1}}` or `{{helperFunction arg1 arg2}}` within the handlebars templates.
+  * main - the `requirejs` configuration and initialization file loaded via `index.html` that guides the javascript loading process. It waits for various components to load, cleans up the WebKit URL, and invokes `parsequery.changeUrlHash(ctxt)`.
+  * odkSurvey - simple wrapper for invoking the various media capture actions exposed by *ODK Survey*
+  * odkSurveyStateManagement - this is used only within App Designer to simulate the injected Java interface of the same name.
+  * opendatakit - a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the `odkCommon` layer.
+  * parsequery - responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.
+  * prompts - the core set of prompts defined by the *ODK Survey* javascript framework.  The first of these, `base`, defines the basic operation of a prompt.
+  * promptTypes - due to the way `requirejs` works, this defines an empty object into which the prompts (above) are inserted. 
+  * screenManager - handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the `controller` to complete.  Note that rendering of the prompts within a screen (equivalent to an ODK Collect field-list) are handled within the definition of the screen.
+  * screens - the core set of screen renderers defined by the *ODK Survey* javascript framework. This includes the templating screen for customized layouts and the standard screen renderer.
+  * screenTypes - due to the way `requirejs` works, this defines an empty object into which the screens (above) are inserted.
 
 ## *ODK Survey* control flow overview
 
-Initialization Sequence
+### Initialization Sequence
+
 The index.html file explicitly loads these script files:
 shim.js 	(the API object that Java overrides within a WebKit)
 dbif.js		(the API object for the database that Java overrides within a WebKit)
