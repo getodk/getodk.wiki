@@ -426,108 +426,218 @@ Listed alphabetically, these are:
 
 ## *ODK Survey* control flow overview
 
-### Initialization Sequence
+### `index.html` Initialization Sequence
 
-The index.html file explicitly loads these script files:
-shim.js 	(the API object that Java overrides within a WebKit)
-dbif.js		(the API object for the database that Java overrides within a WebKit)
-landing.js 	(landing object to work around start-up timing issues)
-require.js, specifying that main.js be loaded.
+The `index.html` file explicitly loads these script files:
+  * frameworkDefinitions.js - translations for standard *ODK Survey* buttons and prompts
+  * commonDefinitions.js - application-wide translations defined by the user
+  * odkCommon.js - wrapper object for `odkCommonIf` injected Java interface
+  * odkData.js - wrapper object for `odkDataIf` injected Java interface
+  * odkTables.js - wrapper object for `odkTablesIf` injected Java interface and convenience methods for *ODK Tables* navigation actions.
+  * odkSurvey.js - wrapper object providing convenience methods for media capture interactions.
+  * odkSurveyStateManagement.js - mock object used only within App Designer to provide functionality equivalent to the injected Java interface by the same name.
+  * require.js - the requirejs module management library
+  * main.js - loaded indirectly by requirejs to begin the module-load process
+ 
+The relatively rapid loading of `index.html` very quickly presents ‘Please wait...’ to the user. This is not internationalized. Once the *ODK Survey* framework is initialized, this will change to an internationalized prompt (using the `waiting_text` translations), and then be replaced by the requested screen in the form (or first screen of the form) when the form definition is fully processed.
 
-The relatively rapid loading of index.html very quickly presents ‘Please wait...’ to the user.
+### Main
 
-Main
+The `main.js` file declares the interdependencies among the various javascript frameworks. It relies on `requirejs` for package dependency management and loading. The code first loads jquery and an extended regEx library (for Unicode strings). Once those are loaded, it then loads additional 3rd party libraries and the main *ODK Survey* javascript framework files via:
 
-The main.js file declares the interdependencies among the various javascript frameworks. It relies on requirejs for package dependency management and loading. The code first loads jquery then sets up a callback for the completion of jquerymobile loading, and triggers the loading of JQueryMobile. (NOTE: we are reworking this to use Bootstrap and eliminate JQueryMobile).  Once these frameworks are loaded, we load the ODK framework via:
-
-require(['opendatakit', 'database','parsequery','builder', 'controller', 'd3', 'jqueryCsv'],
- function(...) {...})
+    require([ 'spinner', 'databaseUtils', 'opendatakit', 'database', 'parsequery',
+                            'builder', 'controller', 'd3', 'jqueryCsv', 'combodate'],
+      function(...) {...})
 
 Once the ODK frameworks has loaded, the body of the function is executed. The body then initializes the parsequery object (needed to avoid circular references):
 
-parsequery.initialize(controller,builder);
+    parsequery.initialize(controller,builder);
 
-And then either triggers a reload via setting window.location.hash, or initiates a database purge followed by a reload (this is only done within ApplicationDesigner), or initiates the parsing of the specified formDef via:
+And then either triggers a reload to clean up the `window.location` value or initiates the parsing of the formDef.json specified in the URL location.hash via:
 
-parsequery.changeUrlHash(ctxt);
-Parsequery
+    parsequery.changeUrlHash(ctxt);
 
-parsequery has two main entry points. The first:
+### Parsequery
 
-parsequery.changeUrlHash() {
-	parsequery._parseParameters();
-	// when complete:
-	landing.setController();
+`parsequery` has two main entry points. The first:
 
-parses the formDef and calls landing to initiate the processing of data callbacks from the Java layer. The second is _prepAndSwitchUI, it is called within changeUrlHash() and also by the controller when navigating into a specific instanceId within a form.
+    parsequery.changeUrlHash(ctxt) {
+        parsequery._parseParameters(wrappedCtxt);
+        // when complete:
+        that.controller.registerQueuedActionAvailableListener(ctxt, opendatakit.getRefId());
 
-parsequery._parseParameters(ctxt) has the following flow (accomplished with many asynchronous processing steps -- arguments are omitted):
+parses the formDef and calls the controller to initiate the processing of data callbacks from the Java layer. 
 
-	parsequery._parseParameters() {
-		if ( !sameForm ) {
-			controller.reset( function() {
-// webpage now displays ‘Please wait...’
-			parseQuery._parseFormDefFile();
-		});
-		} else {
-			parseQuery._parseQueryParameterContinuation();
-		}
-	}
+The second entry point is `_prepAndSwitchUI`, which is called deep within the processing performed inside `changeUrlHash(ctxt)` and also by the `controller` when opening a specific `instanceId` within a form. That entry point assumes that the tableId and formId have not changed from what they currently are.
 
-	parseQuery._parseFormDefFile() {
-		requirejs( ‘formDef.json’, function() {
-			parseQuery._parseQueryParameterContinuation();
-		})
-	}
-	parseQuery._parseQueryParameterContinuation() {
-		if ( !sameTable ) {
-			controller.reset( function() {
-// webpage now displays ‘Please wait...’
-			database.initializeTables(function() {
-				// tableid is constructed and metadata saved
-				builder.buildSurvey( function() {
-					// controller initialized with prompts
-					parseQuery._prepAndSwitchUI();
-				});
-			});
-			});
-		} else if ( !sameForm ) {
-			controller.reset( function() {
-// webpage now displays ‘Please wait...’
-			builder.buildSurvey( function() {
-				// controller initialized with prompts
-				parseQuery._prepAndSwitchUI();
-			});
-			});
-		} else if ( !sameInstance ) {
-			controller.reset( function() {
-// webpage now displays ‘Please wait...’
-			parseQuery._prepAndSwitchUI();
-			});
-		} else {
-			parseQuery._prepAndSwitchUI();
-		}
-	}
-	parseQuery._prepAndSwitchUI() {
-		database.initializeInstance( function() {
-			controller.startAtScreenPath(ctxt, screenPath);
-		});
-	}
+`parsequery._parseParameters(ctxt)` has the following flow (accomplished with many asynchronous processing steps -- arguments are omitted):
+
+    parsequery._parseParameters() {
+        if ( !sameForm ) {
+            controller.reset( function() {
+                // webpage now displays ‘Please wait...’ with translations
+                parseQuery._parseFormDefFile();
+            });
+        } else {
+            parseQuery._parseQueryParameterContinuation();
+        }
+    }
+
+    // called to load the (new) formDef.json
+    parseQuery._parseFormDefFile() {
+        requirejs( ‘formDef.json’, function() {
+            parseQuery._parseQueryParameterContinuation();
+        })
+    }
+
+    // called to interpret hash parameters after formDef.json loaded
+    // If the tableId is changed, load information about the tableId
+    // from the database layer so we know what fields are in it.
+    // Otherwise, interpret the formDef.json and construct the 
+    // javascript objects that are used to render that form.
+    // And, once the object tree is initialized, call
+    // _prepAndSwitchUI() to render the specified screen in that form.
+    parseQuery._parseQueryParameterContinuation() {
+        if ( !sameTable ) {
+            controller.reset( function() {
+                // webpage now displays ‘Please wait...’ with translations
+                // Load information about the tableId from the database
+                // layer so we know what fields are in it.
+                database.initializeTables(function() {
+                    // parse and construct form objects
+                    builder.buildSurvey( function() {
+                        // render the specified screen in this form
+                        parseQuery._prepAndSwitchUI();
+                    });
+                });
+            });
+        } else if ( !sameForm ) {
+            controller.reset( function() {
+                // webpage now displays ‘Please wait...’ with translations
+                // parse and construct form objects
+                builder.buildSurvey( function() {
+                    // render the specified screen in this form
+                    parseQuery._prepAndSwitchUI();
+                });
+            });
+        } else if ( !sameInstance ) {
+            controller.reset( function() {
+                // webpage now displays ‘Please wait...’ with translations
+                // render the specified screen in this form
+                parseQuery._prepAndSwitchUI();
+            });
+        } else {
+            // render the specified screen in this form
+            parseQuery._prepAndSwitchUI();
+        }
+    }
+
+    // retrieve and cache information for the instanceId (row) 
+    // being manipulated (if any) and render the specified screen
+    // in the current form
+    parseQuery._prepAndSwitchUI() {
+        database.initializeInstance( function() {
+            controller.startAtScreenPath(ctxt, screenPath);
+        });
+    }
 
 From this flow, you can see that the rough sequence of flow is:
-controller.reset() is called to display ‘Please wait...’
-database.initializeTables() uses the raw formDef.json file to construct the backing table for the tableId and persist metadata about that tableId. 
-builder.buildSurvey() processes the raw formDef.json file to construct the prompts array for the form (including turning user-specified constraint equations and functions into javascript functions) and initialize controller with that prompts list.
-database.initializeInstance() creates the initial (largely empty) row of an instanceId (if it is new) and reads the data for the instanceId from the database, sets the current instance id and populates the mdl with the values for that instance id.
-controller.startAtScreenPath() is called to direct the javascript to display the requested screen.  
-landing.setController() is called to initiate the processing of any Java data callbacks (e.g., responses from intents).
 
-NOTE: in general, there will always be 2 calls to database.initializeInstance() during a page change and this may cause slowness. It is unclear whether this is a big slowdown, or tolerable.  We may revisit this once we eliminate the use of JQueryMobile. At the moment, that framework adds 1-3 seconds to the page-advance delay when compared to Bootstrap.
-Builder
-It doesn’t make sense to delve into the builder layer behavior. As much as possible, assume this is a black box.
-Database
+  1. controller.reset() is called to display ‘Please wait...’
+  1. database.initializeTables() to retrieve metadata about the tableId. 
+  1. builder.buildSurvey() to process the raw formDef.json file.
+  1. database.initializeInstance() creates the initial (largely empty) row of an instanceId (if it is new) and reads the data for the instanceId from the database (if it is pre-existing), sets the current instance id and populates the mdl with the values for that instance id.
+  1. controller.startAtScreenPath() is called to direct the*ODK Survey* javascript framework to display the requested screen.
+  1. controller.registerQueuedActionAvailableListener() is called to initiate the processing of any Java data callbacks (e.g., responses from intents).
+
+### Builder
+
+Builder's only entry point is `buildSurvey`. This attempts to load several well-known files and then processes the `formDef.json`.
+
+It begins by attempting to load (in order):
+
+    /opendatakit/{appName}
+         /config/tables/{tableId}/tableSpecificDefinitions.js
+         /config/tables/{tableId}/forms/{formId}/customScreenTypes.js
+         /config/tables/{tableId}/forms/{formId}/customPromptTypes.js
+
+The file `tableSpecificDefinitions.js` contains the translations described earlier.
+
+The `customScreenTypes.js` file contains user-defined screen types. These should follow the constructions of the basic screens defined in `/system/survey/js/screens.js` and should be stored as property fields inside the `screenTypes` object.
+
+The `customPromptTypes.js` file contains user-defined prompt types. These should follow the constructions of the basic prompts defined in `/system/survey/js/prompts .js` and should be stored as property fields inside the `promptTypes` object.
+
+The `column_types` field in the `specification` object within the `formDef.json` is a map consisting of column names and their expected column types. This is used to convert ordinary text describing a calculation into javascript functions that perform the calculation (via `eval`). For simplicity, these column names are interpreted independent of the sheet within the XLSX file from which the `formDef.json` is constructed. The allowed values for column types is only partially extensible as it must be interpreted and processed within the builder. The valid column types are:
+
+  * function
+  * formula
+  * formula(arg1[, arg2[,...]])
+  * requirejs_path
+
+Columns with the `function` type are expected to contain column values ({columnValue}) that are a text string that can be evaluated as a function definition -- e.g., {columnValue} would be something like: `function() { return 3; }`.
+
+The `formula` type and the `formula(...)` type are expected to have {columnValue} be an expression that is the return value of a function. These are wrapped by the builder to construct either 
+
+    function() { return ({columnValue}); }
+
+or
+
+    function(arg1[, arg2[,...]) { return ({columnValue}); }
+
+Function and formula column types have their content evaluated in the context of the methods exposed by `formulaFunctions` to produce javascript functions. Because they are evaluated within the `formulaFunctions` context, they only have limited access to the internals of the *ODK Survey* framework. This intentionally limits their power and the potential for damage that they might otherwise wreak.
+
+The `requirejs_path` type causes builder to prefix the path to the form's directory. This supports referencing custom prompt templates and, potentially, images and other media, that are stored in the form directory.
+
+The default `column_types` map can be extended in the XLSX file by defining a `column_types` sheet with headings that are column names and a single row beneath that defines the column type for that column name. 
+
+The default `column_types` map consists of:
+
+    {
+        _screen_block: 'function',
+        condition: 'formula',
+        constraint: 'formula',
+        required: 'formula',
+        calculation: 'formula', // 'assign' prompt and on calculates sheet.
+        newRowInitialElementKeyToValueMap: 'formula',
+        openRowInitialElementKeyToValueMap: 'formula',
+        selectionArgs: 'formula',
+        url: 'formula', // external_link prompt
+        uri: 'formula', // queries
+        callback: 'formula(context)', // queries
+        choice_filter: 'formula(choice_item)', // expects "choice_item" context arg.
+        templatePath: 'requirejs_path'
+    }
+
+Builder uses the `column_types` field in the `specification` object within the `formDef.json` to convert fields (column names) into their appropriate types. This conversion consists of a a full traversal of content from the calculates, settings, choices, queries, and all the survey sheets in the original XLSX file.
+
+Next, for each of the survey sheets, builder creates Backbone instances of the prompt types referenced on those sheets, one instance for each declared prompt. These instances fold the field definitions the user specified in the XLSX file on top of the default values provided by the prompt definitions (and custom prompt definitions), allowing the user to customize the prompt through explicit changes in the XLSX file. These prompt instances are used when rendering the survey.
+
+Lastly, the builder attempts to load:
+
+    /opendatakit/{appName}
+         /config/tables/{tableId}/forms/{formId}/customStyles.css
+
+It then attempts to load:
+
+    /opendatakit/{appName}
+         /config/tables/{tableId}/forms/{formId}/customTheme.css
+
+Or, if that doesn't exist, it examines the formDef.json to see if there was a `theme` defined on the `settings` sheet of the XLSX file and attempts to load:
+
+    /opendatakit/{appName}
+         /config/assets/css/{theme}.css
+
+And, lastly, it examines the formDef.json to see if there was a `font-size` defined on the `settings` sheet of the XLSX file and attempts to set it in the body:
+
+    $('body').css("font-size", fontSize.value);
+
+### Database
+
+The database layer is a fairly thin wrapper around the `odkData` object. 
+
 It doesn’t make sense to delve into the database layer behavior. As much as possible, assume this is a black box.
-Controller
+
+### Controller
 
 For the controller, we have this flow, starting with controller.startAtScreenPath(). The controller executes the form. It references the operations in the operations[] array and maintains a program counter into that array ( controller.getCurrentScreenPath() -- valid when a screen is being rendered ).
 
