@@ -407,37 +407,37 @@ The `requirejs` module management framework, under the direction of the `/system
 
 Listed alphabetically, these are:
 
-  * builder - responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
-  * controller - handles the logic for moving from one prompt to the next; this includes pre- and post- actions and performing the validation logic.
-  * database - Handles the interactions with the `odkData` interface to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
-  * databaseUtils - contains utility functions for transforming between the database storage strings and the javascript reconstructions in the model.
-  * formulaFunctions - common functions accessible from the user's Javascript eval environment (for use within their formulas).
-  * handlebarsHelpers - Handlebars helper functions for use within handlebars templates. These are invoked via `{{helperFunction arg1}}` or `{{helperFunction arg1 arg2}}` within the handlebars templates.
-  * main - the `requirejs` configuration and initialization file loaded via `index.html` that guides the javascript loading process. It waits for various components to load, cleans up the WebKit URL, and invokes `parsequery.changeUrlHash(ctxt)`.
-  * odkSurvey - simple wrapper for invoking the various media capture actions exposed by *ODK Survey*
-  * odkSurveyStateManagement - this is used only within App Designer to simulate the injected Java interface of the same name.
-  * opendatakit - a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the `odkCommon` layer.
-  * parsequery - responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.
-  * prompts - the core set of prompts defined by the *ODK Survey* javascript framework.  The first of these, `base`, defines the basic operation of a prompt.
-  * promptTypes - due to the way `requirejs` works, this defines an empty object into which the prompts (above) are inserted. 
-  * screenManager - handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the `controller` to complete.  Note that rendering of the prompts within a screen (equivalent to an ODK Collect field-list) are handled within the definition of the screen.
-  * screens - the core set of screen renderers defined by the *ODK Survey* javascript framework. This includes the templating screen for customized layouts and the standard screen renderer.
-  * screenTypes - due to the way `requirejs` works, this defines an empty object into which the screens (above) are inserted.
+  * **builder **- responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
+  * **controller **- handles the logic for moving from one prompt to the next; this includes pre- and post- actions and performing the validation logic.
+  * **database **- Handles the interactions with the `odkData` interface to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
+  * **databaseUtils **- contains utility functions for transforming between the database storage strings and the javascript reconstructions in the model.
+  * **formulaFunctions **- common functions accessible from the user's Javascript eval environment (for use within their formulas).
+  * **handlebarsHelpers** - Handlebars helper functions for use within handlebars templates. These are invoked via `{{helperFunction arg1}}` or `{{helperFunction arg1 arg2}}` within the handlebars templates.
+  * **main **- the `requirejs` configuration and initialization file loaded via `index.html` that guides the javascript loading process. It waits for various components to load, cleans up the WebKit URL, and invokes `parsequery.changeUrlHash(ctxt)`.
+  * **odkSurvey **- simple wrapper for invoking the various media capture actions exposed by *ODK Survey*
+  * **odkSurveyStateManagement **- this is used only within App Designer to simulate the injected Java interface of the same name.
+  * **opendatakit **- a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the `odkCommon` layer.
+  * **parsequery **- responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.
+  * **prompts **- the core set of prompts defined by the *ODK Survey* javascript framework.  The first of these, `base`, defines the basic operation of a prompt.
+  * **promptTypes **- due to the way `requirejs` works, this defines an empty object into which the prompts (above) are inserted. 
+  * **screenManager **- handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the `controller` to complete.  Note that rendering of the prompts within a screen (equivalent to an ODK Collect field-list) are handled within the definition of the screen.
+  * **screens **- the core set of screen renderers defined by the *ODK Survey* javascript framework. This includes the templating screen for customized layouts and the standard screen renderer.
+  * **screenTypes **- due to the way `requirejs` works, this defines an empty object into which the screens (above) are inserted.
 
 ## *ODK Survey* control flow overview
 
 ### `index.html` Initialization Sequence
 
 The `index.html` file explicitly loads these script files:
-  * frameworkDefinitions.js - translations for standard *ODK Survey* buttons and prompts
-  * commonDefinitions.js - application-wide translations defined by the user
-  * odkCommon.js - wrapper object for `odkCommonIf` injected Java interface
-  * odkData.js - wrapper object for `odkDataIf` injected Java interface
-  * odkTables.js - wrapper object for `odkTablesIf` injected Java interface and convenience methods for *ODK Tables* navigation actions.
-  * odkSurvey.js - wrapper object providing convenience methods for media capture interactions.
-  * odkSurveyStateManagement.js - mock object used only within App Designer to provide functionality equivalent to the injected Java interface by the same name.
-  * require.js - the requirejs module management library
-  * main.js - loaded indirectly by requirejs to begin the module-load process
+  * **frameworkDefinitions.js** - translations for standard *ODK Survey* buttons and prompts
+  * **commonDefinitions.js** - application-wide translations defined by the user
+  * **odkCommon.js** - wrapper object for `odkCommonIf` injected Java interface
+  * **odkData.js** - wrapper object for `odkDataIf` injected Java interface
+  * **odkTables.js** - wrapper object for `odkTablesIf` injected Java interface and convenience methods for *ODK Tables* navigation actions.
+  * **odkSurvey.js** - wrapper object providing convenience methods for media capture interactions.
+  * **odkSurveyStateManagement.js** - mock object used only within App Designer to provide functionality equivalent to the injected Java interface by the same name.
+  * **require.js** - the requirejs module management library
+  * **main.js** - loaded indirectly by requirejs to begin the module-load process
  
 The relatively rapid loading of `index.html` very quickly presents ‘Please wait...’ to the user. This is not internationalized. Once the *ODK Survey* framework is initialized, this will change to an internationalized prompt (using the `waiting_text` translations), and then be replaced by the requested screen in the form (or first screen of the form) when the form definition is fully processed.
 
@@ -543,12 +543,12 @@ The second entry point is `_prepAndSwitchUI`, which is called deep within the pr
 
 From this flow, you can see that the rough sequence of flow is:
 
-  1. controller.reset() is called to display ‘Please wait...’
-  1. database.initializeTables() to retrieve metadata about the tableId. 
-  1. builder.buildSurvey() to process the raw formDef.json file.
-  1. database.initializeInstance() creates the initial (largely empty) row of an instanceId (if it is new) and reads the data for the instanceId from the database (if it is pre-existing), sets the current instance id and populates the mdl with the values for that instance id.
-  1. controller.startAtScreenPath() is called to direct the*ODK Survey* javascript framework to display the requested screen.
-  1. controller.registerQueuedActionAvailableListener() is called to initiate the processing of any Java data callbacks (e.g., responses from intents).
+  1. `controller.reset()` is called to display ‘Please wait...’
+  1. `database.initializeTables()` to retrieve metadata about the tableId. 
+  1. `builder.buildSurvey()` to process the raw formDef.json file.
+  1. `database.initializeInstance()` creates the initial (largely empty) row of an instanceId (if it is new) and reads the data for the instanceId from the database (if it is pre-existing), sets the current instance id and populates the mdl with the values for that instance id.
+  1. `controller.startAtScreenPath()` is called to direct the*ODK Survey* javascript framework to display the requested screen.
+  1. `controller.registerQueuedActionAvailableListener()` is called to initiate the processing of any Java data callbacks (e.g., responses from intents).
 
 ### Builder
 
@@ -633,116 +633,197 @@ And, lastly, it examines the formDef.json to see if there was a `font-size` defi
 
 ### Database
 
-The database layer is a fairly thin wrapper around the `odkData` object. 
+The *ODK Survey* database layer is a fairly thin wrapper around the `odkData` object. It maintains a cache of all of the field values in the referenced instanceId (row) within the current form. This cache is synchronously referenced and modified within the presentation layer and asynchronously updated via calls to the `odkData` object. In general, these asynchronous writes occur during lose-focus event processing. 
 
-It doesn’t make sense to delve into the database layer behavior. As much as possible, assume this is a black box.
+Additionally, it maintains a copy of the properties of that table (e.g., display name of the table and display names of the fields) and a description of the field types in the database table (the table definition). These are returned via the `odkData` object. This information is used within *ODK Survey* to enable formulas to refer to field values either via their `elementPath` or via the database column in which they are stored (`elementKey`). A prime example of this is a *geopoint*. If the name of the *geopoint* field is `mylocation` then the individual `latitude`, `longitude`, etc. values are maintained within the cache as individual keys within a `mylocation` object -- you can refer to them naturally as `mylocation.latitude`, `mylocation.longitude`, etc. This is the `elementPath` representation of these fields. However, within the database layer, these are stored as individual columns with column names of `mylocation_latitude`, `mylocation_longitude` etc. That is the `elementKey` representation. A similar transformation occurs for file attachments and any user-defined complex data type (multi-valued prompts). Simple select-multiple prompts, which manipulate arrays of values, have an `elementPath` representation within the cache as a Javascript array of selected values. Within the database layer, their `elementKey` representation is a JSON serialization of this array (in contrast, select-multiple prompts that reference linked tables would not store their selections in the dominant data table but rely upon filter conditions and storing a (foreign) key in the subordinate table, or in an association table, to establish their linkage).
+
+The support this synchronous cache and this data abstraction, the main entrypoints for this layer can be divided into 4 sections:
+
+  1. retrieving information about a database table
+  1. creating and deleting a database row
+  1. getting and modifying fields in a database row
+  1. utility functions for parsing selection and order-by clauses
+
+  * **Retrieving information about a database table**
+
+    `initializeTables(ctxt, formDef, tableId, formPath)` -- called during initialization
+    `readTableDefinition(ctxt, formDef, tableId, formPath)` -- used by linked table prompts
+
+  * **Creating and deleting a database row**
+
+    initializeInstance(ctxt, model, formId, instanceId, 
+                       sameInstance, keyValueMap)
+    get_linked_instances(ctxt, dbTableName, selection, selectionArgs, 
+                       displayElementName, orderBy)
+    save_all_changes(ctxt, model, formId, instanceId, asComplete)
+    ignore_all_changes(ctxt, model, formId, instanceId)
+    delete_checkpoints_and_row(ctxt, model, instanceId)
+
+The first method, `initializeInstance` is used to initialize the synchronous cache with data values. It takes a boolean, `sameInstance` that is true if this is a reload of values for the current `instanceId` (row). It also takes a map of data changes `keyValueMap` to apply to this instance. 
+
+If `sameInstance` is true, this array is ignored. 
+
+If `sameInstance` is false and `instanceId` is null (we are not yet editing a row) then any initial values for the form's session variables that are specified in the `keyValueMap` are applied, and any initial values for any of the row's fields are ignored. 
+
+If `sameInstance` is false and `instanceId` is not null, the row's values are fetched from the database. If the row does not exist, it is initialized with the default values specified in the form for each of the row's fields, and then those changes are overlayed with the changes specified in the `keyValueMap`. And, finally, any initial values for the form's session variables that are specified within the `keyValueMap` are applied.
+
+The second method, `get_linked_instances` is used by linked table prompts to retrieve rows from other data tables (e.g., for linked table prompts).
+
+The remaining methods (`save_all_changes`, `ignore_all_changes` and `delete_checkpoints_and_row`) manage the retention and deletion of the row in the database table. 
+
+  * **getting and modifying fields in a database row**
+
+    setValueDeferredChange( name, value )
+    getDataValue(name)
+    getInstanceMetaDataValue(name)
+    applyDeferredChanges(ctxt)
+    setInstanceMetaData(ctxt, name, value)
+
+The first 3 of these methods are the standard setters and getters of values. In general, the metadata fields of a row are read-only within *ODK Survey* javascript. For this reason, there is no synchronous setter method for these fields. 
+
+The `applyDeferredChanges` and `setInstanceMetaData` methods are used within the *ODK Survey* javascript framework to flush the changes in the synchronous cache through to the database via calls to `odkData`. Nearly all manipulation of a row's instance metadata is done within the Java layer. The exception is the changing of the current row's locale, which is effected via the call to `setInstanceMetaData`. 
+
+  * **utility functions for parsing selection and order-by clauses**
+
+    convertSelectionString(linkedModel, selection)
+    convertOrderByString(linkedModel, order_by)
+
+These functions examine where clauses and order-by clauses to replace any `elementPath` expressions with `elementKey` values. Because this is not within the database layer, these conversions are not entirely fool-proof. 
 
 ### Controller
 
-For the controller, we have this flow, starting with controller.startAtScreenPath(). The controller executes the form. It references the operations in the operations[] array and maintains a program counter into that array ( controller.getCurrentScreenPath() -- valid when a screen is being rendered ).
+The initial load of a form ends with a call to `controller.startAtScreenPath()` followed by a call to  `controller.registerQueuedActionAvailableListener()`.
 
-	controller.startAtScreenPath(ctxt, screenPath) {
-		var op = operation corresponding to screenPath.
-		controller._doActionAt(op);
-	}
+The `controller` object is responsible for navigating the form, ensuring that required fields are populated, that constraints are applied, that all validation logic is executed, and that appropriate actions are taken when the user launches an external application (e.g., for media capture), launches a sub-form, saves the form, exits without saving, or elects to delete a row from the database.
 
-	controller._doActionAt(op) {
-		controller._doActionAtLoop(op);
-		// when the above completes, we are 
-// given a screen to transition to, or 
-// have already produced a pop-up to 
-// communicate an error to the user.
-if ( screenOp !== null ) {
-		controller.setScreenWithMessagePopup(screenOp);
-	}
-	}
+To implement *back button* functionality, the controller maintains a history of how the user has navigated through the form. This navigation history is necessary because there is no fixed execution path through an *ODK Survey* form (user-directed navigation is one of the big changes between the javarosa-based tools and *ODK Survey*).  The `odkSurveyStateManagement` injected Java interface provides the underlying storage mechanism for this functionality and is directly called by `controller` during its processing.
 
-	controller._doActionAtLoop(op) {
-	   while () {
-		switch ( op._token_type ) {
-		case “goto_label”:
-			// jump (possibly conditionally)
-			// to another operation
-			break;
-			…
-			// other control flow options
-			…
-		case “assign”:
-			// do assignment
-			break;
-		case “begin_screen”:
-			// show screen
-			return // this op is the ‘screenOp’ in _doActionAt();
-	   }
-	}
+The types of actions that the controller can perform, and how these are defined in the `formDef.json` will be described later in this document. At this time, it is sufficient to know that the controller is executing a program that performs actions, such as the rendering of a screen containing one or more prompts, as well as performing conditional and unconditional branches within that program.
 
-	controller.setScreenWithMessagePopup(op, options, msg) {
-		// set up a 500ms delay timer to render the ‘msg’ pop-up
-		// so that the UI can settle on the new page before we 
-		// display the message. Otherwise, it might be lost
-		// during the rendering of the screen.
-setTimeout(function() {
-	screenManager.showScreenPopup(m);
-            }, 500);
-		screenManager.setScreen(op, options);
-	}
+The controller's progress through this program is tracked by the history stack maintained within `odkSurveyStateManagement` and the top of that history stack identifies the operation which the controller is currently executing. The controller's (vastly simplified) form processing flow is as follows:
 
-So when controller.startAtScreenPath() is called with an intended screen, or any operation (whether a screen or an assign or control flow operation), the controller first ‘executes’ the operation program via _doActionAtLoop until it hits a “begin_screen” step, then calls screenManager.setScreen(op, options) 
+    controller.startAtScreenPath(ctxt, screenPath) {
+        var op = operation corresponding to screenPath.
+        controller._doActionAt(op);
+    }
+    //
+    // starting at the operation referenced by 'op',
+    // execute operations until a screen is rendered
+    controller._doActionAt(op) {
+        controller._doActionAtLoop(op);
+        // when the above completes, we are 
+        // given a screenOp (screen rendering 
+        // operation) to transition to, or 
+        // have already produced a pop-up to 
+        // communicate an error to the user.
+        if ( screenOp !== null ) {
+            controller.setScreenWithMessagePopup(ctxt, screenOp, ...);
+        }
+    }
+    //
+    // main execution loop
+    controller._doActionAtLoop(op) {
+        while () {
+            switch ( op._token_type ) {
+            case “goto_label”:
+                // jump (possibly conditionally)
+                // to another operation
+                break;
+            …
+            // other control flow options
+            // some of these can return out 
+            // of this while without returning
+            // a screen rendering operation.
+            // any that do will have already
+            // produced an alert or error pop-up
+            …
+            case “assign”:
+                // do assignment
+                break;
+            case “begin_screen”:
+                // render a screen
+                return op; // the ‘screenOp’ in _doActionAt();
+            }
+        }
+    }
+    //
+    // render a screen
+    controller.setScreenWithMessagePopup(ctxt, screenOp, options, msg) {
+        // set up a 500ms delay timer to render the ‘msg’ pop-up
+        // so that the UI can settle on the new page before we 
+        // display the message. Otherwise, it might be lost
+        // during the rendering of the screen.
+        setTimeout(function() {
+            screenManager.showScreenPopup(m);
+        }, 500);
+        screenManager.setScreen(ctxt, screenOp, options);
+    }
 
-When the screenManager finishes rendering the page, everything unwinds to the parsequery.changeUrlHash() and landing.setController() is called, which may trigger a controller.opendatakitCallback() callback, should any such callback (from the Java side) be queued for processing.
+i.e., the processing flow eventually calls `screenManager` to display a screen (via `setScreen(ctxt, screenOp, options)`) and perhaps also shows a pop-up with some sort of alert or error message (via `showScreenPopup(m)`). 
 
-Controller does more complex processing on a swipe action, or if the back or next button are pressed; in this case, the screenManager will call into controller.gotoNextScreen() or controller.gotoPreviousScreen(). These methods work directly with the prompt to determine whether the user is allowed to leave the current prompt and, for the gotoNextScreen() action, that all required values are supplied and all value constraints are true (these are predicates associated with the prompt).
+When the *next button* is pressed or the screen is swiped forwards, the framework calls `controller.gotoNextScreen()` which verifies that all required fields are filled-in and all constraints are applied. It then triggers much the same processing sequence -- calling `doActionAt()` with the operation *after* the currently-rendered screen.
 
-When a prompt invokes shim.doAction(), to initiate a startActivityForResult intent on the Java side, which leads to a callback via the landing.opendatakitCallback() and then to controller.opendatakitCallback(), which orchestrates getting the prompt to handle the response from this request. 
-ScreenManager
+When the *back button* is pressed or the screen is swiped backward, the framework calls `controller.gotoPreviousScreen()` which pops the operation history stack for the current survey sheet until a screen-rendering operation is found, and that screen is then rendered. And, if the history for the current survey sheet is exhausted, then the contents screen for that sheet is displayed.
 
-The screenManager takes the following actions:
+Finally, returning to the discussion of the control flow on the initial load of a form, after the current screen is rendered, the call to `controller.registerQueuedActionAvailableListener()` causes an action listener to be registered with `odkCommon` and then calls that listener to process any results that became available before the listener was registered. If there are any results from a previous `odkCommon.doAction(...intentArgs...)` request (e.g., a media-file capture request), then the controller's action listener will interpret the results to identify what prompt in the current screen should receive and process these results and then invoke that prompt to complete the processing. Otherwise, if there are no results, no additional actions are taken.  This completes the control flow on the initial load of the form.
 
-screenManager.setScreen(prompt, ctxt) {
-	prompt.onActivate( function() {
-		// stop listening for events on current page
-		screenManager.prompt.undelegateEvents();
-		// render the new page and add to DOM
-		screenManager.$previousPageEl = screenManager.$currentPageEl;
-screenManager.$currentPageEl = screenManager.renderPage(prompt);
-		screenManager.$el.append(screenManager.$currentPageEl);
-		screenManager.prompt = prompt;
-		screenManager.savedCtxt = ctxt;
-		// instruct jQueryMobile to switch to this prompt
-$.mobile.changePage(screenManager.$currentPageEl, ...);
-});
-}
-screenManager.renderPage(prompt) {
-	var $page = $(‘<div>’);
-	// run handlebars template to make screen-level DOM container
-	$page.html(screenManager.template());
-	// get the DOM area where the prompt will render
-	var $contentArea = $page.find(‘.odk-container’);
-	prompt.setElement($contentArea);
-	prompt.render();
-	return $page;
-}
+### screenManager
 
-// handler for jQueryMobile “pagechange”
-screenManager.handlePageChange() {
-	var ctxt = screenManager.savedCtxt;
-	screenManager.savedCtxt = null;
-	// enable prompt’s events
-	screenManager.prompt.delegateEvents();
-	// remove old page DOM
-	screenManager.$previousPageEl.remove();
-	ctxt.success();
-}
+The screenManager provides event handling for swiping and the navigation bars at the top and bottom of a screen. It delegates to the `screen` object to construct the DOM representation for that content and also delegates to the `screen` object to register and unregister event handlers for any other DOM elements via calls to `recursiveUndelegateEvents()` and `recursiveDelegateEvents()`. Those event handlers are expected to be defined in the Backbone-based `screen` objects and `prompt` objects. 
 
-The key workings within screenManager are to:
-wait for the screen to activate (onActivate)
-render the new screen’s DOM elements, 
-trigger jQueryMobile to make this new page the active page
-wait until jQueryMobile is done (handlePageChange is called)
-enable the event handlers that the new prompt uses
-destroy the DOM elements of the old prompt
-call the success continuation of the ctxt
+The high-level actions of the screen manager are:
 
+    screenManager.setScreen(ctxt, screen) {
+        // show 'loading...' spinner
+        screenManager.showSpinnerOverlay();
+        // stop processing all events on the current screen
+        screenManager.disableSwipeNavigation();
+        screenManager.activeScreen.recursiveUndelegateEvents();
+        // construct the DOM objects in the page (heavily nested)
+        screen.buildRenderContext(... {
+            screen.render(... {
+                screenManager.activeScreen = screen;
+                // replace the screen
+                screenManager.$el.find(".odk-page").replaceWith(screen.$el);
+            });
+        });
+        //
+        // and via a ctxt.terminalContext()  registration
+        // so that the DOM replacement and redraw can take effect
+        screenManager.activeScreen.afterRender();
+        screenManager.activeScreen.recursiveDelegateEvents();
+        screenManager.hideSpinnerOverlay();
+    }
 
-  * *ODK Survey* controller actions (details)
-  * *ODK Survey* formDef.json structure
+### screen
+
+The `screen` object determines the set of prompts that should be displayed and lays them out. The custom screen example shows how this can be done within an arbitrary HTML template by using ids on DOM elements to identify where the inner HTML for a prompt should be injected.
+
+Immediately prior to screen rendering, any unsaved changes in data values are asynchronously flushed to the database. 
+
+The `screen` object also enforces required fields and constraints and can reject any attempts by the `controller` object to move off of this screen or pop-up a confirmation for the user to accept.
+
+See the `screens.js` file.
+
+### prompt
+
+Prompts register event handlers for their DOM elements and are responsible for restoring and saving values displayed in those DOM elements into the synchronous data cache and for validating those values and enforcing any constraints (if so directed).
+
+See the `prompts.js` file.
+
+## *ODK Survey* controller actions (details)
+
+As mentioned earlier, the main processing loop within the `controller` executes a program derived from the form's XLSX file and encoded in the `formDef.json`. The 10 primitive operations in this program are:
+
+  * **assign** -- a synchronous assignment statement storing a calculation in a field.
+  * **begin_screen** -- push this operation on the navigation history stack and render its screen (this object is both an operation and an instance of a `screen`)
+  * **goto_label** -- jump to an operation identified by the given label. This may be a conditional jump. i.e., the 'condition' property, if present, will be a boolean predicate. If it evaluates to false, then skip to the next question; if it evaluates to true or is not present, then execute the 'goto'
+  * **do_section** -- push this operation onto the section history stack and mark it as 'advanceOnReturn' then start processing operation 0 in the specified section.
+  * **exit_section** -- pop the section history stack (removing the entire navigation history for this section) and if the last operation from the calling section is marked 'advanceOnReturn' then advance to the next operation otherwise execute the operation (unused). This undoes *do_section*.
+  * **back_in_history** -- pop the navigation history stack (unwind to the previous rendered screen) or, if this would exit the current section, display the contents screen for the section or, if there is no previous screen, navigate to the screen specified when the form was initially loaded.
+  * **advance** -- either execute **back_in_history** if the current operation is marked 'popHistoryOnExit' or advance to the next operation.
+  * **validate** -- if this operation (*validate*) is not yet on the section history stack, push the operation and mark it with 'validateInProgress' (this enables the controller to return to the validate operation and resume the validation check after the user corrects the first invalid field value). Then traverse all fields with the indicated `sweep_name` and verify their compliance. Upon finding a field that fails validation, retrieve the `begin_screen` operation that contains that prompt, set that operation as the new current operation and mark it as 'popHistoryOnExit'. If all fields validate successfully, pop the section history stack (removing the 'validateInProgress' entry) and execute **advance**.
+  * **resume** -- pop the history stack (unwind to the previous rendered screen) and then advance to the next operation after that screen.
+  * **save_and_terminate** -- save all changes and close the WebKit.
+
+## *ODK Survey* formDef.json structure
