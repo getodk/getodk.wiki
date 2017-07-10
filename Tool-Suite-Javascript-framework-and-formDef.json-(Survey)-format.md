@@ -646,15 +646,19 @@ The support this synchronous cache and this data abstraction, the main entrypoin
 
   * **Retrieving information about a database table**
 
-    `initializeTables(ctxt, formDef, tableId, formPath)` -- called during initialization
-    `readTableDefinition(ctxt, formDef, tableId, formPath)` -- used by linked table prompts
+Two methods:
+
+    initializeTables(ctxt, formDef, tableId, formPath)
+    readTableDefinition(ctxt, formDef, tableId, formPath)
+
+The first is called during the initial loading of the form; the second is used by linked table prompts.
 
   * **Creating and deleting a database row**
 
-    initializeInstance(ctxt, model, formId, instanceId, 
-                       sameInstance, keyValueMap)
-    get_linked_instances(ctxt, dbTableName, selection, selectionArgs, 
-                       displayElementName, orderBy)
+Five methods:
+
+    initializeInstance(ctxt, model, formId, instanceId, sameInstance, keyValueMap)
+    get_linked_instances(ctxt, dbTableName, selection, selectionArgs, displayElementName, orderBy)
     save_all_changes(ctxt, model, formId, instanceId, asComplete)
     ignore_all_changes(ctxt, model, formId, instanceId)
     delete_checkpoints_and_row(ctxt, model, instanceId)
@@ -673,6 +677,8 @@ The remaining methods (`save_all_changes`, `ignore_all_changes` and `delete_chec
 
   * **getting and modifying fields in a database row**
 
+Five methods:
+
     setValueDeferredChange( name, value )
     getDataValue(name)
     getInstanceMetaDataValue(name)
@@ -684,6 +690,8 @@ The first 3 of these methods are the standard setters and getters of values. In 
 The `applyDeferredChanges` and `setInstanceMetaData` methods are used within the *ODK Survey* javascript framework to flush the changes in the synchronous cache through to the database via calls to `odkData`. Nearly all manipulation of a row's instance metadata is done within the Java layer. The exception is the changing of the current row's locale, which is effected via the call to `setInstanceMetaData`. 
 
   * **utility functions for parsing selection and order-by clauses**
+
+Two methods:
 
     convertSelectionString(linkedModel, selection)
     convertOrderByString(linkedModel, order_by)
