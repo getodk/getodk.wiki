@@ -407,22 +407,22 @@ The `requirejs` module management framework, under the direction of the `/system
 
 Listed alphabetically, these are:
 
-  * **builder **- responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
-  * **controller **- handles the logic for moving from one prompt to the next; this includes pre- and post- actions and performing the validation logic.
-  * **database **- Handles the interactions with the `odkData` interface to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
-  * **databaseUtils **- contains utility functions for transforming between the database storage strings and the javascript reconstructions in the model.
-  * **formulaFunctions **- common functions accessible from the user's Javascript eval environment (for use within their formulas).
+  * **builder** - responsible for reading the formDef.json and initializing the controller with the list of prompts in the survey. 
+  * **controller** - handles the logic for moving from one prompt to the next; this includes pre- and post- actions and performing the validation logic.
+  * **database** - Handles the interactions with the `odkData` interface to the database. This also constructs and maintains the in-memory model description holding the form definition and the instance’s data and of the structure of the table in which it is stored.
+  * **databaseUtils** - contains utility functions for transforming between the database storage strings and the javascript reconstructions in the model.
+  * **formulaFunctions** - common functions accessible from the user's Javascript eval environment (for use within their formulas).
   * **handlebarsHelpers** - Handlebars helper functions for use within handlebars templates. These are invoked via `{{helperFunction arg1}}` or `{{helperFunction arg1 arg2}}` within the handlebars templates.
-  * **main **- the `requirejs` configuration and initialization file loaded via `index.html` that guides the javascript loading process. It waits for various components to load, cleans up the WebKit URL, and invokes `parsequery.changeUrlHash(ctxt)`.
-  * **odkSurvey **- simple wrapper for invoking the various media capture actions exposed by *ODK Survey*
-  * **odkSurveyStateManagement **- this is used only within App Designer to simulate the injected Java interface of the same name.
-  * **opendatakit **- a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the `odkCommon` layer.
-  * **parsequery **- responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.
+  * **main** - the `requirejs` configuration and initialization file loaded via `index.html` that guides the javascript loading process. It waits for various components to load, cleans up the WebKit URL, and invokes `parsequery.changeUrlHash(ctxt)`.
+  * **odkSurvey** - simple wrapper for invoking the various media capture actions exposed by *ODK Survey*
+  * **odkSurveyStateManagement** - this is used only within App Designer to simulate the injected Java interface of the same name.
+  * **opendatakit** - a random collection of methods that don't quite belong anywhere. Some of these cache and wrap requests to the `odkCommon` layer.
+  * **parsequery** - responsible for parsing the hash fragment and triggering the building of the form, the triggering the initialization of the data table, changing of the viewed page, etc.
   * **prompts **- the core set of prompts defined by the *ODK Survey* javascript framework.  The first of these, `base`, defines the basic operation of a prompt.
-  * **promptTypes **- due to the way `requirejs` works, this defines an empty object into which the prompts (above) are inserted. 
-  * **screenManager **- handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the `controller` to complete.  Note that rendering of the prompts within a screen (equivalent to an ODK Collect field-list) are handled within the definition of the screen.
-  * **screens **- the core set of screen renderers defined by the *ODK Survey* javascript framework. This includes the templating screen for customized layouts and the standard screen renderer.
-  * **screenTypes **- due to the way `requirejs` works, this defines an empty object into which the screens (above) are inserted.
+  * **promptTypes** - due to the way `requirejs` works, this defines an empty object into which the prompts (above) are inserted. 
+  * **screenManager** - handles the rendering of a screen, including any please-wait or other in-progress notifications, and the events that initiate actions on that screen (e.g., change language, swipe left/right, back/forward button clicks).  Many of those actions invoke methods on the `controller` to complete.  Note that rendering of the prompts within a screen (equivalent to an ODK Collect field-list) are handled within the definition of the screen.
+  * **screens** - the core set of screen renderers defined by the *ODK Survey* javascript framework. This includes the templating screen for customized layouts and the standard screen renderer.
+  * **screenTypes** - due to the way `requirejs` works, this defines an empty object into which the screens (above) are inserted.
 
 ## *ODK Survey* control flow overview
 
@@ -687,7 +687,7 @@ Five methods:
 
 The first 3 of these methods are the standard setters and getters of values. In general, the metadata fields of a row are read-only within *ODK Survey* javascript. For this reason, there is no synchronous setter method for these fields. 
 
-The `applyDeferredChanges` and `setInstanceMetaData` methods are used within the *ODK Survey* javascript framework to flush the changes in the synchronous cache through to the database via calls to `odkData`. Nearly all manipulation of a row's instance metadata is done within the Java layer. The exception is the changing of the current row's locale, which is effected via the call to `setInstanceMetaData`. 
+The last 2 methods, `applyDeferredChanges` and `setInstanceMetaData`, are used internally within the *ODK Survey* javascript framework to flush the changes in the synchronous cache through to the database via calls to `odkData`. Nearly all manipulation of a row's instance metadata is done within the Java layer. The exception is the changing of the current row's locale, which is effected via the call to `setInstanceMetaData`. 
 
   * **utility functions for parsing selection and order-by clauses**
 
@@ -835,3 +835,191 @@ As mentioned earlier, the main processing loop within the `controller` executes 
   * **save_and_terminate** -- save all changes and close the WebKit.
 
 ## *ODK Survey* formDef.json structure
+
+The XSLSXConverter in the AppDesigner reads the XLSX form definition file and produces a set of output files, including `formDef.json`, as described earlier in this document. 
+
+In general, users of *ODK Survey* will not directly interact with this file. Instead, they would write their forms in the XLSX file. Several features of *ODK Survey* support that simplified usage:
+
+  1. custom screens and prompts can be defined in separate javascript files (see the earlier discussion of the Builder processing sequence). These custom prompts and screens can then be referenced by name in your XLSX form definition. This allows new widgets to be defined without extending the XLSX syntax or the XLSXConverter.
+  1. if additional member variables or functions are needed in your prompt logic, you can define these simply by adding a column with that member variable name to the survey sheet. If there is a value in that field, the member variable will be created and present in the prompt instance when the form is being rendered. Use the `column_types` sheet to define the interpretation of these members (e.g., to interpret them as functions or formulas). Member variables that are objects can be created by using '.' to separate the member variable name from the field name, as is done with the `display.*` columns, which define a member variable that is an object with various fields (e.g., `display.prompt`, `display.text`, etc.). Array-valued member variables can be created using `[0]`, `[1]`, etc. to specify the values in the array.
+  1. custom css styles and themes can be defined. Additionally, the full power of javascript is available when needed.
+
+A primary goal of the `formDef.json` format was to preserve enough of the original source document (XLSX) to enable that document to be roughly reconstructed. The cell locations and values of all the cells in the XLSX file are retained, but formatting and coloring of the cells is not preserved. One can theoretically write an inversion program that would take this information and reconstruct an XLSX file without formatting or cell coloring that would be functionally equivalent to the original source XLSX file. This solves a common issue in the javascript-based tools where the conversion process fails to preserve enough information about the source document to enable it to be recreated. 
+
+Additionally, while the XLSXConverter performs numerous cross-checks, some errors cannot be reported until the form is executed. When these occur, error messages must identify the sheet, row and column in which the error occurred so that it is easy for form designers to correct the issues.
+
+With this understanding, the structure of the `formDef.json` file consists, at the top level, of an object with 2 fields:
+
+    {
+        xlsx: {...},
+        specification: {...}
+    }
+
+### `xlsx` component
+
+Note that alternative form description environments, such as drag-and-drop form builders, are expected to produce content that might be stored under a different field name. As those other tools develop, it is expected that some error message handling will need to be revised to properly report errors against those other source descriptions.
+
+The purpose of this component is to enable an inversion tool to generate an XLSX file that is functionally equivalent to the source XLSX that generated this `formDef.json`.
+
+**NOTE:** Writing custom prompts that directly reference the content of the `xlsx` component is fragile and should be discouraged. Future versions of the *ODK Survey* javascript framework may delete this component from the `formDef.json` structure that is retained during form execution. Remember that prompts will automatically possess member values and functions that you have defined on the survey sheets, so there is little need to retrieve information by directly access the `formDef.json` structure.
+
+The `xlsx` object has field names that correspond to the names of the sheets in the originating XLSX file. Each sheet in the XLSX file is assumed to have a header row followed by data rows beneath it. The values for these sheet-name fields are arrays of objects, one or each data-row on that sheet. i.e., the header row is omitted. Each of these row objects will contain a `_row_num` field with the corresponding row number in the original XLSX file.
+
+If a cell in the originating XLSX file's data-row was not empty, the corresponding data-row object will have a field with the column name from the header-row and this value as the field-value. For complex header-row column names, like `display.prompt.text`, the resulting data-row object will have a `display` field with an object value with a `prompt` field with an object value with a `text` field with the cell content. In cases where a value for the root cell: `display.prompt.text` and a cell field: `display.prompt.text.en` are both specified, the value in the root cell (`display.prompt.text`) will be pushed down into a `default` field.
+
+Here is a portion of the `xlsx` structure showing the content of the first data row of the survey sheet from the example form:
+
+    "xlsx": {
+        "survey": [
+          {
+            "type": "integer",
+            "name": "default_rating",
+            "display": {
+              "prompt": "first_prompt",
+              "hint": {
+                "text": "If the form does not yet have a rating, this will be proposed for the rating value. This value is not retained in the survey result set and exists only for the duration of this survey session."
+              }
+            },
+            "model": {
+              "isSessionVariable": true
+            },
+            "_row_num": 2
+          },
+      ... 
+
+Note that recreating the XLSX file from this structure is mechanical but the reconstruction cannot preserve the order of the header columns, since that information has already been discarded. 
+
+### `specification` component
+
+The `specification` component of the *formDef.json* object is the only part of that is active used by the *ODK Survey* javascript framework. This component contains the following fields:
+
+  * **column_types** -- used by builder. Can be extended by adding a `column_types` sheet in the XLSX file.
+  * **settings** -- content from the settings sheet in the XLSX file. This is an object with field names corresponding to the `setting_name` on that sheet with values corresponding to the data-row matching that setting name. Retrieve a given `setting_name` via a call to `opendatakit.getSettingObject(opendatakit.getCurrentFormDef(), setting_name)` There are accessor methods defined in the *opendatakit.js* javascript file for retrieving common settings values.
+  * **choices** -- content from the choices sheet in the XLSX file. This is an object with field names corresponding to the `choice_list_name` on that sheet. The values for these fields are arrays of objects, one object per row matching that `choice_list_name` in the order in which they appear in the choices sheet. Retrieve a given `choice_list_name` via a call to `opendatakit.getChoicesDefinition(choice_list_name)`
+  * **queries** -- content from the queries sheet in the XLSX file. This is an object with field names corresponding to each `query_name` on that sheet. The values for these fields are objects corresponding to the data-row matching that setting name. Retrieve a given `query_name` via a call to `opendatakit.getQueriesDefinition(query_name)`
+  * **calculates** -- content from the calculates sheet in the XLSX file. This is an object with field names corresponding to each `calculation_name` on that sheet. The values for these fields are objects corresponding to the data-row matching that setting name.
+  * **section_names** -- an array of the survey sections from the XLSX file. This includes the synthesized *initial* sheet if one is not explicitly specified.
+  * **sections** -- an object with field names corresponding to each of the `section_names`. Each such field defines the form content for that section (that sheet in the XLSX file).
+
+After the `builder` has processed the form definition, the following fields are added:
+
+  * **currentPromptTypes** -- a list of all standard and custom Backbone prompt classes.
+  * **currenScreenTypes** -- a list of all standard and custom Backbone screen classes.
+
+Additionally, the `builder` also scans and alters all of these fields from their original `formDef.json` content by applying the `column_types` field mappings to their content.  See the *Builder* section, earlier, for how it replaces or modifies some string value content.
+
+The following fields are present, but _are not the authoritative source for this information and **may be removed in future releases**._ They are present only to support the emulation of the Java environment when running in App Designer and are candidates for removal as that environment evolves:
+
+  * **dataTableModel** -- the authoritative version of this content is returned in response to a database query on a table. This is used within the App Designer to emulate the Java environment.
+  * **model** -- this content is an intermediate synthesis of the model sheet and all datatype attributions in the survey and survey sections. It is used to generate the `definition.csv` file. And, on the Java side, that file is used to create the database table and construct the *dataTableModel* returned by the `odkData` object.
+  * **properties** -- this content is used to generate the `properties.csv` file and is returned through a database query as metadata by the `odkData` object. It is only used directly when rendering the *framework* form, which is only done within the App Designer.  The App Designer also uses it during database initialization.
+  * **table_specific_definitions** -- this content is written to `tableSpecificDefinitions.js`
+  * **framework_definitions** -- this content is written to `/config/assets/framework/frameworkDefinitions.js`
+  * **common_definitions** -- this content is written to `/config/assets/commonDefinitions.js`
+
+### `sections` sub-component
+
+Each section object in the `sections` sub-component contains a heavily processed and cross-checked version of that section of the survey. These objects have the following fields:
+
+  * **section_name** -- the section name -- i.e., the name of the sheet in the original XLSX file. 
+  * **nested_sections** -- a map of all the section names that are targets of `do_section` actions within this section.
+  * **reachable_sections** -- a map that is the closure of all section names that can be recursively reached by all nested sections and by this section.  This is used to ensure there are no cycles among the sections.
+  * **prompts** -- a list of all prompts within this section.
+  * **validation_tag_map** -- a map of all validation tag names and the array of prompts that reference that tag name (and that have value constraints). Prompts can specify a list of validation tag names that will enforce the prompt's constraints by specifying a space-separated list of values for a `validation_tags` column in their XLSX sheet. Intermediate validation of some prompt values can be achieved via the `validate {tagName}` action at any point in a survey. If nothing is specified for the `validation_tags` column, the prompt is automatically added to the `finalize` validation tag, which is processed when the `Save as Complete` action is initiated within the form.
+  * **operations** -- an array of operations that the `controller` iterates through to process this section of the form. Unless otherwise specified, processing starts at index zero in this array. 
+  * **branch_label_map** -- a map of all branch (go-to) label names and the index within the operation array to which they correspond.  Used to map the 'goto label' operation to a destination within the operations array.
+
+After the `builder` has processed the form definition, the following fields are added:
+
+  * **parsed_prompts** -- a list of Backbone instances corresponding to the extension of the referenced Backbone prompt type with the field values found in the **prompts** list.
+
+And `builder` also scans the `operations` list applying the `column_types` rules.
+
+During form navigation, the `parsed_prompts` list of Backbone instances will be used to render DOM content and handle events.  _The `prompts` array may be removed by the `builder` in some future release._  Each of these prompts has an XLSXConverter-generated field, `_branch_label_enclosing_screen` that identifies the branch label for the operation that will render the screen containing this prompt. This is used during validation to map back from the prompt whose constraints are violated to the `begin_screen` operation that will render the screen containing that prompt. Prompts also have `_row_num` and `__rowNum_` fields that reference the XLSX row in the section that defines the prompt and the line number within the section (one less than the XLSX row number due to the presence of the header row), respectively. These are used for reporting exceptions during form loading and processing (i.e., malformed formulas, etc.). 
+
+### `operations` sub-sub-element
+
+Each element in the `operations` array describes an action the `controller` should execute when processing the form. The 10 primitive operation types were described in an earlier section. Below are brief examples of these various primitive operations.
+
+Within all operations objects:
+  1. an `operationIdx` field contains the index into the `operations` array under which this operation object is stored.
+  1. the `_token_type` field contains the operation type.
+  1. the `_row_num` field contains the (first) row in the section that corresponds to this action. i.e., if a screen contained multiple prompts, this would be the row containing the *begin screen* action. 
+
+Here are specifics for each operation type:
+ 
+* **assign**
+
+Here is an example of an assign clause:
+
+      {
+        "clause": "assign",
+        "_token_type": "assign",
+        "name": "coffee_today",
+        "calculation": "(( data('coffee_today') == null ) ? data('avg_coffee') : data('coffee_today'))",
+        "_row_num": 21
+      },
+
+The key fields in this are:
+  1. `name` -- the field (session variable or a field in the data row) to assign.
+  1. `calculation` -- the expression to evaluate and assign in the field. This is converted by `builder` into a javascript function.
+
+  * **begin_screen**
+
+This is an example of a `begin_screen` operation object:
+
+          {
+            "clause": "begin screen",
+            "_row_num": 20,
+            "__rowNum__": 19,
+            "_token_type": "begin_screen",
+            "_end_screen_clause": {
+              "clause": "end screen",
+              "_row_num": 23,
+              "__rowNum__": 22,
+              "_token_type": "end_screen"
+            },
+            "_screen_block": "function() {var activePromptIndicies = [];\nassign('coffee_today', (( data('coffee_today') == null ) ? data('avg_coffee') : data('coffee_today')));\nactivePromptIndicies.push(11);\n\nreturn activePromptIndicies;\n}\n",
+            "operationIdx": 22
+          },
+
+In addition to the standard fields, this contains:
+  * `clause` -- the action clause that this corresponds to. If this were generated by a lone prompt, the `clause` field would be missing.
+  * `_end_screen_clause` -- the clause that marks the *end screen* statement.
+  * `_screen_block` -- this field will be processed by `builder` to generate a javascript function. It encapsulates any if-then-else logic within the *begin screen* ... *end screen* region that determined which prompts should be shown on that screen. The function returns an array of the prompt indicies that should be rendered at this time.
+
+Here is another example, this one for a prompt that is not wrapped by a *begin screen* ... *end screen* action:
+          {
+            "_row_num": 2,
+            "_token_type": "begin_screen",
+            "_screen_block": "function() {var activePromptIndicies = [];\nactivePromptIndicies.push(0);\n\nreturn activePromptIndicies;\n}\n",
+            "operationIdx": 0
+          },
+
+* **goto_label**
+
+Here is an example of a conditional `goto_label` operation object generated from an `if` clause.
+
+          {
+            "clause": "if",
+            "condition": "selected(data('examples'), 'intents')",
+            "_row_num": 4,
+            "__rowNum__": 3,
+            "_token_type": "goto_label",
+            "_branch_label": "_then4",
+            "operationIdx": 2
+          },
+
+The key fields for this are:
+  * `condition` -- present if the goto is conditional. If present, this is converted by `builder` into a javascript function.
+  * `_branch_label` -- where the goto should jump to.
+
+Here is another example of an unconditional goto:
+
+          {
+            "clause": "end if",
+            "_token_type": "goto_label",
+            "_branch_label": "_else9",
+            "_row_num": 9,
+            "operationIdx": 3
+          },
