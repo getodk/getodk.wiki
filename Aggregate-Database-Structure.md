@@ -6,6 +6,8 @@ This is a developer document. It is an attempt to document the database structur
 
 # Overview
 
+All media files and form definitions are stored as BLOB objects in the database system. 
+
 The table structure for Aggregate v1.0 is the same in Google `BigTable` (Google App Engine-hosted systems) and on `MySQL` and `PostgreSQL` database system.
 
 The guiding principles of Aggregate 1.0 data model are:
