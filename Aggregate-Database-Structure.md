@@ -6,7 +6,7 @@ This is a developer document. It is an attempt to document the database structur
 
 # Overview
 
-All media files and form definitions are stored as BLOB objects in the database system. 
+All media files and form definitions are stored as BLOB objects in the database system.  No files or data are stored on the webserver (i.e., the server hosting the Tomcat environment or AppEngine instance). The WAR file deployed to the Tomcat webserver contains the username and password of the database account in which all content is stored. The Tomcat webserver will also produce detailed log files. These should be compressed and periodically deleted.
 
 The table structure for Aggregate v1.0 is the same in Google `BigTable` (Google App Engine-hosted systems) and on `MySQL` and `PostgreSQL` database system.
 
