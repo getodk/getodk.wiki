@@ -52,6 +52,15 @@ Methods with entity bodies (PUT and POST methods) will generally have an additio
 
 The return type is indicated in a comment. The `Response` return type is a generic response type that encapsulates both the successful return type (`TableResource` in this example) and the error codes for the various exceptions.  As this API gets fleshed out, the error codes for each specific exception will be documented at the bottom of this page.
 
+In general, the server supports GZIP compression of entity bodies in both directions.
+
+Requests should specify 3 or 4 headers:
+* "X-OpenDataKit-Version" -- this should be set to "2.0"
+* "X-OpenDataKit-Installation-Id" -- this should be set to a UUID that identifies this client device. This UUID will generally be generated on first install of the ODK Services APK. Using "Clear Data" in the device settings will cause a new UUID to be generated. This is used to track the devices responsible for changes to the configuration (resetting the server) and for tracking the status of all devices as they synchronize with the server.
+* "User-Agent" -- this is required by Google AppEngine infrastructure before it will honor requests for GZIP content compression of response entities (i.e., it ignores "Accept-Encoding" directives on requests if this is not present). The value supplied must end with " (gzip)". *ODK Services* uses a value of:
+`"Sync " + versionCode + " (gzip)"` where `versionCode` is is the revision code of the software release (e.g., 210). While optional, it is highly recommended that all requests supply this header.
+* "Accept-Encoding" -- this should be set to "gzip" when an entity body is returned.
+
 # REST Data Structures
 
 We use Jackson 2.0 for transforming Java objects to and from XML and JSON representations. To understand the representations, it is best to use curl or any other REST client to send requests to the server and view the returned structures.
