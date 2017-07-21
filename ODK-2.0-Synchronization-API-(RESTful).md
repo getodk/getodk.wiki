@@ -1,8 +1,8 @@
 # Introduction
 
-The ODK 2.0 tools utilize a REST API to exchange configuration and data values with the server.
+This documents the Synchronization API as of the **rev 210** release.
 
-<font color='red'>This is a preliminary description of this API. It will change up until we reach Release Candidate.</font>
+The ODK 2.0 tools utilize a REST API to exchange configuration and data values with the server.
 
 # REST URL formats
 
@@ -14,8 +14,8 @@ That is assumed to be supplied by a configuration setting.
 
 When describing the REST URL, path elements surrounded by curly braces (`{}`) indicate the use of the value for that term in that location within the path. There are a handful of these substitution terms used within the REST URLs. The most common of these are:
 
-  * `appId`-- identifies the 'application', which is a collection of configuration files and data tables that provide a self-contained user experience. e.g., a survey campaign, a specific set of workflows, etc.
-  * `clientVersion` -- the "major version" of ODK 2.0 software on the device. This is the 100's digit of the Android manifest version code.  Also referred to as the "rev number" of the release. I.e., for rev 206, the `clientVersion` would be 2. Non-backward-compatible changes to the JS API would bump this up. It allows groups to maintain and move across incompatible API changes by supporting different versions of the formDef.json, HTML and JS configuration files.
+  * `appId`-- identifies the 'application', which is a collection of configuration files and data tables that provide a self-contained user experience. e.g., a survey campaign, a specific set of workflows, etc. Applications live on the Android device under different subdirectories within the `/sdcard/opendatakit` directory. The name of the subdirectory is the `appId` of the application contained in the directory. The default application, with an `appId` of *default* lives under the `/sdcard/opendatakit/default/` directory.
+  * `clientVersion` -- the "major version" of ODK 2.0 software on the device. This is the 100's digit of the Android manifest version code.  Also referred to as the "rev number" of the release. I.e., for rev 206, the `clientVersion` would be 2. Non-backward-compatible changes to the JS API would bump this up. It allows groups to maintain and move across incompatible API changes by supporting different versions of the formDef.json, HTML and JS configuration files. Until we reach a release candidate, we are not strictly tracking non-backward-compatible client versions. The exception being the transition from jquery-mobile-based javascript (version 1) and the current bootstrap-based javascript (version 2).
   * `tableId` -- identifies a particular data table.
   * `schemaETag` -- identifies a particular manifestation of a table. If you drop the table and recreate it, the re-creation will have a different `schemaETag` that the original table, even if it is otherwise identical.  In contrast, adding, updating or deleting individual rows in a table does not change the `schemaETag` for that table.
   * `rowId` -- the primary key for a particular row within a table.
@@ -38,7 +38,7 @@ When defining the REST api, we use modified version of the JAX-RS annotations to
              ODKTaskLockException;
 ```
 
-`@PUT`, `@POST` or `@GET` indicate the type of HTTP request.
+`@PUT`, `@POST`, `@GET` and `@DELETE` indicate the type of HTTP request.
 
 `@Path` indicates the URL path to invoke this method, with the curly brace substitutions of the indicated substitution terms.  This is appended to the common URL prefix provided by the configuration setting.
 
@@ -46,13 +46,11 @@ When defining the REST api, we use modified version of the JAX-RS annotations to
 
 `@Produces` indicates the mime types of the message bodies returned to the client. In general, the server can return JSON or XML in UTF-8 format; JSON is preferred.
 
-`@GZIP` above the method declaration indicates that the response message body may have a GZIP content encoding (at its discretion, the server's transport framework may apply gzip compression prior to sending the response to the client).
+The method may have zero or more arguments qualified by `@QueryParam(...)`. These identify query parameters for the request, with the `...` indicating the query parameter name.
 
-`@GZIP` before the argument of the method indicates that the request message body may have a GZIP content encoding (at its discretion, the client's transport framework may apply gzip compression prior to sending the request to the server).
+Methods with entity bodies (PUT and POST methods) will generally have an additional unqualified argument that identifies the content of that entity body. In our documentation, this will generally be a Java class that uses Jackson2 parsers to marshall its content into or out of XML or JSON representations (in the above example, the body of the HTTP PUT request is a `TableDefinition` object).
 
-For brevity, the method will only have zero or one arguments, indicating the data type of the body of the request (in this case, the body of the HTTP PUT request is a Row object).
-
-The return type is indicated in a comment. The `Response` return type is a generic response type that encapsulates both the successful return type (`RowResource` in this example) and the error codes for the various exceptions.  As this API gets fleshed out, the error codes for each specific exception will be documented at the bottom of this page.
+The return type is indicated in a comment. The `Response` return type is a generic response type that encapsulates both the successful return type (`TableResource` in this example) and the error codes for the various exceptions.  As this API gets fleshed out, the error codes for each specific exception will be documented at the bottom of this page.
 
 # REST Data Structures
 
@@ -62,44 +60,21 @@ In the following presentation, we provide the Jackson 2.0 annotations used in ou
 
 # Data Groupings
 
-Before discussing the API, it is useful to identify the data on the system. The ODK 2.0 tools assume all data fall into one of four groupings:
+Before discussing the API, it is useful to identify the data on the system. The ODK 2.0 tools assume all data fall into one of six groupings:
 
-  1. HTML, javascript and tool configuration files that are not specific to any data table. These include custom home screens, css, logo icons, and settings for the tools (e.g., default font size, what settings options to show or hide).
-  1. Data table definition, properties, HTML and javascript associated with a specific data table. These include all ODK Survey forms used to create or edit this data table, ODK Tables HTML and CSS files for list views, map displays and graphical displays of the data, and ODK Scan mark-sense form definitions.
-  1. Data rows and the file attachments (e.g., images, audio, video or other files) associated with specific revision(s) of each data row.
-  1. Other files and data that are not synchronized with the server; e.g., the tools' internal configuration files and underlying databases; user preferences settings.
+  1. (**Data Grouping #1**) HTML, javascript and tool configuration files that are not specific to any data table. These include custom home screens, css, logo icons, and settings for the tools (e.g., default font size, what settings options to show or hide).
+  1. (**Data Grouping #2**) Data table definition, properties, HTML and javascript associated with a specific data table. These include all ODK Survey forms used to create or edit this data table, ODK Tables HTML and CSS files for list views, map displays and graphical displays of the data, and ODK Scan mark-sense form definitions.
+  1. (**Data Grouping #3**) Data rows and the file attachments (e.g., images, audio, video or other files) associated with specific revision(s) of each data row.
+  1. Other files and data that are not synchronized with the server and are for internal use only; e.g., the tools' internal configuration files and device-specific configuration.
+  1. Other files that are not synchronized with the server but are generated for external use such as exported csv files and detailed log files for troubleshooting.
+  1. content that is independently downloaded and managed by other means (e.g., cached map tiles). I.e., this is content that is not synchronized with the server via the Synchronization REST API.
 
 # Directory Hierarchy and Naming Convention
 
-A directory hierarchy and naming convention partitions files into each of the above 4 groupings.
-
-The directory structure has 5 work areas, `config`, `data`, `output`, `system` and `permanent`:
-
-`config`:
-  * `/sdcard/opendatakit/{appId}/config/assets` -- home screen HTML, app-wide CSS and initial settings. 
-    * `/sdcard/opendatakit/{appId}/config/assets/csv` -- data files that can be pre-loaded into the local database upon re-initialization. _These are table-specific files._ More specifically:
-      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.csv`
-      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}/*` -- attachments
-      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}.csv`
-      * `/sdcard/opendatakit/{appId}/config/assets/csv/{tableId}.{qualifier}/*` -- attachments
-  * `/sdcard/opendatakit/{appId}/config/tables/{tableId}/*` -- HTML, CSS and forms for a given data table
-
-`data`:
-  * `/sdcard/opendatakit/{appId}/data/webDb` -- common database (shared across all ODK 2.0 tools)
-  * `/sdcard/opendatakit/{appId}/data/tables/{tableId}/instances/{rowId**}/` -- attachments specific to a given row and data table. rowId used in attachment directory path has non-alpha-numeric symbols replaced with underscores.
-
-`output`:
-  * `/sdcard/opendatakit/{appId}/output/logging` -- detailed logging for error reporting.
-  * `/sdcard/opendatakit/{appId}/output/csv` -- exports of the data tables (and copies of their attachments) are placed here.  rowId used in attachment directory path has non-alpha-numeric symbols replaced with underscores.
+A directory hierarchy and naming convention partitions files into each of the above 6 groupings. This is described [here](https://github.com/opendatakit/opendatakit/wiki/Tool-Suite-Javascript-framework-and-formDef.json-(Survey)-format#configuration-file-structure).
 
 
-`system`:
-  * `/sdcard/opendatakit/{appId}/system` -- files needed for tool operations (updated as each tool evolves)
-
-`permanent`:
-  * `/sdcard/opendatakit/{appId}/permanent` -- files that are cached and versioned independently of the tool files maintained under `system`. An example might be map tiles.  
-
-The mapping of these directories to the 4 data groupings is as follows:
+The mapping of these directories to the 3 data groupings that are synchronized with the server through the Synchronization REST API are as follows:
 
 All table-level configuration files (**Data Grouping #2**) are either located under:
 ```
@@ -117,7 +92,7 @@ Everything else under '.../config' is **Data Grouping #1**.
 
 Everything under '.../data' is **Data Grouping #3**.
 
-All remaining files are **Data Grouping #4**
+All remaining files are not synchronized and are managed either as internal state of the application or are output produced by the application.
 
 # Overall Sync Workflow
 
@@ -131,7 +106,8 @@ The overall sync workflow is:
   1. ensure that the device's set of files and the tools configuration not specific to any table (**Data Grouping #1**) exactly matches that on the server for the device's `clientVersion` -- removing any files on the device that are not on the server.
   1. for each table, ensure that the device's table definition and table-specific configuration  (**Data Grouping #2 part A**) exactly matches that on the server and that all the files and configuration specific to that table exactly matches those on the server for the device's `clientVersion` -- removing any extraneous files on the device.
   1. leave any tables that are on the device but not on the server untouched (do not delete them). By removing the configuration files for this table, it becomes invisible to users. for each table on the device that is not on the server, delete that table and its table-specific files ( (**Data Grouping #2 part B**). After this step, the table configuration on the device exactly matches that of the server.
-  1. for each table, perform a bi-directional sync of the data and file attachments for the rows of that table  (**Data Grouping #3**).
+  1. for each table, perform a bi-directional sync of the data and file attachments for the rows of that table  (**Data Grouping #3**). Log the device's table-level synchronization status for these tables after processing each table.
+  1. report overall information about the device's synchronization status and information about the device model, etc. at the end of the synchronization interaction.
 
 ## Data Grouping #1 REST Synchronization API
 
