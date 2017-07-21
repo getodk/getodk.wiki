@@ -115,7 +115,8 @@ A complimentary description is provided in the user-level documentation. The too
                 /csv/{tableId}[.{qualifier}].csv
                 /csv/{tableId}/instances/{cleanrowId}/{row-level-attachment-files}
                 ...
-                /framework/frameworkDefinitions.js -- shared translations 
+                /commonDefinitions.js -- shared translations (available in all webkits)
+                /framework/frameworkDefinitions.js -- *ODK Survey* template translations 
                 /framework/forms/framework/framework.xlsx -- XLSX framework form
                 /framework/forms/framework/formDef.json   -- created from XLSX
 
