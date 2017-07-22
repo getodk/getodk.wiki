@@ -15,7 +15,7 @@ That is assumed to be supplied by a configuration setting.
 When describing the REST URL, path elements surrounded by curly braces (`{}`) indicate the use of the value for that term in that location within the path. There are a handful of these substitution terms used within the REST URLs. The most common of these are:
 
   * `appId`-- identifies the 'application', which is a collection of configuration files and data tables that provide a self-contained user experience. e.g., a survey campaign, a specific set of workflows, etc. Applications live on the Android device under different subdirectories within the `/sdcard/opendatakit` directory. The name of the subdirectory is the `appId` of the application contained in the directory. The default application, with an `appId` of *default* lives under the `/sdcard/opendatakit/default/` directory.
-  * `clientVersion` -- the "major version" of ODK 2.0 software on the device. This is the 100's digit of the Android manifest version code.  Also referred to as the "rev number" of the release. I.e., for rev 206, the `clientVersion` would be 2. Non-backward-compatible changes to the JS API would bump this up. It allows groups to maintain and move across incompatible API changes by supporting different versions of the formDef.json, HTML and JS configuration files. Until we reach a release candidate, we are not strictly tracking non-backward-compatible client versions. The exception being the transition from jquery-mobile-based javascript (version 1) and the current bootstrap-based javascript (version 2).
+  * `odkClientVersion` -- the "major version" of ODK 2.0 software on the device. This is the 100's digit of the Android manifest version code.  Also referred to as the "rev number" of the release. I.e., for rev 206, the `odkClientVersion` would be 2. Non-backward-compatible changes to the JS API would bump this up. It allows groups to maintain and move across incompatible API changes by supporting different versions of the formDef.json, HTML and JS configuration files. Until we reach a release candidate, we are not strictly tracking non-backward-compatible client versions. The exception being the transition from jquery-mobile-based javascript (version 1) and the current bootstrap-based javascript (version 2).
   * `tableId` -- identifies a particular data table.
   * `schemaETag` -- identifies a particular manifestation of a table. If you drop the table and recreate it, the re-creation will have a different `schemaETag` that the original table, even if it is otherwise identical.  In contrast, adding, updating or deleting individual rows in a table does not change the `schemaETag` for that table.
   * `rowId` -- the primary key for a particular row within a table.
@@ -111,12 +111,163 @@ The overall sync workflow is:
   1. authenticate the user
   1. request the list of capabilities (roles) the user has been assigned.
   1. request the list of users on the server. 
-  1. if the device is sync'ing (vs resetting the app server), verify that the server supports the device's `clientVersion`  If the server does not have any files for that client version, then stop and report a server-configuration compatibility failure.
-  1. ensure that the device's set of files and the tools configuration not specific to any table (**Data Grouping #1**) exactly matches that on the server for the device's `clientVersion` -- removing any files on the device that are not on the server.
-  1. for each table, ensure that the device's table definition and table-specific configuration  (**Data Grouping #2 part A**) exactly matches that on the server and that all the files and configuration specific to that table exactly matches those on the server for the device's `clientVersion` -- removing any extraneous files on the device.
+  1. if the device is sync'ing (vs resetting the app server), verify that the server supports the device's `odkClientVersion`  If the server does not have any files for that client version, then stop and report a server-configuration compatibility failure.
+  1. ensure that the device's set of files and the tools configuration not specific to any table (**Data Grouping #1**) exactly matches that on the server for the device's `odkClientVersion` -- removing any files on the device that are not on the server.
+  1. for each table, ensure that the device's table definition and table-specific configuration  (**Data Grouping #2 part A**) exactly matches that on the server and that all the files and configuration specific to that table exactly matches those on the server for the device's `odkClientVersion` -- removing any extraneous files on the device.
   1. leave any tables that are on the device but not on the server untouched (do not delete them). By removing the configuration files for this table, it becomes invisible to users. for each table on the device that is not on the server, delete that table and its table-specific files ( (**Data Grouping #2 part B**). After this step, the table configuration on the device exactly matches that of the server.
   1. for each table, perform a bi-directional sync of the data and file attachments for the rows of that table  (**Data Grouping #3**). Log the device's table-level synchronization status for these tables after processing each table.
   1. report overall information about the device's synchronization status and information about the device model, etc. at the end of the synchronization interaction.
+
+### Verify `appId` support
+```
+  @GET
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*AppNameList*/ getAppNames() 
+      throws AppNameMismatchException,
+             PermissionDeniedException, 
+			 ODKDatastoreException;
+```
+Where the response is a list of supported `appId` values.
+
+The current server endpoints only support a single `appId`.
+
+```
+@JacksonXmlRootElement(localName="appNames")
+public class AppNameList extends ArrayList<String> {
+}
+```
+
+### Authenticate user
+```
+  @GET
+  @Path("{appId}/privilegesInfo")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*PrivilegesInfo*/ getPrivilegesInfo()
+      throws AppNameMismatchException, 
+	         PermissionDeniedException, 
+			 ODKDatastoreException, 
+			 ODKTaskLockException;
+```
+
+The system current expects a BasicAuth authentication header.
+
+Some server implementations can also accept an 
+"Authorization: Bearer ..." header as an, e.g., Oauth2 token.
+
+The authentication header information is verified against the user list.
+
+If successful, a `PrivilegesInfo` object is returned. This object
+contains the internal user_id that identifies this user and the friendly
+name (full_name) of the user. It also provides the user's default group,
+if configured, and the list of privileges that the user has.
+
+That list will consist of `ROLE_...` and `GROUP_...` values. The
+`ROLE_...` values are predefined permissions within the ODK tools. The
+`GROUP_...` values are user-defined and generally correspond to 
+organizational groups to which users belong. This allows application
+designers to create workflows on the device that are appropriate for 
+the organizational privileges of the user on that device.
+ 
+The returned object is defined as:
+```
+@JacksonXmlRootElement(localName="privilegesInfo")
+public class PrivilegesInfo {
+
+  /**
+   * User id -- this may be more fully-qualified than the user identity information
+   * that the client used for login (the server may have provided auto-completion 
+   * of a qualifying domain, etc.). The client should update their user
+   * identity property to this value.
+   */
+  @JsonProperty(required = true)
+  private String user_id;
+
+  /**
+   * Friendly full name for this user. Could be used for display.
+   */
+  @JsonProperty(required = false)
+  private String full_name;
+
+  /**
+   * Default group
+   */
+  @JsonProperty(required = false)
+  private String defaultGroup;
+
+
+  /**
+   * The roles and groups this user belongs to.
+   * This is sorted alphabetically.
+   */
+  @JsonProperty(required = false)
+  @JacksonXmlElementWrapper(useWrapping=false)
+  @JacksonXmlProperty(localName="roles")
+  private ArrayList<String> roles;
+}
+```
+
+### Obtain Users List
+```
+  @GET
+  @Path("{appId}/usersInfo")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*UserInfoList*/ getUsersInfo()
+     throws AppNameMismatchException, 
+	        PermissionDeniedException, 
+			ODKDatastoreException, 
+			ODKTaskLockException;
+```
+This list may or may not be pruned based upon the 
+privileges of the requesting user. i.e., unprivileged
+users might only see themselves in this list.
+
+This list is useful if the requesting user has
+the privileges needed to alter the permissions 
+columns of a table's row. They can use this list
+to select the user to assign ownership to based 
+upon the user's friendly name (full_name) instead
+of the user_id (the internal string identifying 
+that user), etc.
+
+The `UserInfoList` and `UserInfo` objects are defined as:
+```
+@JacksonXmlRootElement(localName="userInfoList")
+public class UserInfoList extends ArrayList<UserInfo> {
+}
+```
+and
+```
+@JacksonXmlRootElement(localName="userInfo")
+public class UserInfo {
+
+  /**
+   * user id (unique)
+   */
+  @JsonProperty(required = true)
+  private String user_id;
+
+  /**
+   * display name of user (may not be unique)
+   */
+  @JsonProperty(required = true)
+  private String full_name;
+
+  /**
+   * The privileges this user has.
+   * Sorted.
+   */
+  @JsonProperty(required = true)
+  @JacksonXmlElementWrapper(useWrapping=false)
+  @JacksonXmlProperty(localName="roles")
+  private ArrayList<String> roles;
+}
+```
 
 ## Data Grouping #1 REST Synchronization API
 
@@ -129,9 +280,43 @@ The sync workflow for this step is:
 
 The `odkClientVersion` substitution term enables different sets of files to be delivered to different clients. The primary need for this is for configuration settings files that must be linked to a specific version of an installed tool (APK), or for HTML files that invoke a javascript API exposed by a specific version of a tool (APK), so that the appropriate implementation of that interface is used for the specific version of the tool (APK) present on the device.
 
-The usage of this term is not yet clear. For now, it is always '1'.
+This term is the 100's digit of the build revision. E.g., for rev 210, this is '2'.
 
 This term is limited to 10 characters in length.
+
+### Obtain Supported `odkClientVersion`
+```
+  @GET
+  @Path("{appId}/clientVersions")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*ClientVersionList*/ getOdkClientVersions() 
+      throws AppNameMismatchException, 
+	         PermissionDeniedException,
+			 ODKDatastoreException, 
+			 ODKTaskLockException;
+```
+This returns a list of the `odkClientVersion` values supported
+by this server. This is used to fast-fail a synchronization attempt 
+against a server when that server does not have any configuration
+suitable for the indicated `odkClientVersion`. This commonly happens
+when an application designer intends to reset the app server with 
+their configuration files, but instead syncs. 
+
+Note that resetting 
+the application server for a '3' client version will not damage or 
+alter the '2' client version files. As long as the data table structures
+are not altered, the two client versions can coexist on the server.
+
+This provides an upgrade path across incompatible client versions.
+
+The returned list is just a list of strings:
+```
+@JacksonXmlRootElement(localName="clientVersions")
+public class ClientVersionList extends ArrayList<String> {
+}
+```
 
 ### Manifest REST Api
 
@@ -146,8 +331,6 @@ This term is limited to 10 characters in length.
 
 Requests the manifest of all app-level files for an `appId` and `odkClientVersion`.
 
-<font color='red'>NOTE: The XML representation for these is in flux. JSON is least likely to change.</font>
-
 The data structure returned is:
 ```
 @JacksonXmlRootElement(localName="manifest")
@@ -155,11 +338,11 @@ public class OdkTablesFileManifest {
 
   /**
    * The entries in the manifest.
+   * Ordered by filename and md5hash.
    */
   @JacksonXmlElementWrapper(useWrapping=false)
   @JacksonXmlProperty(localName="file")
   private ArrayList<OdkTablesFileManifestEntry> files;
-
 }
 ```
 
@@ -169,12 +352,12 @@ and here:
 public class OdkTablesFileManifestEntry {
 
   /**
-   * This is the name of the file relative to 
-   * the either the 'config' directory (for 
-   * app-level and table-level files) or the 
+   * This is the name of the file relative to
+   * the either the 'config' directory (for
+   * app-level and table-level files) or the
    * row's attachments directory (for row-level
-   * attachments). 
-   * 
+   * attachments).
+   *
    * I.e., for the new directory structure,
    * if the manifest holds configpath files, it is under:
    *   /sdcard/opendatakit/{appId}/config
@@ -183,10 +366,10 @@ public class OdkTablesFileManifestEntry {
    */
   public String filename;
 
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   public Long contentLength;
 
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   public String contentType;
 
   /**
@@ -194,14 +377,14 @@ public class OdkTablesFileManifestEntry {
    * for checking whether or not the version of the file
    * on the phone is current.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   public String md5hash;
 
   /**
    * This is the url from which the current version of the file can be
    * downloaded.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   public String downloadUrl;
 }
 ```
@@ -211,39 +394,42 @@ e.g., for JSON:
 {
   "files": [
     {
-      "filename": "assets\/js\/plotter-home.js",
-      "contentLength": 1014,
-      "contentType": "application\/x-javascript",
-      "md5hash": "md5:55e0d425189730cb0c2ba5dde258c509",
-      "downloadUrl": "http:\/\/172.28.7.23:8888\/odktables\/tables\/files\/1\/assets\/js\/plotter-home.js"
+      "filename": "assets\/app.properties",
+      "contentLength": 730,
+      "contentType": "application\/octet-stream",
+      "md5hash": "md5:aa47d6c0c2b63a5b99c54e5b2630be42",
+      "downloadUrl": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/files\/2\/assets\/app.properties"
     },
     {
-      "filename": "assets\/hope.html",
-      "contentLength": 2239,
+      "filename": "assets\/changeAccessFilters.html",
+      "contentLength": 3202,
       "contentType": "text\/html",
-      "md5hash": "md5:0686d088ef651f4f4370c78da06dcfe5",
-      "downloadUrl": "http:\/\/172.28.7.23:8888\/odktables\/tables\/files\/1\/assets\/hope.html"
-    }
+      "md5hash": "md5:78d7402bdab8709b7c35d59ac7048689",
+      "downloadUrl": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/files\/2\/assets\/changeAccessFilters.html"
+    },
+    ...
   ]
 }
 ```
 e.g., for XML:
 ```
+<?xml version="1.0"?>
 <manifest>
     <file>
-        <filename>assets/js/plotter-home.js</filename>
-        <contentLength>1014</contentLength>
-        <contentType>application/x-javascript</contentType>
-        <md5hash>md5:55e0d425189730cb0c2ba5dde258c509</md5hash>
-        <downloadUrl>http://172.28.7.23:8888/odktables/tables/files/1/assets/js/plotter-home.js</downloadUrl>
+        <filename>assets/app.properties</filename>
+        <contentLength>730</contentLength>
+        <contentType>application/octet-stream</contentType>
+        <md5hash>md5:aa47d6c0c2b63a5b99c54e5b2630be42</md5hash>
+        <downloadUrl>https://msundt-test.appspot.com:443/odktables/default/files/2/assets/app.properties</downloadUrl>
     </file>
     <file>
-        <filename>assets/hope.html</filename>
-        <contentLength>2239</contentLength>
+        <filename>assets/changeAccessFilters.html</filename>
+        <contentLength>3202</contentLength>
         <contentType>text/html</contentType>
-        <md5hash>md5:0686d088ef651f4f4370c78da06dcfe5</md5hash>
-        <downloadUrl>http://172.28.7.23:8888/odktables/tables/files/1/assets/hope.html</downloadUrl>
+        <md5hash>md5:78d7402bdab8709b7c35d59ac7048689</md5hash>
+        <downloadUrl>https://msundt-test.appspot.com:443/odktables/default/files/2/assets/changeAccessFilters.html</downloadUrl>
     </file>
+	...
 </manifest>
 ```
 ### Download App-Level File REST API
@@ -314,7 +500,10 @@ To prevent data loss, clients that encounter an unexpected `schemaETag` should s
              "text/xml;charset=UTF-8", 
              "application/xml;charset=UTF-8"})
   public Response /*TableResourceList*/ getTables(@QueryParam("cursor") String cursor, @QueryParam("fetchLimit") String fetchLimit)
-      throws ODKDatastoreException;
+      throws ODKDatastoreException,
+             AppNameMismatchException, 
+             PermissionDeniedException, 
+			 ODKTaskLockException;
 ```
 
 If the server does not return the entire set of tables, it will provide a `resumeParameter` in the `TableResourceList` that can be passed in as a query parameter for subsequent requests.
@@ -328,7 +517,10 @@ If the server does not return the entire set of tables, it will provide a `resum
              "application/xml;charset=UTF-8"})
   public Response /*TableResource*/ getTable() 
     throws ODKDatastoreException,
-           PermissionDeniedException;
+           AppNameMismatchException, 
+		   PermissionDeniedException,
+		   ODKTaskLockException, 
+		   TableNotFoundException;
 ```
 ### Create Table Resource API
 ```
@@ -342,16 +534,25 @@ If the server does not return the entire set of tables, it will provide a `resum
              "application/xml;charset=UTF-8"})
   public Response /*TableResource*/ createTable(TableDefinition definition)
       throws ODKDatastoreException, 
-             TableAlreadyExistsException, 
+             AppNameMismatchException, 
+		     TableAlreadyExistsException, 
              PermissionDeniedException, 
-             ODKTaskLockException;
+             ODKTaskLockException,
+			 IOException;
 ```
 ### Get Table Definition API
 ```
   @GET
   @Path("{appId}/tables/{tableId}/ref/{schemaETag}")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
   public Response /*TableDefinitionResource*/ getDefinition()
-    throws ODKDatastoreException, PermissionDeniedException, ODKTaskLockException, AppNameMismatchException;
+    throws ODKDatastoreException, 
+           AppNameMismatchException, 
+	       PermissionDeniedException, 
+		   ODKTaskLockException, 
+		   TableNotFoundException;
 ```
 ### Delete Table Definition API
 ```
@@ -359,10 +560,11 @@ If the server does not return the entire set of tables, it will provide a `resum
   @Path("{appId}/tables/{tableId}/ref/{schemaETag}")
   public Response /*void*/ deleteTable()
     throws ODKDatastoreException,
-           ODKTaskLockException, PermissionDeniedException;
+           AppNameMismatchException, 
+           ODKTaskLockException, 
+		   PermissionDeniedException;
 ```
 ### `TableResourceList`, `TableResource` and `TableEntry` objects
-<font color='red'>NOTE: The XML representation for these is in flux. JSON is least likely to change.</font>
 ```
 @JacksonXmlRootElement(localName="tableResourceList")
 public class TableResourceList {
@@ -374,10 +576,9 @@ public class TableResourceList {
   private String webSafeRefetchCursor;
 
   /**
-   * Alternatively, the user can obtain the elements preceding 
-   * the contents of the result set by constructing a backward
-   * query with the same filter criteria but all sort 
-   * directions inverted and pass the webSafeBackwardCursor
+   * Alternatively, the user can obtain the elements preceding the contents of the
+   * result set by constructing a 'backward query' with the same filter criteria
+   * but all sort directions inverted and pass the webSafeBackwardCursor
    * to obtain the preceding elements.
    */
   @JsonProperty(required = false)
@@ -462,84 +663,98 @@ public class TableResource extends TableEntry {
 and
 ```
 public class TableEntry implements Comparable<TableEntry> {
+
   /**
    * The tableId this entry describes.
    */
   private String tableId;
 
   /**
-   * The ETag of the most recently modified data row.
+   * The ETag of the most recently modified data row
    */
-  @JsonProperty(required=false)
-  private String dataEtag;
+  @JsonProperty(required = false)
+  private String dataETag;
 
   /**
-   * The ETag of the TableDefinition.
+   * The ETag of the TableDefinition
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String schemaETag;
 }
 ```
 e.g., for JSON:
 ```
 {
+  "webSafeRefetchCursor": null,
+  "webSafeBackwardCursor": "H4sIAAAAAAAAAG2P3QqCQBSEXyW6jVw1SpBtQawgiAKRbuWUJ5XMjbNn2R6_yKAfmsuZb2BGHi0ZTYPbpe3MfFgzX2MhnHOevmJXAsO5YU9TJXpwqCQwU3OwjFu4oCrSbJnk6922WCT5Uorv9A3vobWoQj-Ixn40Dv08DOJwFk8ibzaZjvyHPro9LC01GzCcIVvqsOzdCrVD4BpJir-AbMxKkwMq0-dkdYLWoBS_tnxdUne9OG7_BAEAAA",
+  "webSafeResumeCursor": "H4sIAAAAAAAAAG2PzQrCMBCEX0W8Spu2osUSA1IVBKkgxWuJ7VKDNZHNhvj4ihX8wTnOfAMzvHZoDQ5ul07b-fBEdM0Y896H5gq6kSTPikKDLevBoeCSCNXRERTyAqLK96tFudkV1XJRrjj7Tt_wQXYORBLFaRClQRKVSZwl02wyDuN4Nooe-uj2MHeottLSHsihhqZ3WzAeJJ0Aq9roRpEy2nL2l-XKrg16iU3-XC8IHXD26_LXOXEHZEOUAg4BAAA",
+  "hasMoreResults": false,
+  "hasPriorResults": false,
   "tables": [
     {
-      "tableId": "Milk_bank",
-      "dataETag": "uuid:c680b8c5-6862-4440-91a2-b947f7694fe0",
-      "schemaETag": "uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0",
-      "selfUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank",
-      "definitionUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank\/ref\/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0",
-      "dataUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank\/ref\/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0\/rows",
-      "instanceFilesUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank\/ref\/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0\/attachments",
-      "diffUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank\/ref\/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0\/diff",
-      "aclUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Milk_bank\/acl"
+      "tableId": "geoweather",
+      "dataETag": "uuid:d74fb991-850a-4a4c-add5-858690b97c81",
+      "schemaETag": "uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8",
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather",
+      "definitionUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather\/ref\/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8",
+      "dataUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather\/ref\/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8\/rows",
+      "instanceFilesUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather\/ref\/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8\/attachments",
+      "diffUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather\/ref\/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8\/diff",
+      "aclUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather\/acl",
+      "tableLevelManifestETag": "19260e15"
     },
     {
-      "tableId": "Myna_birds",
-      "dataETag": "uuid:9b64bef0-ec0f-4fd1-abfc-db41b57f66e4",
-      "schemaETag": "uuid:83e66bff-884a-4ff2-b341-1d382f57da24",
-      "selfUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds",
-      "definitionUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds\/ref\/uuid:83e66bff-884a-4ff2-b341-1d382f57da24",
-      "dataUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds\/ref\/uuid:83e66bff-884a-4ff2-b341-1d382f57da24\/rows",
-      "instanceFilesUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds\/ref\/uuid:83e66bff-884a-4ff2-b341-1d382f57da24\/attachments",
-      "diffUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds\/ref\/uuid:83e66bff-884a-4ff2-b341-1d382f57da24\/diff",
-      "aclUri": "http:\/\/172.28.7.23:8888\/odktables\/tables\/tables\/Myna_birds\/acl"
+      "tableId": "geoweather_conditions",
+      "dataETag": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
+      "schemaETag": "uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1",
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions",
+      "definitionUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1",
+      "dataUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows",
+      "instanceFilesUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/attachments",
+      "diffUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/diff",
+      "aclUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/acl",
+      "tableLevelManifestETag": "75a915a5"
     }
   ],
-  "resumeParameter": null
+  "appLevelManifestETag": "eded21dd"
 }
 ```
 e.g., for XML:
 ```
 <tableResourceList>
+    <webSafeRefetchCursor/>
+    <webSafeBackwardCursor>H4sIAAAAAAAAAG2P3QqCQBSEXyW6jVw1SpBtQawgiAKRbuWUJ5XMjbNn2R6_yKAfmsuZb2BGHi0ZTYPbpe3MfFgzX2MhnHOevmJXAsO5YU9TJXpwqCQwU3OwjFu4oCrSbJnk6922WCT5Uorv9A3vobWoQj-Ixn40Dv08DOJwFk8ibzaZjvyHPro9LC01GzCcIVvqsOzdCrVD4BpJir-AbMxKkwMq0-dkdYLWoBS_tnxdUne9OG7_BAEAAA</webSafeBackwardCursor>
+    <webSafeResumeCursor>H4sIAAAAAAAAAG2PzQrCMBCEX0W8Spu2osUSA1IVBKkgxWuJ7VKDNZHNhvj4ihX8wTnOfAMzvHZoDQ5ul07b-fBEdM0Y896H5gq6kSTPikKDLevBoeCSCNXRERTyAqLK96tFudkV1XJRrjj7Tt_wQXYORBLFaRClQRKVSZwl02wyDuN4Nooe-uj2MHeottLSHsihhqZ3WzAeJJ0Aq9roRpEy2nL2l-XKrg16iU3-XC8IHXD26_LXOXEHZEOUAg4BAAA</webSafeResumeCursor>
+    <hasMoreResults>false</hasMoreResults>
+    <hasPriorResults>false</hasPriorResults>
+    <appLevelManifestETag>eded21dd</appLevelManifestETag>
     <tableResource>
-        <tableId>Milk_bank</tableId>
-        <dataETag>uuid:c680b8c5-6862-4440-91a2-b947f7694fe0</dataETag>
-        <schemaETag>uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0</schemaETag>
-        <selfUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank</selfUri>
-        <definitionUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank/ref/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0</definitionUri>
-        <dataUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank/ref/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0/rows</dataUri>
-        <instanceFilesUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank/ref/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0/attachments</instanceFilesUri>
-        <diffUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank/ref/uuid:38842fd2-14d2-41a1-9e49-fa28fcbacce0/diff</diffUri>
-        <aclUri>http://172.28.7.23:8888/odktables/tables/tables/Milk_bank/acl</aclUri>
+        <tableId>geoweather</tableId>
+        <dataETag>uuid:d74fb991-850a-4a4c-add5-858690b97c81</dataETag>
+        <schemaETag>uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8</schemaETag>
+        <selfUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather</selfUri>
+        <definitionUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather/ref/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8</definitionUri>
+        <dataUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather/ref/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8/rows</dataUri>
+        <instanceFilesUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather/ref/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8/attachments</instanceFilesUri>
+        <diffUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather/ref/uuid:eb4e7240-af0c-4ccb-abc5-4e537a4609f8/diff</diffUri>
+        <aclUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather/acl</aclUri>
+        <tableLevelManifestETag>19260e15</tableLevelManifestETag>
     </tableResource>
     <tableResource>
-        <tableId>Myna_birds</tableId>
-        <dataETag>uuid:9b64bef0-ec0f-4fd1-abfc-db41b57f66e4</dataETag>
-        <schemaETag>uuid:83e66bff-884a-4ff2-b341-1d382f57da24</schemaETag>
-        <selfUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds</selfUri>
-        <definitionUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds/ref/uuid:83e66bff-884a-4ff2-b341-1d382f57da24</definitionUri>
-        <dataUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds/ref/uuid:83e66bff-884a-4ff2-b341-1d382f57da24/rows</dataUri>
-        <instanceFilesUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds/ref/uuid:83e66bff-884a-4ff2-b341-1d382f57da24/attachments</instanceFilesUri>
-        <diffUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds/ref/uuid:83e66bff-884a-4ff2-b341-1d382f57da24/diff</diffUri>
-        <aclUri>http://172.28.7.23:8888/odktables/tables/tables/Myna_birds/acl</aclUri>
+        <tableId>geoweather_conditions</tableId>
+        <dataETag>uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96</dataETag>
+        <schemaETag>uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1</schemaETag>
+        <selfUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions</selfUri>
+        <definitionUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions/ref/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1</definitionUri>
+        <dataUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions/ref/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1/rows</dataUri>
+        <instanceFilesUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions/ref/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1/attachments</instanceFilesUri>
+        <diffUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions/ref/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1/diff</diffUri>
+        <aclUri>https://msundt-test.appspot.com:443/odktables/default/tables/geoweather_conditions/acl</aclUri>
+        <tableLevelManifestETag>75a915a5</tableLevelManifestETag>
     </tableResource>
-    <resumeParameter/>
 </tableResourceList>
 ```
 ### `TableDefinition`, `Column` and `TableDefinitionResource` objects
-<font color='red'>NOTE: The XML representation for these is in flux. JSON is least likely to change.</font>
 ```
 @JacksonXmlRootElement(localName="tableDefinition")
 public class TableDefinition {
@@ -547,7 +762,7 @@ public class TableDefinition {
   /**
    * Schema version ETag for the tableId's database schema.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String schemaETag;
 
   /**
@@ -558,7 +773,7 @@ public class TableDefinition {
   /**
    * The columns in the table.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   @JacksonXmlElementWrapper(localName="orderedColumns")
   @JacksonXmlProperty(localName="column")
   private ArrayList<Column> orderedColumns;
@@ -581,20 +796,21 @@ public class TableDefinitionResource extends TableDefinition {
 }
 ```
 
-<font color='red'>NOTE: the 'configpath' and 'rowpath' type handling for <code>elementType</code> is not yet implemented; note that these paths are relative to either the <code>config</code> directory or the the row's data folder, respectively. This will impact all ODK tools.</font>
-
-<font color='red'>NOTE: the '(len)' qualifier for <code>elementType</code> is not yet implemented.</font>
+The 'configpath' type's value is relative to the `config` directory. The 'rowpath' type's value is relative to the directory in which a `rowId` attachments are stored.
 
 with columns defined by:
 ```
 public class Column {
+  /**
+   * The tableId containing this elementKey
+   */
   /**
    * The fully qualified key for this element. This is the element's database 
    * column name. For composite types whose elements are individually retained
    * (e.g., geopoint), this would be the elementName of the geopoint (e.g., 
    * 'myLocation' concatenated with '_' and this elementName (e.g., 
    * 'myLocation_latitude').
-   * 
+   *
    * Never longer than 58 characters.
    * Never a SQL or SQLite reserved word
    * Satisfies this regex: '^\\p{L}\\p{M}*(\\p{L}\\p{M}*|\\p{Nd}|_)*$'
@@ -605,16 +821,17 @@ public class Column {
    * The name by which this element is referred. For composite types whose
    * elements are individually retained (e.g., geopoint), this would be simply
    * 'latitude'
-   * 
+   *
    * Never longer than 58 characters.
    * Never a SQL or SQLite reserved word
    * Satisfies this regex: '^\\p{L}\\p{M}*(\\p{L}\\p{M}*|\\p{Nd}|_)*$'
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String elementName;
 
   /**
    * This is the ColumnType of the field. It is either:
+   *    boolean
    *    integer
    *    number
    *    configpath
@@ -625,13 +842,21 @@ public class Column {
    *    string(len)
    *    typename
    *    typename(len)
+   *    
+   *    or
+   *    
+   *    typename:datatype
+   *    typename:datatype(len)
+   *    
+   *    where datatype can be one of boolean, integer, number, array, object
    *
    *    Where:
    *
    *    'typename' is any other alpha-numeric name (user-definable data type).
    *
    *    The (len) attribute, if present, identifies the VARCHAR storage
-   *    requirements for the field.
+   *    requirements for the field when the field is a unit of retention.
+   *    Ignored if not a unit of retention.
    *
    *    The server stores:
    *
@@ -649,73 +874,67 @@ public class Column {
    *             rooted from:
    *                 /sdcard/opendatakit/{appId}/data/attachments/{tableId}/{rowId}/
    *
-   *      array is a JSON serialization expecting one child element key 
+   *      array is a JSON serialization expecting one child element key
    *            that defines the data type in the array.  Array fields
-   *            MUST be units of retention (isUnitOfRetention == true).
-   *      
+   *            MUST be a unit of retention (or be nested within one).
+   *
    *      string is a string value
-   *      
+   *
    *      anything else, if it has no child element key, it is a string
-   *            (simple user-defined data type).
-   *      
-   *      anything else, if it has one or more child element keys, is a 
-   *            JSON serialization of an object containing those keys 
+   *            (simple user-defined data type). Unless a datatype is specified.
+   *
+   *      anything else, if it has one or more child element keys, is a
+   *            JSON serialization of an object containing those keys
    *            (complex user-defined data type).
-   *            
+   *
    */
   private String elementType;
 
   /**
-   * JSON serialization of an array of strings. Each value in the 
-   * array identifies an elementKey of a nested field within this 
+   * JSON serialization of an array of strings. Each value in the
+   * array identifies an elementKey of a nested field within this
    * elementKey. If there are one or more nested fields, then the
-   * value stored in this elementKey is a JSON serialization of 
-   * either an array or an object. Otherwise, it is either an 
+   * value stored in this elementKey is a JSON serialization of
+   * either an array or an object. Otherwise, it is either an
    * integer, number or string field.
-   * 
-   * If the elementType is 'array', the serialization is an 
-   * array and the nested field is retrieved via a subscript. 
-   * 
+   *
+   * If the elementType is 'array', the serialization is an
+   * array and the nested field is retrieved via a subscript.
+   *
    * Otherwise, the serialization is an object and the nested
    * field is retrieved via the elementName of that field.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String listChildElementKeys;
 }
 ```
 e.g., for JSON
 ```
 {
-  "schemaETag": "uuid:92a02929-299a-4e4d-879f-6605656480ed",
-  "tableId": "355f8bd0-31c5-11e4-8c21-0800200c9a66",
+  "schemaETag": "uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1",
+  "tableId": "geoweather_conditions",
   "orderedColumns": [
     {
-      "elementKey": "device",
-      "elementName": "device",
+      "elementKey": "Code",
+      "elementName": "Code",
       "elementType": "string",
-      "listChildElementKeys": null
-    },       
-    {
-      "elementKey": "timestamp",
-      "elementName": "timestamp",
-      "elementType": "string",
-      "listChildElementKeys": null
+      "listChildElementKeys": "[]"
     },
     {
-      "elementKey": "unit",
-      "elementName": "unit",
+      "elementKey": "Description",
+      "elementName": "Description",
       "elementType": "string",
-      "listChildElementKeys": null
-    },  
+      "listChildElementKeys": "[]"
+    },
     {
-      "elementKey": "value",
-      "elementName": "value",
+      "elementKey": "Language",
+      "elementName": "Language",
       "elementType": "string",
-      "listChildElementKeys": null
+      "listChildElementKeys": "[]"
     }
   ],
-  "selfUri": "http://146.148.34.74:8080/odktables/odktables/mezuri-10100233/tables/355f8bd0-31c5-11e4-8c21-0800200c9a66/ref/uuid:92a02929-299a-4e4d-879f-6605656480ed",
-  "tableUri": "http://146.148.34.74:8080/odktables/odktables/mezuri-10100233/tables/355f8bd0-31c5-11e4-8c21-0800200c9a66"
+  "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1",
+  "tableUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions"
 }
 ```
 
@@ -729,7 +948,12 @@ To support table-specific files, a new manifest API is provided
   @Produces({"application/json", 
              "text/xml;charset=UTF-8", 
              "application/xml;charset=UTF-8"})
-  public Response /*OdkTablesFileManifest*/ getTableIdFileManifest();
+  public Response /*OdkTablesFileManifest*/ getTableIdFileManifest()
+       throws ODKEntityNotFoundException, 
+	          ODKOverQuotaException, 
+			  PermissionDeniedException, 
+			  ODKDatastoreException, 
+			  ODKTaskLockException;
 ```
 
 The table-level files API is identical to the app-level files API.
@@ -740,13 +964,7 @@ It relies upon the file naming convention to distinguish between app-level files
 ### Attachments: BLOBs and Documents
 BLOBs, long strings (e.g., MySQL TEXT fields) and arbitrary files can be associated with any data row. These are stored as files and viewed as 'attachments' of the row. If a row has an attachment, the row is expected to have one or more columns in its data table that contain the path to that attachment.
 
-For example, the ODK Tools use a 'mimeUri' data type. e.g.,:
-```
-{ uriFragment: "tables/tableid/instances/rowId/filename.jpg",
-  contentType: "image/jpg" }
-```
-
-Once the `rowpath` elementType is available (see the Column object, presented earlier), the uriFragment portion would switch to hide the storage location details, and become:
+For example, the ODK Tools use a `rowpath` elementType (see the Column object, presented earlier), the attachment field definition in *ODK Survey* (either an `imageUri`, `audioUri` or `videoUri` object) consists of two parts, a `uriFragment` that is a `rowpath` elementType and a `contentType` that is a string containing the mime type of the attachment. The `rowpath` is a path relative to the storage location for files associated with this `rowId`. e.g., 
 ```
 { uriFragment: "filename.jpg",
   contentType: "image/jpg" }
@@ -798,8 +1016,6 @@ This is a normal condition and should be anticipated and gracefully handled by t
 
 ### `synced_pending_files` treatment
 
-<font color='red'>The synchronization semantics of attachments is still in flux.</font>
-
 There is a potential for loss of an earlier attachment if the data row is partially sync'd (transitioning into `synced_pending_files`) and the data row is then updated, changing the attachment, before the earlier version of the attachment is saved on the server.
 
 Because the client is strictly forbidden from modifying the contents of the attachment file, we always know if a new attachment is created because the data row will always be modified to update the attachment path.
@@ -824,7 +1040,11 @@ The normal data synchronization workflow is:
   1. Update the dataETag of our table to that given in the first result set (RowResourceList) of server rows or changes pulled from the server.
   1. Push `new_row`, `changed` and `deleted` records up to server. Specify the table's dataETag in this request (RowList). If a 409 (CONFLICT) is returned, then go to step (3) above. Otherwise, update our table dataETag with that returned on the RowOutcomeList. Update our local state with the outcomes specified in the RowOutcomeList.
   1. If the above two stages complete without errors, resolve rows in the `synced_pending_files` state by pushing / pulling attachments to / from the server. If successful, transition that row into the `synced` state.
-  1. Resolve any `in_conflict` rows (user-directed)
+  1. Report status metrics for this table to the server.
+
+And, at some later time:
+* Resolve any `in_conflict` rows (user-directed)
+This conflict resolution will transition rows either into a state matching that on the server, or into an updated `changed` state such that on the next synchronization those changes will be able to be successfully pushed to the server (unless those rows were changed, yet again, by another client).
 
 ### Get All Data Changes Since... API
 ```
@@ -842,6 +1062,81 @@ The normal data synchronization workflow is:
 Unlike the other REST interfaces, this takes a query parameter specifying the `dataETag` from which to report the set of changed rows.
 
 If the server cannot return the entire set of rows, it will provide a `resumeParameter` in the `RowResourceList` that can be passed in as a query parameter to generate the next grouping of rows.
+
+### Get Changesets API
+```
+  @GET
+  @Path("{appId}/tables/{tableId}/ref/{schemaETag}/diff/changeSets")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*ChangeSetList*/ getChangeSetsSince(@QueryParam("data_etag") String dataETag, @QueryParam("sequence_value") String sequenceValue)
+      throws ODKDatastoreException, PermissionDeniedException, InconsistentStateException, ODKTaskLockException, BadColumnNameException;
+```
+This API is not actively used in the device's Sync implementation.
+
+As with the previous API, this takes a query parameter specifying the `dataETag` from which to report the set of changeSets (subsequent `dataETag` values).
+
+If the server cannot return the entire set of `dataETag` values processed since the specified `dataETag`, it will provide a `sequenceValue` in the `ChangeSetList` that can be passed in as a query parameter to generate the next grouping of set of `dataETag` values.
+
+Get the changeSets that have been applied since the dataETag changeSet
+(must be a valid dataETag) or since the given sequenceValue.
+ 
+These are returned in no meaningful order. For consistency, the values
+are sorted alphabetically. The returned object includes a sequenceValue
+that can be used on a subsequent call to get all changes to this table
+since this point in time.
+
+The `ChangeSetList` contains a list of `dataETag` strings and a `sequenceValue`
+that allows the client to request changeSets that have been processed since 
+this set of changeSets were returned.
+```
+@JacksonXmlRootElement(localName="changeSetList")
+public class ChangeSetList {
+
+  /**
+   * The dataETag values.
+   */
+  @JsonProperty(required = false)
+  @JacksonXmlElementWrapper(useWrapping=false)
+  @JacksonXmlProperty(localName="changeSet")
+  private ArrayList<String> changeSets;
+
+  /**
+   * The dataETag value of the table at the START of this request.
+   */
+  @JsonProperty(required = false)
+  private String dataETag;
+
+  /**
+   * The sequenceValue of the server at the START of this request.
+   * A monotonically increasing string.
+   */
+  @JsonProperty(required = false)
+  private String sequenceValue;
+}
+```
+
+### Get Changeset Rows API
+```
+  @GET
+  @Path("{appId}/tables/{tableId}/ref/{schemaETag}/diff/changeSets/{dataETag}")
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response /*RowResourceList*/ getChangeSetRows(@QueryParam("active_only") String isActive, 
+                             @QueryParam("cursor") String cursor, @QueryParam("fetchLimit") String fetchLimit)
+      throws ODKDatastoreException, PermissionDeniedException, 
+	         InconsistentStateException, ODKTaskLockException, 
+			 BadColumnNameException;
+```
+This API is not actively used in the device's Sync implementation.
+
+This fetches the set of row changes corresponding to this changeSet `dataETag`. 
+
+If the "active_only" query parameter is provided, only the changes that are in 
+this change set that are currently active (have not been superceded) will be returned.
+
 ### Get All Data Rows API
 ```
   @GET
@@ -886,16 +1181,14 @@ Gets the current values for a specific rowId.
              "application/xml;charset=UTF-8"})
   public Response /*RowOutcomeList*/ alterRows(RowList rows)
          throws ODKTaskLockException, ODKDatastoreException, 
-                ETagMismatchException, PermissionDeniedException, 
-                BadColumnNameException, InconsistentStateException,
-                TableDataETagMismatchException;
+                PermissionDeniedException, BadColumnNameException, 
+				InconsistentStateException, TableDataETagMismatchException;
 ```
 This REST interface takes a `RowList` that must contain the dataETag of the table that matches the one on the server. If the value does not match, the server returns 409 (CONFLICT) and the client should use the diff API to fetch changes from the server before re-attempting to alter data on the server. If the dataETag does match, a `RowOutcomeList` is returned with the actions taken by the server. Note that some row changes may fail, and some may succeed (e.g., due to permissions violations). The client should process the `RowOutcome` information to update its local database to match that on the server. For bandwidth efficiency, large portions of the `RowOutcome` object will be null upon success.
 
 The `RowOutcomeList` contains the dataETag of the resulting change set on the server. The client should update its table dataETag to match this value.
 
 ### `Row` and `RowList`, `RowResource` and `RowResourceList`, `RowOutcome` and `RowOutcomeList` Objects
-<font color='red'>NOTE: The XML representation for these is in flux. JSON is least likely to change.</font>
 
 `RowList` is a list of rows:
 ```
@@ -945,15 +1238,15 @@ public class RowOutcomeList {
 ```
 `RowResourceList` is a list of row resources:
 ```
-@JacksonXMLRootElement(localName=“rowResourceList”)
+@JacksonXmlRootElement(localName="rowResourceList")
 public class RowResourceList {
 
   /**
    * The entries in the manifest.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   @JacksonXmlElementWrapper(useWrapping=false)
-  @JacksonXmlProperty(localName=“rowResource”)
+  @JacksonXmlProperty(localName="rowResource")
   private ArrayList<RowResource> rows;
 
   /**
@@ -965,42 +1258,36 @@ public class RowResourceList {
   /**
    * The URL that returns the TableResource for this table.
    */
-  @JsonProperty(required = false)
   private String tableUri;
 
   /**
-   * Pass this in to return this same result set.
+   * together with the initial query, pass this in to
+   * return this same result set.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String webSafeRefetchCursor;
 
   /**
-   * Alternatively, the user can obtain the elements preceding the contents of the 
-   * result set by constructing a backward query with the same filter criteria
+   * Alternatively, the user can obtain the elements preceding the contents of the
+   * result set by constructing a 'backward query' with the same filter criteria
    * but all sort directions inverted and pass the webSafeBackwardCursor
    * to obtain the preceding elements.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String webSafeBackwardCursor;
 
   /**
-   * Pass this in to return the next set of results.
+   * together with the initial query, pass this in to
+   * return the next set of results
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String webSafeResumeCursor;
 
-  /**
-   * Indicates if there are more results.
-   */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private boolean hasMoreResults;
 
-  /**
-   * Indicates if there are prior results.
-   */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private boolean hasPriorResults;
-}
 ```
 `RowResource` extends a `Row` and supplies a self-reference URL.
 ```
@@ -1050,8 +1337,8 @@ public class Row {
   /**
    * PK identifying this row of data.
    */
-  @JacksonXmlProperty(localName=“id”)
-  @JsonProperty(value=“id”, required=false)
+  @JacksonXmlProperty(localName = "id")
+  @JsonProperty(value = "id", required = false)
   private String rowId;
 
   /**
@@ -1059,7 +1346,7 @@ public class Row {
    * (needed to support updates to data rows)
    * (creation is a revision from 'undefined').
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String rowETag;
 
   /**
@@ -1069,27 +1356,27 @@ public class Row {
    * finding coincident changes 
    * and prior/next changes.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String dataETagAtModification;
 
   /**
    * deletion is itself a revision.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private boolean deleted;
 
   /**
    * audit field returned for 
    * archive/recovery tools.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String createUser;
 
   /**
    * audit field returned for 
    * archive/recovery tools
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String lastUpdateUser;
 
   /**
@@ -1106,7 +1393,7 @@ public class Row {
    * then enable editing with
    * this other formId.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String formId;
 
   /**
@@ -1115,7 +1402,7 @@ public class Row {
    * The locale of the device 
    * that last revised this row.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String locale;
 
   /**
@@ -1128,7 +1415,7 @@ public class Row {
    * has validated the entered 
    * values.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String savepointType;
 
   /**
@@ -1144,7 +1431,7 @@ public class Row {
    * the timestamp for the 
    * reading in this row.
    */
-  @JsonProperty(required=false)
+  @JsonProperty(required = false)
   private String savepointTimestamp;
 
   /**
@@ -1160,51 +1447,63 @@ public class Row {
    * the task execution ID that 
    * created the row.
    */
-  @JsonProperty(required=false)
+ @JsonProperty(required = false)
   private String savepointCreator;
 
   /**
-   * FilterScope is passed down to device.
+   * RowFilterScope is passed down to device.
    *
-   * This is a placeholder for 
-   * security filtering.
+   * Implements DEFAULT, MODIFY, READ_ONLY, HIDDEN
+   * with rowOwner being the "owner" of the row.
    * 
    * It is passed down to the 
    * device so that the 
-   * device could do best-effort
+   * device can do best-effort
    * enforcement of access control
    * (trusted executor)
    */
-  @JsonProperty(required=false)
-  private Scope filterScope;
+  @JacksonXmlProperty(localName = "filterScope")
+  @JsonProperty(value = "filterScope", required = false)
+  private RowFilterScope rowFilterScope;
 
   /**
-   * Array of user-defined column name to 
+   * Array of user-defined column name to
    * the string representation of its value.
    * Sorted by ascending column name.
    */
-  @JsonProperty(required=false)
-  @JacksonXmlElementWrapper(localName=“orderedColumns”)
+  @JsonProperty(required = false)
+  @JacksonXmlElementWrapper(localName="orderedColumns")
+  @JacksonXmlProperty(localName="value")
   private ArrayList<DataKeyValue> orderedColumns;
 }
 ```
-where `Scope` is:
+where `RowFilterScope` is:
 ```
-public class Scope {
+public class RowFilterScope {
+
   /**
-   * Type of Scope.
+   * Type of Filter.
    *
    * Limited to 10 characters
    */
-  public enum Type {
-    DEFAULT, USER, GROUP,
+  public enum Access {
+    FULL, MODIFY, READ_ONLY, HIDDEN,
   }
 
-  @JsonProperty(required=false)
-  private Type type;
+  @JsonProperty(required = false)
+  private Access defaultAccess;
 
-  @JsonProperty(required=false)
-  private String value;
+  @JsonProperty(required = false)
+  private String rowOwner;
+
+  @JsonProperty(required = false)
+  private String groupReadOnly;
+
+  @JsonProperty(required = false)
+  private String groupModify;
+
+  @JsonProperty(required = false)
+  private String groupPrivileged;
 }
 ```
 and `DataKeyValue` is:
@@ -1222,81 +1521,186 @@ e.g., for JSON
 {
   "rows": [
     {
-      "rowETag": "uuid:1bd9e6c8-3a83-47b6-8dd9-b8f074f0981b",
-      "dataETagAtModification": "uuid:945458dd-c595-46bc-9bb7-bc3d08fd3a5e",
+      "rowETag": "uuid:e818c096-c3c6-4ec6-ac40-015ddfbef303",
+      "dataETagAtModification": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
       "deleted": false,
-      "createUser": null,
-      "lastUpdateUser": null,
-      "formId": null,
-      "locale": null,
-      "savepointType": null,
-      "savepointTimestamp": null,
-      "savepointCreator": null,
-      "filterScope": {
-        "type": "DEFAULT",
-        "value": null
-      },
+      "createUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "lastUpdateUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "formId": "geoweather_conditions",
+      "locale": "en_US",
+      "savepointType": "COMPLETE",
+      "savepointTimestamp": "2017-07-21T19:13:52.594000000",
+      "savepointCreator": "username:msundt",
       "orderedColumns": [
         {
-          "column": "device",
-          "value": "A564839E01"
-        },
-        { 
-          "column": "timestamp",
-          "value": "11:06:23 09/01/2014"
+          "column": "Code",
+          "value": "clear"
         },
         {
-          "column": "unit",
-          "value": "C"
-        },         
+          "column": "Description",
+          "value": "Clear skies on 5.0"
+        },
         {
-          "column": "value",
-          "value": "23.50"
+          "column": "Language",
+          "value": "en"
         }
       ],
-      "selfUri": "http://146.148.34.74:8080/odktables/odktables/mezuri-10100233/tables/355f8bd0-31c5-11e4-8c21-0800200c9a66/ref/uuid:92a02929-299a-4e4d-879f-6605656480ed/rows/bc720740-31c7-11e4-8c21-0800200c9a66"
-     },
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows\/uuid:50caa4ef-4f7f-4229-80b6-8e2d44026b90",
+      "id": "uuid:50caa4ef-4f7f-4229-80b6-8e2d44026b90",
+      "filterScope": {
+        "defaultAccess": "FULL",
+        "rowOwner": null,
+        "groupReadOnly": null,
+        "groupModify": null,
+        "groupPrivileged": null
+      }
+    },
     {
-      "rowETag": "uuid:bbea085a-4115-4ab7-87cd-a83ceab75eec",
-      "dataETagAtModification": "uuid:22cdabd4-1dc5-4119-b667-b8454c883fbd",
+      "rowETag": "uuid:a3a8e4b8-295c-410e-a9ec-7577e386799f",
+      "dataETagAtModification": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
       "deleted": false,
-      "createUser": null,
-      "lastUpdateUser": null,
-      "formId": null,
-      "locale": null,
-      "savepointType": null,
-      "savepointTimestamp": null,
-      "savepointCreator": null,
-      "filterScope": {
-        "type": "DEFAULT",
-        "value": null
-      },
+      "createUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "lastUpdateUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "formId": "geoweather_conditions",
+      "locale": "en_US",
+      "savepointType": "COMPLETE",
+      "savepointTimestamp": "2017-07-21T19:13:02.633000000",
+      "savepointCreator": "username:msundt",
       "orderedColumns": [
         {
-          "column": "device",
-          "value": "A56483AE01"
+          "column": "Code",
+          "value": "rain"
         },
         {
-          "column": "timestamp",
-          "value": "11:08:29 09/01/2014"
+          "column": "Description",
+          "value": "Raining on 5.0"
         },
         {
-          "column": "unit",
-          "value": "C"
-        },     
-        {
-          "column": "value",
-          "value": "25.50"
+          "column": "Language",
+          "value": "en"
         }
       ],
-      "selfUri": "http://146.148.34.74:8080/odktables/odktables/mezuri-10100233/tables/355f8bd0-31c5-11e4-8c21-0800200c9a66/ref/uuid:92a02929-299a-4e4d-879f-6605656480ed/rows/5e9857e0-31c8-11e4-8c21-0800200c9a66"
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows\/uuid:7fba9aa0-df29-4e3b-a390-e07b4ee48fe8",
+      "id": "uuid:7fba9aa0-df29-4e3b-a390-e07b4ee48fe8",
+      "filterScope": {
+        "defaultAccess": "READ_ONLY",
+        "rowOwner": null,
+        "groupReadOnly": null,
+        "groupModify": null,
+        "groupPrivileged": null
+      }
+    },
+    {
+      "rowETag": "uuid:34847487-3f5d-4f66-814c-602e2dc4d6d2",
+      "dataETagAtModification": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
+      "deleted": false,
+      "createUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "lastUpdateUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "formId": "geoweather_conditions",
+      "locale": "en_US",
+      "savepointType": "COMPLETE",
+      "savepointTimestamp": "2017-07-21T19:14:32.127000000",
+      "savepointCreator": "username:msundt",
+      "orderedColumns": [
+        {
+          "column": "Code",
+          "value": "thunderstorm"
+        },
+        {
+          "column": "Description",
+          "value": "Thunderstorm on 5.0"
+        },
+        {
+          "column": "Language",
+          "value": "en"
+        }
+      ],
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows\/uuid:7fba9aa0-df29-4e3b-a390-e08b4ee48fe8",
+      "id": "uuid:7fba9aa0-df29-4e3b-a390-e08b4ee48fe8",
+      "filterScope": {
+        "defaultAccess": "READ_ONLY",
+        "rowOwner": null,
+        "groupReadOnly": null,
+        "groupModify": null,
+        "groupPrivileged": null
+      }
+    },
+    {
+      "rowETag": "uuid:9c13fa4c-62c0-4a53-9038-34514c9b17f0",
+      "dataETagAtModification": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
+      "deleted": false,
+      "createUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "lastUpdateUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "formId": "geoweather_conditions",
+      "locale": "en_US",
+      "savepointType": "COMPLETE",
+      "savepointTimestamp": "2017-07-21T19:12:36.747000000",
+      "savepointCreator": "username:msundt",
+      "orderedColumns": [
+        {
+          "column": "Code",
+          "value": "drizzle"
+        },
+        {
+          "column": "Description",
+          "value": "Light rain (drizzle) on 5.0"
+        },
+        {
+          "column": "Language",
+          "value": "en"
+        }
+      ],
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows\/uuid:88b2edbc-092a-44c2-9736-8d50f6e44704",
+      "id": "uuid:88b2edbc-092a-44c2-9736-8d50f6e44704",
+      "filterScope": {
+        "defaultAccess": "HIDDEN",
+        "rowOwner": null,
+        "groupReadOnly": null,
+        "groupModify": null,
+        "groupPrivileged": null
+      }
+    },
+    {
+      "rowETag": "uuid:82d61608-a870-4976-baa8-2c7af974f74e",
+      "dataETagAtModification": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
+      "deleted": false,
+      "createUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "lastUpdateUser": "uid:msundt|2014-10-03T16:48:04.320+0000",
+      "formId": "geoweather_conditions",
+      "locale": "en_US",
+      "savepointType": "COMPLETE",
+      "savepointTimestamp": "2017-07-21T19:15:04.655000000",
+      "savepointCreator": "username:msundt",
+      "orderedColumns": [
+        {
+          "column": "Code",
+          "value": "partly_cloudy"
+        },
+        {
+          "column": "Description",
+          "value": "Partly cloudy on 5.0"
+        },
+        {
+          "column": "Language",
+          "value": "en"
+        }
+      ],
+      "selfUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions\/ref\/uuid:b48be1ae-d861-4453-97a2-ac6cd8bf98b1\/rows\/uuid:999f57ec-d866-45bc-ad54-52c57489d54b",
+      "id": "uuid:999f57ec-d866-45bc-ad54-52c57489d54b",
+      "filterScope": {
+        "defaultAccess": "MODIFY",
+        "rowOwner": null,
+        "groupReadOnly": null,
+        "groupModify": null,
+        "groupPrivileged": null
+      }
     }
   ],
-  "dataETag": "uuid:22cdabd4-1dc5-4119-b667-b8454c883fbd",
-  "tableUri": "http://146.148.34.74:8080/odktables/odktables/mezuri-10100233/tables/355f8bd0-31c5-11e4-8c21-0800200c9a66","id":"bc720740-31c7-11e4-8c21-0800200c9a66",
+  "dataETag": "uuid:e93ead34-8ee1-4c5c-9d25-7732a5ec9c96",
+  "tableUri": "https:\/\/msundt-test.appspot.com:443\/odktables\/default\/tables\/geoweather_conditions",
   "webSafeRefetchCursor": null,
-  "webSafeBackwardCursor": "H4sIAAAAAAAAAG2Py2rDMBREfyV4G2RdqSaOjSIITgKFkIIx3YYbWUlM_UK6wv38lLrQB13M5syZxSgTnB_c4r1re7-J7kRjzvk0TfEw2r5GwreG4sHd-CxGWiGRay6B7Ak7q89Fud9Wzy-n825b7RX_3X7Lr9gGqyWIhEHGQFRC5JDmiYwBYPkR-LGdZRVcc0RPpaXgelvP9GJSCWkC7EmYlAlhE7Y2UjBYA0gAk-Fqpfi_U9X4w-AmdHXxeUZfsfVW8b9YfZ3VDwCur8keAQAA",
-  "webSafeResumeCursor": "H4sIAAAAAAAAAG2PTYvCQBBE_4p4lcl0Z6MmYRwQ1wVBFCR4DbNJs4bVRDo9xJ-_ixH8wENdXr06lCk8tw0PLqdj3c6GB5FzqnXXdUFzprp04n4rCRr-0b04tMaJcPXthTbuRDZf7JbzbLXd5J_zbGn0c3uX9-7oyYaAkYJEAWaIKSRphAEAjP4DD9teNp6rtWtlR-K5prKnY0ri8ZRAfWARK0SKVFyEqCAGCAGKxE0mRr-dmqr9arhzXC6uZ6ywJ6Nfqbl9tX-hHzrTHQEAAA",
+  "webSafeBackwardCursor": "H4sIAAAAAAAAAG2PW4vCMBCF_4r4KmnSUO2FGBB1YUFckLKvMjXT3WBtJZlQf_6W7YIX9jzMw5nvHDjqFJzv3OR2aVq_nH4TXQvO-76Puiu2BgjOlqLOffERnGoFRM5WgXAPF9TH9WG7Kt8_9sfNqtwq_vy9w5_QBNRSxCkTKZOilHEh00JkUT6PZ2LQQ3aEVXB2B54OSMG1aEY3BGuKuTgBJFizpE6HI2XOMlEtWIbSJImQiyof-v7NK-vfOteDM-vfRbqGxqPir7b6W6x_ACeKKe0jAQAA",
+  "webSafeResumeCursor": "H4sIAAAAAAAAAG2Py2rDMBREf6VkW2QpimVFRhWYPCBQUgimWyNbaiOS2OH6Cvfza-pC0pJZDTNnFqObCH0HT1-Xc9u_zI6I15zSYRiS7upbZ9GeAiYdfNIJnBltESHUEf3eXrypVodNUe7e9tW6KDea_m1v8Ls9R284m0vCJOGs5POcy5yphPHFMxt1t51gHSG82h4PHiO03k1pjMHlSqkPIX1D3DLLSCrqhlgnUiJ4I2S6VKOvNX2416HfdjBYcKufRwYhek3_p_r3sPkG0rFWryIBAAA",
   "hasMoreResults": false,
   "hasPriorResults": false
 }
@@ -1333,13 +1737,47 @@ This returns all attachments (both current and historical) for the given `rowId`
 
 This uses the same return structure as the Table-level and App-level manifest, but the path is relative to the directory in which the `rowId` attachments are stored on the client.
 
+There is both a multipart file download/upload API and an individual-file download/upload API. The Android client uses the multipart file API.
+
+### Multipart Get Attachment API
+
+```
+  @POST
+  @Path("{appId}/tables/{tableId}/ref/{schemaETag}/attachments/{rowId}/download")
+  @Consumes({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  @Produces({"multipart/form-data"})
+  public Response getFiles(OdkTablesFileManifest manifest) throws IOException, ODKTaskLockException, PermissionDeniedException;
+```
+
+Returns a multipart form containing the files. 
+
+**TODO**: verify that a part's name is the filename relative to the folder holding attachments for the `rowId`.
+
+### Multipart Put Attachment API
+```
+  @POST
+  @Path("{appId}/tables/{tableId}/ref/{schemaETag}/attachments/{rowId}/upload")
+  @Consumes({"multipart/form-data"})
+  @Produces({"application/json", 
+             "text/xml;charset=UTF-8", 
+             "application/xml;charset=UTF-8"})
+  public Response postFiles(InMultiPart inMP) 
+	throws IOException, ODKTaskLockException, ODKTablesException, ODKDatastoreException;
+```
+
+**TODO**: verify that a part's name is the filename relative to the folder holding attachments for the `rowId`.
+
+Returns a string describing error on failure, otherwise empty and Status.CREATED.
+
 ### Get Attachment API
 ```
   @GET
   @Path("{appId}/tables/{tableId}/ref/{schemaETag}/attachments/{rowId}/file/{filePath:.*}")
   @Produces({"*"})
   public Response getFile(@QueryParam("as_attachment") String asAttachment)
-        throws IOException;
+        throws IOException, ODKTaskLockException, PermissionDeniedException;
 ```
 The `filePath` is relative to the folder holding attachments for the `rowId`.
 
@@ -1349,5 +1787,50 @@ The `filePath` is relative to the folder holding attachments for the `rowId`.
   @Path("{appId}/tables/{tableId}/ref/{schemaETag}/attachments/{rowId}/file/{filePath:.*}")
   @Consumes({"*"})
   public Response putFile(byte[] content)
-        throws IOException, ODKTaskLockException;
+        throws IOException, ODKTaskLockException, PermissionDeniedException, ODKDatastoreException;
 ```
+### Report table status metrics
+```
+  @POST
+  @Path("{appId}/tables/{tableId}/ref/{schemaETag}/installationStatus")
+  @Consumes({"application/json"})
+  public Response /*OK*/ postInstallationStatus(Object body) 
+      throws AppNameMismatchException, 
+	         PermissionDeniedException, 
+			 ODKDatastoreException, 
+			 ODKTaskLockException;
+```
+This takes a generic JSON object and stores it on the server. 
+
+The JSON object (serialization) should be less than 4000 characters in length.
+
+This API is used to report the outcome of the synchronization of this 
+table on the client. In particular, it can be used to determine which 
+devices are up-to-date with respect to the server's table contents 
+(i.e., have no conflicts). That information is useful for determining when
+rows on the server can be permanently removed after having been marked 
+as deleted.
+
+### Report device info and overall sync state
+```
+  @POST
+  @Path("{appId}/installationInfo")
+  @Consumes({"application/json"})
+  public Response /*OK*/ postInstallationInfo(Object body) 
+      throws AppNameMismatchException, 
+	         PermissionDeniedException, 
+			 ODKDatastoreException, 
+			 ODKTaskLockException;
+```
+This API is invoked after the sync has completed on the client.
+
+This takes a generic JSON object and stores it on the server. 
+
+The JSON object (serialization) should be less than 4000 characters in length.
+
+It can be used to determine whether a client successfully sync'd
+and provides information mapping the client's "X-OpenDataKit-Installation-Id"
+back to a physical device (info on the type of device and the 
+reported Android ID for the device are in the Android
+implementation's object).
+
