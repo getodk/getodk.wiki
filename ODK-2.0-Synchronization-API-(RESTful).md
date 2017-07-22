@@ -96,6 +96,17 @@ Or, they are files or directories under the `csv` folder:
 .../config/assets/csv/{tableId}.{qualifier}.csv
 .../config/assets/csv/{tableId}.{qualifier}/*
 ```
+Note that the file:
+```
+.../config/tables/{tableId}/definition.csv
+```
+Defines the schema for the table. This is stored on the server, but is not verified against the schema as created through the create-table REST API. This file is only processed when initializing a device database from content pushed from app-designer. 
+
+Note that the file:
+```
+.../config/tables/{tableId}/properties.csv
+```
+Defines the key-value-store values for a data table. These define things such as the formId to use to edit the records in the table, the display names of the columns, etc. Prior to sync'ing a tableId, the contents of the key-value-store are written to this file, and this file is then compared against the file on the server. If there is any difference, the server file is downloaded. After the file is downloaded, the key-value-store entries for this table are entirely removed and replaced with the content from the server. Thus, with each sync, any changes you had made using the table properties-setting pages in *ODK Tables* will, in general, be destroyed. These can only be preserved if you reset the app server, pushing your local properties.csv file up to the server. Future versions of the system may eliminate the table properties configuration screens from *ODK Tables* and move them up to the app-designer (where they rightfully belong).
 
 Everything else under '.../config' is **Data Grouping #1**.
 
