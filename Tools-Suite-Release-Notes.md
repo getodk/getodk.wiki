@@ -4,6 +4,17 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## rev 210RC1 (July 2017)
+  * Requires ODK Aggregate 1.4.15 or Sync-endpoint
+  * Added split screen functionality into Tables to allow users to see a detail and a list view on the same screen.
+  * Improved Survey speed while entering data on a form.
+  * Updated data filtering model to be more user friendly (user viewing permissions on the Android device).
+  * Support for groups added to allow higher level of granularity for data filtering.
+  * Sync-endpoint replaces ODK Aggregate as the server.
+  * New datetime widget added to Survey.
+  * User defined translations support added into Survey and Tables.
+  * Status from intents can be retrieved within the Tables JavaScript.  
+
 ## rev 208a (October 2016)
 Alpha
   * Requires ODK Aggregate 1.4.12.
