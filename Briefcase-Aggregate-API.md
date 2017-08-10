@@ -167,7 +167,7 @@ ODK Briefcase repeatedly calls this API, passing in the previous response's `res
 
 Download an individual submission.
 
-One Query argument: `formId` -- identifies the individual submission.
+One Query argument: `formId` -- a multipart string query that identifies the individual submission.
 
 The formId is a string of the form:
 
@@ -175,7 +175,13 @@ The formId is a string of the form:
 formid[@version=null and @uiVersion=null]/topElement[@key=idvalue]
 ```
 
-Where `formid` is the form id. `version` is either null if not used or the version number of the form (ODK Aggregate only supports integer version strings at this time). `topElement` is the name of the top-level element in the submission.  This is the element within the `instance` element of the `model` that has the `id` attribute identifying the formid.  And `idvalue` is the value of the `id` returned by the `view/submissionList` API.
+Where `formid` is the form id, as would be provided to the `submissionList` API. `version` is either null if not used or the version number of the form (ODK Aggregate only supports integer version strings at this time). `topElement` is the name of the top-level element in the submission.  This is the element nested just within the `<instance>` element of the `<model>` (it also has the `id` attribute, which should be equal to the `formid`).  And `idvalue` is the value of the individual submission `id` returned by the `view/submissionList` API, usually a UUID.
+
+An example, where no `version` was attached to the form definition uploaded to Aggregate:
+
+```
+GET /view/downloadSubmission?formId=my_odk_form[@version=null and @uiVersion=null]/data[@key=uuid:38fd4ef4-28b9-441e-a818-dd8cbe514b2c]
+```
 
 While it is desirable for the `idvalue` to be the `instanceID` of the submission, it is not required.  For ODK Aggregate v1.x, it will be the instance ID; for ODK Aggregate 0.9.x, it is not the instance ID.
 
