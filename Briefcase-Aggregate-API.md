@@ -167,7 +167,7 @@ ODK Briefcase repeatedly calls this API, passing in the previous response's `res
 
 Download an individual submission.
 
-One Query argument: `formId` -- a multipart string query that identifies the individual submission.
+One Query argument: `formId` -- a multipart XPath-like string query that identifies the individual submission.
 
 The formId is a string of the form:
 
