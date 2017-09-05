@@ -3,6 +3,15 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## rev 212RC2 (September 2017)
+  * Requires ODK Aggregate 1.4.15 or Sync-endpoint.
+  * Sync-endpoint configuration has been moved from UI to a file.
+  * Benetech Hamsterball UI has been ported to the Sync-endpoint.
+  * Android runtime permissions have been updated to support 6.0 and higher.
+  * Fixed bug in split screen functionality.
+  * Removed deprecated portions of App-Designer.
+  * Added crash tracking and analytics.
+  * Fixed bug with FormProvider not showing the correct forms after Sync.
 
 ## rev 210RC1 (July 2017)
   * Requires ODK Aggregate 1.4.15 or Sync-endpoint
