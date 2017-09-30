@@ -3,6 +3,15 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## 2.0.0 rev214 (September 2017)
+  * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
+  * Arbitrary query options have been added alongside the structured queries for most of the odkTables.js APIs.
+  * Suitcase will now fill in the savepoint_* and _locale columns on upload if you leave them blank.
+  * Suitcase no longer requires a specific column order.
+  * Expanded the sync-endpoints default max file upload size from 1MB to 32MB.
+  * The ODK Sync Endpoint Web UI reduced its footprint by switching to the jre-slim base image.
+  * Public preview of an early experimental alpha version of [ODK Deploy](https://github.com/jbeorse/deploy) (an Application Designer replacement)
+
 ## rev 212RC2 (September 2017)
   * Requires ODK Aggregate 1.4.15 or Sync-endpoint.
   * Sync-endpoint configuration has been moved from UI to a file.
