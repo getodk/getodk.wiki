@@ -54,13 +54,6 @@ The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s
 | [foneastra](https://github.com/opendatakit/foneastra) | standalone board for device control |
 | | [Overview](https://github.com/opendatakit/opendatakit/wiki/FoneAstra) |
 | [httpclientandroidlib](https://github.com/opendatakit/httpclientandroidlib) | script to repackage Apache Http jars |
-
-## Unreleased Projects
-
-NOTE: the Android projects below all generally depend upon the playservices project.
-
-| Project Name | Details |
-|--------------|---------|
 | [Android Library](https://github.com/opendatakit/androidlibrary) | base library with AIDL defns |
 | [Android Common](https://github.com/opendatakit/androidcommon) | common library for consumer wrappers |
 | [Services](https://github.com/opendatakit/services) | webserver, database services and content providers |
@@ -71,12 +64,17 @@ NOTE: the Android projects below all generally depend upon the playservices proj
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
 | [Tables](https://github.com/opendatakit/tables) | app-level navigation and table-level display graph and report | | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
 | | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
-| [Sync](https://github.com/opendatakit/sync) | synchronize data up to Aggregate |
-| | [Combined Release Notes](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Release-Notes) |
-| | [Technologies](https://github.com/opendatakit/opendatakit/wiki/Tools-Suite-Technologies) |
-| | [ODK 2.0 Sync Protocol](https://github.com/opendatakit/opendatakit/wiki/ODK-2.0-Synchronization-API-%28RESTful%29) |
 | [AppDesigner](https://github.com/opendatakit/app-designer) | design an ODK 2.0 app |
 | | [Hosting on Static Webserver](https://github.com/opendatakit/opendatakit/wiki/Hosting-AppDesigner-On-Static-WebServer) |
+| [Sync Client](https://github.com/opendatakit/sync-client) | standalone app to access Aggregate using ODK 2.0 RESTful API |
+| [Suitcase](https://github.com/opendatakit/suitcase) | retrieve data in csv form from Aggregate
+
+## Unreleased Projects
+
+NOTE: the Android projects below all generally depend upon the playservices project.
+
+| Project Name | Details |
+|--------------|---------|
 | [Scan](https://github.com/opendatakit/scan) | scan a mark-sense form |
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Scan-Release-Notes) |
 | | [Web App](https://github.com/opendatakit/opendatakit/wiki/Scan-Web-App-SetUp) |
@@ -85,8 +83,7 @@ NOTE: the Android projects below all generally depend upon the playservices proj
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Sensors-Framework-Release-Notes) |
 | [Sensor Drivers](https://github.com/opendatakit/sensordrivers) | implementations for various sensors |
 | | [Zebra Printer Driver Release Notes](https://github.com/opendatakit/opendatakit/wiki/Zebra-Printer-Driver-Release-Notes) |
-| [Sync Client](https://github.com/opendatakit/sync-client) | standalone app to access Aggregate using ODK 2.0 RESTful API |
-| [Suitcase](https://github.com/opendatakit/suitcase) | retrieve data in csv form from Aggregate
+
 
 
 # Community-Supported Projects
@@ -104,6 +101,7 @@ If you want to become a maintainer for one of these projects, please contact us 
 
 | Project Name | Details |
 |--------------|---------|
+| [Sync](https://github.com/opendatakit/sync) | replaced by Services, used to synchronize data up to Aggregate |
 | [ActionBarSherlock](https://github.com/opendatakit/actionbarsherlock) | no longer used; required for early builds of ODK 2.0 tools when backward compatibility to Android 2.x devices was deemed important |
 | [PlayLicensing](https://github.com/opendatakit/playlicensing) | no longer used; required for early builds of ODK Survey as we explored ways to distribute form definitions via the Google Play store |
 | [Submit](https://github.com/opendatakit/submit) | background data submittal using the ODK 2.0 Synchronization protocol |
