@@ -1,6 +1,6 @@
 Welcome to the software developer wiki for opendatakit!
 
-Our user documentation is [here](https://opendatakit.org/)
+Our user documentation is [here](https://docs.opendatakit.org/)
 
 For setting up the development environment, see [here](https://github.com/opendatakit/opendatakit/wiki/DevEnv-Setup).
 
