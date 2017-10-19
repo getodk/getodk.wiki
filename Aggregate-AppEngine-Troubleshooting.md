@@ -28,7 +28,7 @@ Go to https://console.cloud.google.com/permissions/projectpermissions and select
 
 Choose "Add+"
 
-Enter the full email address (e.g., mitchellsundt@gmail.com) of the user you want to give (widespread) access to your site.
+Enter the full email address (e.g., yanokwa@nafundi.com) of the user you want to give (widespread) access to your site.
 
 Choose **Project** and then **Owner** as the **Role** (at the moment, the granularity of the other permissions is insufficient to view and modify an App Engine instance).
 
