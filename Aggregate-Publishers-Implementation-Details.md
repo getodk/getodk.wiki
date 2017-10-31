@@ -132,36 +132,43 @@ _"Image": {
   * Because the JSON POST is not formatted in the same way as a form, a Django server might not recognize it as a POST request, and the request.POST field will be empty. Try looking in request.body, which contains the raw request received. This is particularly difficult to find because print(request) does not include request.body, and instead appears that no form data is in the request at all.
   * After receiving the POST request, send a 200 status code back to the Aggregate server, or else it will think there was an error and not send any further POSTs.
   * For a working example.
-       
+    def odk_submit(request):
         if request.method=='POST' and len(request.body) > 0:
-        try:
-        	survey_data = json.loads(request.body.decode('utf-8'))
-    	except Exception as e:
-    	    exc_type, exc_obj, exc_tb = sys.exc_info()
-    	    fname = os.path.split(exc_tb.tb_frame.f_code.co_filename)[1]
-    	    raise(exc_type, fname, exc_tb.tb_lineno)
-    	#you can use the Json data for further implementation.
-    	## Get the Image from url ( some times Image url may be protected with username and password) the below 
-        image_url = url from json data survey_data
-        byteImgIO = io.BytesIO()
-        image_content = get_content_image(image_url)
-    	byteImg = Image.open(BytesIO(image_content))
-        byteImg.save(byteImgIO, "PNG")
-        byteImgIO.seek(0)
-        byteImg = byteImgIO.read()
-        ## store the 'byteImg' byte code in to db
-    	im.survey_image.put(byteImg) ## sample for mongodb im is Document Instance
+            try:
+                json_data = json.loads(request.body.decode('utf-8'))
+                survey_data = json_data['data']
+            except Exception as e:
+                pass # DO any action
+            else:
+                # Process the survey data. its dict format 
+                # data access using key, eg: survey_data['form field']
+                # if the form have images, it pprotected with username
+                # and password so we need
+                image_url = survey_data['image_key']['url']
+                byteImgIO = io.BytesIO()
+                # get_content_image is added below
+                image_content = get_content_image(image_url)
+                byteImg = Image.open(BytesIO(image_content))
+                byteImg.save(byteImgIO, "PNG")
+                byteImgIO.seek(0)
+                byteImg = byteImgIO.read()
+                # store the 'byteImg' byte code in to db field
     
-        def get_content_image(url):
-            import httplib2
-            from django.http import Http404
-            username,password = "odku","odkp"
-            ht = httplib2.Http(".cache")
-            ht.add_credentials(username, password) 
-            resp, content = ht.request(url, "GET", body="foobar")
-            if resp.status:
-    	        return content
-            raise Http404
+    def get_content_image(url):
+        import httplib2
+        from django.http import Http404
+        username,password = "odku","odkp"
+        ht = httplib2.Http(".cache")
+        ht.add_credentials(username, password) 
+        resp, content = ht.request(url, "GET", body="foobar")
+        if resp.status:
+            return content
+        raise Http404 
+
+
+
+       
+        
      
 ## Ohmage JSON Publisher
 
