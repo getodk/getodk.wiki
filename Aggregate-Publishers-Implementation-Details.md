@@ -132,7 +132,8 @@ _"Image": {
   * Because the JSON POST is not formatted in the same way as a form, a Django server might not recognize it as a POST request, and the request.POST field will be empty. Try looking in request.body, which contains the raw request received. This is particularly difficult to find because print(request) does not include request.body, and instead appears that no form data is in the request at all.
   * After receiving the POST request, send a 200 status code back to the Aggregate server, or else it will think there was an error and not send any further POSTs.
   * For a working example.
-    ``` def odk_submit(request):
+    ``` 
+     def odk_submit(request):
         if request.method=='POST' and len(request.body) > 0:
             try:
                 json_data = json.loads(request.body.decode('utf-8'))
