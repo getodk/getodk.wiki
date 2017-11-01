@@ -3,6 +3,12 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## 2.0.1 rev216 (November 2017)
+  * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
+  * Navigate widget added into Tables
+  * Local tables functionality added into JavaScript API
+  * Bug fixes
+
 ## 2.0.0 rev214 (September 2017)
   * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
   * Arbitrary query options have been added alongside the structured queries for most of the odkTables.js APIs.
