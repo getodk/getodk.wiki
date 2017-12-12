@@ -3,6 +3,14 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+
+## 2.0.2 rev218 (December 2017)
+  * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
+  * Upgraded all projects to use latest gradle plugin
+  * Reduced initialization time by only running initialization common to all tools when necessary
+  * Fixed Scan crash related to file permission
+  * Bug fixes
+
 ## 2.0.1 rev216 (November 2017)
   * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
   * Navigate widget added into Tables
