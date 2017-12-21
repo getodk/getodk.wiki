@@ -5,8 +5,8 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 # Change Log
 
 ## 2.0.2 rev219 (December 2017)
+  * PATCH: Fixed issue with Survey webkit not being reloaded properly after coming back from an intent caused by latest Android webkit update
   * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
-  * Fixed issue with Survey webkit not being reloaded properly after coming back from an intent caused by latest Android webkit update
 
 ## 2.0.2 rev218 (December 2017)
   * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
