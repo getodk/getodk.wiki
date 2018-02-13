@@ -4,6 +4,21 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
+## **PREVIEW** 2.0.3 rev220
+### Changes
+  * Re-architect the Progress and Alert Dialogs
+  * Improve Survey load speed for dropdowns 
+  * Various UI and other improvements
+
+### Fixes Issues
+  * [#1368](https://github.com/opendatakit/opendatakit/issues/1368) Master branch in 218 doesn't compile without local libraries
+  * [#1367](https://github.com/opendatakit/opendatakit/issues/1367) app-designer pushing to incorrect folder 
+  * [#1364](https://github.com/opendatakit/opendatakit/issues/1364) ODK Survey forms not appearing when pushed from App Designer via USB
+  * [#1363](https://github.com/opendatakit/opendatakit/issues/1363) Months in datetime combo picker are English only
+  * [#1351](https://github.com/opendatakit/opendatakit/issues/1351) Sync notification doesn't launch Services
+  * [#1329](https://github.com/opendatakit/opendatakit/issues/1329) Services no longer supports gmail account using Aggregate 1.4.15
+  * [#1327](https://github.com/opendatakit/opendatakit/issues/1327) Sync sometimes backs you out when finishing or failing its sync process
+
 ## 2.0.2 rev219 (December 2017)
   * PATCH: Fixed issue with Survey webkit not being reloaded properly after coming back from an intent caused by latest Android webkit update
   * Requires **ODK Sync Endpoints** or **ODK Aggregate 1.4.15 (with reduced functionality)**
