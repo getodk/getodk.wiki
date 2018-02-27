@@ -4,13 +4,15 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
-## **PREVIEW** 2.0.3 rev220
+## 2.0.3 rev220
 ### Changes
   * Re-architect the Progress and Alert Dialogs
-  * Improve Survey load speed for dropdowns 
+  * Improve Survey load speed for dropdowns
+  * Allow Digest Auth in sync-client
   * Various UI and other improvements
 
 ### Fixes Issues
+  * [#1381](https://github.com/opendatakit/opendatakit/issues/1381) Export CSV in Tables crashes when there is no table
   * [#1368](https://github.com/opendatakit/opendatakit/issues/1368) Master branch in 218 doesn't compile without local libraries
   * [#1367](https://github.com/opendatakit/opendatakit/issues/1367) app-designer pushing to incorrect folder 
   * [#1364](https://github.com/opendatakit/opendatakit/issues/1364) ODK Survey forms not appearing when pushed from App Designer via USB
