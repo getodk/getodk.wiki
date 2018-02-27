@@ -4,7 +4,7 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 
-## 2.0.3 rev220
+## 2.0.3 rev220 (February 2018)
 ### Changes
   * Re-architect the Progress and Alert Dialogs
   * Improve Survey load speed for dropdowns
