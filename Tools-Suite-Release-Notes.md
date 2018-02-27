@@ -9,6 +9,7 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
   * Re-architect the Progress and Alert Dialogs
   * Improve Survey load speed for dropdowns
   * Allow Digest Auth in sync-client
+  * Display row permission filter in Sync Endpoint Web UI
   * Various UI and other improvements
 
 ### Fixes Issues
