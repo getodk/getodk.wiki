@@ -23,7 +23,6 @@ The issue# on GitHub is +1 from the issue number from GoogleCode. When issue #'s
 |--------------|---------|
 | [Collect](https://github.com/opendatakit/collect) | Data collection tool (Android) |
 | | [Release Notes](https://github.com/opendatakit/opendatakit/wiki/Collect-Release-Notes) |
-| | [Troubleshooting](https://github.com/opendatakit/opendatakit/wiki/Collect-Troubleshooting) |
 | | [Source Overview](https://github.com/opendatakit/opendatakit/wiki/Collect-Source-Code-Overview) |
 | [google-play-services](https://github.com/opendatakit/google-play-services) | needed by Collect and the ODK 2.0 tools for  Google Maps support |
 | [validate](https://github.com/opendatakit/validate) | validate form definitions and display errors |
