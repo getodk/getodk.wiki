@@ -17,7 +17,8 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
   * [#1376](https://github.com/opendatakit/opendatakit/issues/1376) Stop menu items from overflowing and becoming hidden @lakshyagupta21
   * [#1384](https://github.com/opendatakit/opendatakit/issues/1384) Crash fix for opening browser when no browser is installed @lakshyagupta21
 
-### Closed Issues
+<details><summary><b>Closed Issues</b></summary>
+
   * [#1370](https://github.com/opendatakit/opendatakit/issues/1370) Add sorting feature for available form list @SatyamBansal
   * [#1372](https://github.com/opendatakit/opendatakit/issues/1372) Launch server settings if first launch @lakshyagupta21
   * [#1373](https://github.com/opendatakit/opendatakit/issues/1373) Configure Services's Server Setting with a Barcode @laddha-adi
@@ -25,6 +26,8 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
   * [#1376](https://github.com/opendatakit/opendatakit/issues/1376) Stop menu items from overflowing and becoming hidden @lakshyagupta21
   * [#1377](https://github.com/opendatakit/opendatakit/issues/1377) Options for Tables table ordering @himanshusagar
   * [#1384](https://github.com/opendatakit/opendatakit/issues/1384) Crash fix for opening browser when no browser is installed @lakshyagupta21
+
+</details>
 
 ## 2.0.3 rev220 (February 2018)
 ### Changes
