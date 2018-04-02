@@ -4,7 +4,7 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 
 # Change Log
 ## 2.0.4 
-rev222, 04-04-2018
+rev222, 04-02-2018
 ### Changes
   * Upgraded android gradle to 3.1.0 and gradle wrapper to 4.4
   * [#1370](https://github.com/opendatakit/opendatakit/issues/1370) Add sorting feature for available form list @SatyamBansal
