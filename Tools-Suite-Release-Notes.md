@@ -6,9 +6,18 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 ## 2.0.4 rev222
 ### Changes
   * Upgraded android gradle to 3.1.0 and gradle wrapper to 4.4
-  * Stability improvements for Progress and Alert Dialogs
+  * [#1370](https://github.com/opendatakit/opendatakit/issues/1370) Add sorting feature for available form list @SatyamBansal
+  * [#1372](https://github.com/opendatakit/opendatakit/issues/1372) Launch server settings if first launch @lakshyagupta21
+  * [#1373](https://github.com/opendatakit/opendatakit/issues/1373) Configure Services's Server Setting with a Barcode @laddha-adi
+  * [#1374](https://github.com/opendatakit/opendatakit/issues/1374) Increased text size of "Select the form to open" from 14sp to 21sp @laddha-adi
+  * [#1377](https://github.com/opendatakit/opendatakit/issues/1377) Options for Tables table ordering @himanshusagar
 
 ### Fixes
+  * Stability improvements for Progress and Alert Dialogs
+  * [#1376](https://github.com/opendatakit/opendatakit/issues/1376) Stop menu items from overflowing and becoming hidden @lakshyagupta21
+  * [#1384](https://github.com/opendatakit/opendatakit/issues/1384) Crash fix for opening browser when no browser is installed @lakshyagupta21
+
+### Closed Issues
   * [#1370](https://github.com/opendatakit/opendatakit/issues/1370) Add sorting feature for available form list @SatyamBansal
   * [#1372](https://github.com/opendatakit/opendatakit/issues/1372) Launch server settings if first launch @lakshyagupta21
   * [#1373](https://github.com/opendatakit/opendatakit/issues/1373) Configure Services's Server Setting with a Barcode @laddha-adi
