@@ -8,7 +8,7 @@ Revision: **222**
 Release Date: **April 2, 2018**
 
 ### Changes
-  * Upgraded android gradle to 3.1.0 and gradle wrapper to 4.4
+  * Upgraded Android Gradle plugin to 3.1.0 and Gradle wrapper to 4.4
   * [#1370](https://github.com/opendatakit/opendatakit/issues/1370) Add sorting feature for available form list @SatyamBansal
   * [#1372](https://github.com/opendatakit/opendatakit/issues/1372) Launch server settings if first launch @lakshyagupta21
   * [#1373](https://github.com/opendatakit/opendatakit/issues/1373) Configure Services's Server Setting with a Barcode @laddha-adi
