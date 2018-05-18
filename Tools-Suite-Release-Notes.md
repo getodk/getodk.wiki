@@ -9,7 +9,8 @@ Release Date: **May 17, 2018**
 
 ### Changes
   * Upgraded Android Gradle plugin and support libraries
-  * Major refactor to enforce types for database rows
+  * Major refactor to enforce types for database rows (creation of TypedRow class)
+  * Replaced writer for CSV output in Suitcase
 
 ### Fixes
   * [#1393](https://github.com/opendatakit/opendatakit/issues/1393) Survey Acknowledge type can cause database inconsistencies @wbrunette
