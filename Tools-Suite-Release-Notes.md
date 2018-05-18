@@ -15,12 +15,6 @@ Release Date: **May 17, 2018**
 ### Fixes
   * [#1393](https://github.com/opendatakit/opendatakit/issues/1393) Survey Acknowledge type can cause database inconsistencies @wbrunette
 
-<details><summary><b>Closed Issues</b></summary>
-
-  * [#1393](https://github.com/opendatakit/opendatakit/issues/1393) Survey Acknowledge type can cause database inconsistencies @wbrunette
-
-</details>
-
 ## 2.0.4 
 Revision: **222**  
 Release Date: **April 2, 2018**
