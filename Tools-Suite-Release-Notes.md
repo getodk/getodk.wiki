@@ -8,7 +8,7 @@ Revision: **224**
 Release Date: **May 17, 2018**
 
 ### Changes
-  * Upgraded Android Gradle plugin and support libraries
+  * Upgraded Android Gradle plugin and various support libraries
   * Major refactor to enforce types for database rows (creation of TypedRow class)
   * Replaced writer for CSV output in Suitcase
 
