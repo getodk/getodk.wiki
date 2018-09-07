@@ -3,6 +3,18 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## 2.1.0 
+Revision: **226**  
+Release Date: **Sept 6, 2018**
+
+### Changes
+  * BREAKING CHANGES
+  * Major refactor to enforce types for data rows (creation of TypedRow class)
+  * Replaced writer for CSV output in Suitcase
+
+### Fixes
+  * [#1405](https://github.com/opendatakit/opendatakit/issues/1405) grunt adbpush fails on Android 8 devices
+
 ## 2.0.5 
 Revision: **224**  
 Release Date: **May 17, 2018**
