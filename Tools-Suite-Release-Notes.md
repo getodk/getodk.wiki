@@ -8,8 +8,8 @@ Revision: **226**
 Release Date: **Sept 6, 2018**
 
 ### BREAKING CHANGES!!
-  ** Fragments, Activities, and Preferences have been converted to use support libraries
-  ** Added support in for Submit and renamed all RPCs to follow Android naming convention
+  * Fragments, Activities, and Preferences have been converted to use support libraries
+  * Added support in for Submit and renamed all RPCs to follow Android naming convention
 
 ### Changes
   * Upgraded Android Gradle plugin and various support libraries
