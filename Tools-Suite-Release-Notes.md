@@ -7,10 +7,13 @@ The ODK 2.0 tools share common libraries. This attempts to describe all the chan
 Revision: **226**  
 Release Date: **Sept 6, 2018**
 
+### BREAKING CHANGES!!
+  ** Fragments, Activities, and Preferences have been converted to use support libraries
+  ** Added support in for Submit and renamed all RPCs to follow Android naming convention
+
 ### Changes
-  * BREAKING CHANGES
-  * Major refactor to enforce types for data rows (creation of TypedRow class)
-  * Replaced writer for CSV output in Suitcase
+  * Upgraded Android Gradle plugin and various support libraries
+  * Added in Spanish translations for all tools
 
 ### Fixes
   * [#1405](https://github.com/opendatakit/opendatakit/issues/1405) grunt adbpush fails on Android 8 devices
