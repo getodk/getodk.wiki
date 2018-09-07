@@ -8,12 +8,15 @@ Revision: **226**
 Release Date: **Sept 6, 2018**
 
 ### BREAKING CHANGES!!
-  * Fragments, Activities, and Preferences have been converted to use support libraries
+  * Fragments, Activities, Dialogs, and Preferences have been converted to use support libraries
   * Added support in for Submit and renamed all RPCs to follow Android naming convention
 
 ### Changes
+  * Updated target and compile SDK to 26 and 28 respectively 
   * Upgraded Android Gradle plugin and various support libraries
   * Added in Spanish translations for all tools
+  * Added in notification channels for Services
+  * Prevented security exception regarding attachment path by using a FileProvider
 
 ### Fixes
   * [#1405](https://github.com/opendatakit/opendatakit/issues/1405) grunt adbpush fails on Android 8 devices
