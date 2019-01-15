@@ -3,6 +3,21 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## 2.1.1 
+Revision: **228**  
+Release Date: **January 14, 2019**
+
+### Changes
+  * Upgraded Android Gradle plugin and various support libraries
+  * Updated Spanish translations
+  * Fixed Sensors framework and Zebra Printer Driver
+  * Fixed Tables MapListViewFragment to update the list when a marker is clicked on the map
+  * Disable scrolling of ODK Survey navbar
+  * Fix text overflow in ODK Survey select prompts
+
+### Fixes
+  * [#1410](https://github.com/opendatakit/opendatakit/issues/1410) Survey form name overflow
+
 ## 2.1.0 
 Revision: **226**  
 Release Date: **Sept 6, 2018**
