@@ -12,7 +12,6 @@ Release Date: **March 22, 2019**
   * Fix acknowledge prompt type text
   * Convert to 2 character language codes
   * Fix text overflow in select prompt type
-  * 
   * Upgrade Android Gradle plugin and various libraries
 
 ### Fixes
