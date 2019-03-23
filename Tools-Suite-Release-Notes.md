@@ -14,9 +14,6 @@ Release Date: **March 22, 2019**
   * Fix text overflow in select prompt type
   * Upgrade Android Gradle plugin and various libraries
 
-### Fixes
-  * [#1410](https://github.com/opendatakit/opendatakit/issues/1410) 
-
 ## 2.1.1 
 Revision: **228**  
 Release Date: **January 14, 2019**
@@ -28,6 +25,8 @@ Release Date: **January 14, 2019**
   * Fixed Tables MapListViewFragment to update the list when a marker is clicked on the map
   * Disable scrolling of ODK Survey navbar
   * Fix text overflow in ODK Survey select prompts
+### Fixes
+  * [#1410](https://github.com/opendatakit/opendatakit/issues/1410) Survey form name overflow
 
 ## 2.1.0 
 Revision: **226**  
