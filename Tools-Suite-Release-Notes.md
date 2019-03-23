@@ -3,6 +3,21 @@
 The ODK 2.0 tools share common libraries. This attempts to describe all the changes, by revision, across the various tools.
 
 # Change Log
+## 2.1.2 
+Revision: **230**  
+Release Date: **March 22, 2019**
+
+### Changes
+  * Fix uri parsing of files for Tables CSV import functionality
+  * Fix acknowledge prompt type text
+  * Convert to 2 character language codes
+  * Fix text overflow in select prompt type
+  * 
+  * Upgrade Android Gradle plugin and various libraries
+
+### Fixes
+  * [#1410](https://github.com/opendatakit/opendatakit/issues/1410) 
+
 ## 2.1.1 
 Revision: **228**  
 Release Date: **January 14, 2019**
@@ -14,9 +29,6 @@ Release Date: **January 14, 2019**
   * Fixed Tables MapListViewFragment to update the list when a marker is clicked on the map
   * Disable scrolling of ODK Survey navbar
   * Fix text overflow in ODK Survey select prompts
-
-### Fixes
-  * [#1410](https://github.com/opendatakit/opendatakit/issues/1410) Survey form name overflow
 
 ## 2.1.0 
 Revision: **226**  
