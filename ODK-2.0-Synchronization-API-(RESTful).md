@@ -118,7 +118,7 @@ All remaining files are not synchronized and are managed either as internal stat
 
 The overall sync workflow is:
 
-  1. verify that the server supports the device's `appId`  If the server does support the device's application name, then stop and report a server-configuration compatibility failure.
+  1. verify that the server supports the device's `appId`  If the server does not support the device's application name, then stop and report a server-configuration compatibility failure.
   1. authenticate the user
   1. request the list of capabilities (roles) the user has been assigned.
   1. request the list of users on the server. 
